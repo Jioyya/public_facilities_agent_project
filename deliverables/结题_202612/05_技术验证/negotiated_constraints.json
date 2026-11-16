@@ -1,0 +1,22 @@
+[
+  {
+    "street_name": "舒安街道",
+    "facility_type": "小学",
+    "base_bounds": {
+      "min_coverage": 0.4275,
+      "max_gini": 0.47250000000000003,
+      "min_vulnerable": 0.3515
+    },
+    "final_bounds": {
+      "min_coverage": 0.390428,
+      "max_gini": 0.499816,
+      "min_vulnerable": 0.321018
+    },
+    "probe": {
+      "coverage": 0.23872226981584532,
+      "gini": 0.8510532646990294,
+      "vulnerable": 0.23872229573103979
+    },
+    "converged": false
+  }
+]

@@ -1,0 +1,125 @@
+{
+ "full_missing_streets": [
+  "前进街街道",
+  "荣华街道",
+  "车站街街道",
+  "大智街街道",
+  "水塔街街道",
+  "民意街街道",
+  "球场街街道",
+  "四唯街街道"
+ ],
+ "missing_combos": 103,
+ "probe": [
+  {
+   "street": "前进街街道",
+   "ftype": "幼儿园",
+   "cells": 43,
+   "pop_sum": 10600.38606262207,
+   "demand_sum": 211.91411447525024,
+   "n_supply": 40,
+   "basis": "network",
+   "n_cand": 0,
+   "n_excluded": 8
+  },
+  {
+   "street": "前进街街道",
+   "ftype": "小学",
+   "cells": 43,
+   "pop_sum": 10600.38606262207,
+   "demand_sum": 404.90894174575806,
+   "n_supply": 33,
+   "basis": "network",
+   "n_cand": 0,
+   "n_excluded": 8
+  },
+  {
+   "street": "荣华街道",
+   "ftype": "幼儿园",
+   "cells": 108,
+   "pop_sum": 23877.247848510742,
+   "demand_sum": 458.0045293569565,
+   "n_supply": 47,
+   "basis": "network",
+   "n_cand": 0,
+   "n_excluded": 8
+  },
+  {
+   "street": "荣华街道",
+   "ftype": "小学",
+   "cells": 108,
+   "pop_sum": 23877.247848510742,
+   "demand_sum": 920.1275327205658,
+   "n_supply": 33,
+   "basis": "network",
+   "n_cand": 0,
+   "n_excluded": 8
+  },
+  {
+   "street": "车站街街道",
+   "ftype": "幼儿园",
+   "cells": 67,
+   "pop_sum": 13777.652336120605,
+   "demand_sum": 308.06267070770264,
+   "n_supply": 31,
+   "basis": "network",
+   "n_cand": 0,
+   "n_excluded": 9
+  },
+  {
+   "street": "车站街街道",
+   "ftype": "小学",
+   "cells": 67,
+   "pop_sum": 13777.652336120605,
+   "demand_sum": 590.5202598571777,
+   "n_supply": 25,
+   "basis": "network",
+   "n_cand": 0,
+   "n_excluded": 8
+  },
+  {
+   "street": "一元街街道",
+   "ftype": "幼儿园",
+   "cells": 436,
+   "pop_sum": 39258.46374809742,
+   "demand_sum": 877.8032042430714,
+   "n_supply": 33,
+   "basis": "network",
+   "n_cand": 0,
+   "n_excluded": 15
+  },
+  {
+   "street": "一元街街道",
+   "ftype": "小学",
+   "cells": 436,
+   "pop_sum": 39258.46374809742,
+   "demand_sum": 1682.6464773006737,
+   "n_supply": 33,
+   "basis": "network",
+   "n_cand": 0,
+   "n_excluded": 13
+  },
+  {
+   "street": "中华路街街道",
+   "ftype": "幼儿园",
+   "cells": 138,
+   "pop_sum": 26944.12895965576,
+   "demand_sum": 520.270054101944,
+   "n_supply": 24,
+   "basis": "network",
+   "n_cand": 0,
+   "n_excluded": 10
+  },
+  {
+   "street": "中华路街街道",
+   "ftype": "小学",
+   "cells": 138,
+   "pop_sum": 26944.12895965576,
+   "demand_sum": 1039.1690454483032,
+   "n_supply": 15,
+   "basis": "network",
+   "n_cand": 0,
+   "n_excluded": 8
+  }
+ ]
+}

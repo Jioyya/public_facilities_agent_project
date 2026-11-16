@@ -1,0 +1,4 @@
+﻿street_name,facility_type,round_id,method,n_new,coverage,effective_coverage,overflow_ratio,accessibility_gini,vulnerable_coverage,travel_min,fitness,resilience_pair_share,single_point_max_loss,n_candidates,n_saturated,note
+舒安街道,小学,R0,rules_nsga2,4,0.2387,0.2387,0.0,0.8511,0.2387,2.47,-0.7273,0.0,0.0776,30,0,规则基线（与 W3 结果同口径）
+舒安街道,小学,R1,sim_nsga2,4,0.2387,0.2387,0.0,0.8511,0.2387,2.47,-0.7273,0.0,0.0776,30,0,sim_nsga2(|F0|=40)
+舒安街道,小学,R2,converged,4,0.2387,0.2387,0.0,0.8511,0.2387,2.47,-0.7273,0.0,0.0776,30,0,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛

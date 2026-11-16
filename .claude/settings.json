@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Set-Location \"e:\\\\公共服务设施布局优化项目\\\\project\"; \"== scripts/ ==\"; Get-ChildItem scripts -File | Select-Object Name, Length | Format-Table -AutoSize; \"== outputs/ ==\"; Get-ChildItem outputs -Recurse -File | ForEach-Object { \"{0,10:N0}  {1}\" -f $_.Length, $_.FullName.Replace\\('E:\\\\公共服务设施布局优化项目\\\\project\\\\outputs\\\\',''\\) } | Select-Object -First 60)"
+    ]
+  }
+}

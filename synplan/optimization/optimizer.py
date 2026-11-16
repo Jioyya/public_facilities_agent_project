@@ -1,0 +1,280 @@
+"""W3 典型街道优化编排：装载 → 候选合成 → 规则约束 → 三方法 → 落库/导出。
+
+方法：
+- greedy        Greedy-Coverage（无规则，覆盖增益贪心）
+- nsga2         NSGA-II（无规则，四目标帕累托）
+- rules_nsga2   Rules+NSGA-II（规则松弛硬约束 + 优先级偏移 + 约束占优）
+
+2026-11-11 口径重构：
+- 需求/脆弱列经 config.demand_col_for / vulnerable_col_for（适龄化）；
+- EvalContext 注入路网距离矩阵（network.matrix，basis 留痕 audit_json）；
+- 候选合成盲区判定同步用路网矩阵切片（k-medoids/最小间距保持直线）。
+
+落表 optimization.street_optimization_v2（PK street+type+method，幂等 upsert）。
+"""
+from __future__ import annotations
+
+import csv
+import json
+from dataclasses import asdict
+from pathlib import Path
+
+import numpy as np
+
+from .. import config
+from ..dataio import loaders
+from ..db.postgis_client import PostGISClient
+from ..diagnosis.engine import classify_morphology
+from ..diagnosis.standards import load_standards
+from ..network.accessibility import NetworkAccessibilityEngine
+from ..network.matrix import network_distance_matrix
+from .candidates import synthesize_candidates
+from .evaluator import EvalContext, EvalResult
+from .greedy import greedy_select
+from .nsga2 import nsga2_select
+from .rule_constraints import merge_approved_rule_constraints
+
+DDL = """
+CREATE SCHEMA IF NOT EXISTS optimization;
+CREATE TABLE IF NOT EXISTS optimization.street_optimization_v2 (
+    street_name text NOT NULL,
+    facility_type text NOT NULL,
+    method text NOT NULL,
+    scenario_type text,
+    n_new int,
+    before_coverage numeric,
+    after_coverage numeric,
+    before_gini numeric,
+    after_gini numeric,
+    before_vulnerable numeric,
+    after_vulnerable numeric,
+    before_travel numeric,
+    after_travel numeric,
+    selected_json jsonb,
+    constraints_json jsonb,
+    audit_json jsonb,
+    updated_at timestamptz DEFAULT now(),
+    PRIMARY KEY (street_name, facility_type, method)
+);
+"""
+
+UPSERT = """
+INSERT INTO optimization.street_optimization_v2 (
+    street_name, facility_type, method, scenario_type, n_new,
+    before_coverage, after_coverage, before_gini, after_gini,
+    before_vulnerable, after_vulnerable, before_travel, after_travel,
+    selected_json, constraints_json, audit_json)
+VALUES (%(street_name)s, %(facility_type)s, %(method)s, %(scenario_type)s, %(n_new)s,
+    %(before_coverage)s, %(after_coverage)s, %(before_gini)s, %(after_gini)s,
+    %(before_vulnerable)s, %(after_vulnerable)s, %(before_travel)s, %(after_travel)s,
+    %(selected_json)s, %(constraints_json)s, %(audit_json)s)
+ON CONFLICT (street_name, facility_type, method) DO UPDATE SET
+    scenario_type=EXCLUDED.scenario_type, n_new=EXCLUDED.n_new,
+    before_coverage=EXCLUDED.before_coverage, after_coverage=EXCLUDED.after_coverage,
+    before_gini=EXCLUDED.before_gini, after_gini=EXCLUDED.after_gini,
+    before_vulnerable=EXCLUDED.before_vulnerable, after_vulnerable=EXCLUDED.after_vulnerable,
+    before_travel=EXCLUDED.before_travel, after_travel=EXCLUDED.after_travel,
+    selected_json=EXCLUDED.selected_json, constraints_json=EXCLUDED.constraints_json,
+    audit_json=EXCLUDED.audit_json, updated_at=now();
+"""
+
+
+def _load_diag(client: PostGISClient, street: str, ftype: str) -> dict:
+    row = client.query_one(
+        "SELECT * FROM diagnostic.street_diagnostics_v2 "
+        "WHERE street_name=%s AND facility_type=%s",
+        [street, ftype],
+    )
+    return dict(row) if row else {}
+
+
+def street_boundary_geom(client: PostGISClient, street: str):
+    """读取街道边界并解码为 shapely 几何（查询下沉 loaders，此处保留解码别名）。
+
+    closed_loop / agents4d 沿用本入口；shapely 解码供候选过滤 contains 判定，
+    路网引擎对 WKB hex 另有内部解码。
+    """
+    import shapely
+
+    raw = loaders.street_boundary_geom(client, street)
+    if raw is None:
+        raise ValueError(f"街道不存在：{street}")
+    if isinstance(raw, memoryview):
+        raw = bytes(raw)
+    return shapely.from_wkb(raw) if isinstance(raw, (str, bytes)) else raw
+
+
+def optimize_street(
+    client: PostGISClient,
+    street: str,
+    facility_type: str,
+    methods: tuple[str, ...] = ("greedy", "nsga2", "rules_nsga2"),
+    use_cell_cache: bool = True,
+    net_engine: NetworkAccessibilityEngine | None = None,
+) -> list[dict]:
+    """单街道 × 单类型三方法优化（路网主口径 + 适龄需求列）。
+
+    距离矩阵在入口一次性算好（n_cells × (n_exist+候选池)）注入 EvalContext，
+    NSGA-II 内层纯 numpy 列切片零改动；net_engine 可跨街道共享。
+    """
+    std = load_standards(client, facility_type)
+    catchment = std.access_time.value if std.access_time else 15.0
+    catchment_m = catchment / 60.0 * (config.WALK_SPEED_KMH * 1000.0)
+    cells = loaders.load_street_cells(client, street, use_cache=use_cell_cache)
+    if cells["pop"].size == 0:
+        return []
+    meta = loaders.street_meta(client, street)
+    boundary_geom = street_boundary_geom(client, street)
+
+    demand_col = config.demand_col_for(facility_type)
+    vulnerable_col = config.vulnerable_col_for(facility_type)
+    vul_metric = config.vulnerable_metric_for(facility_type)
+
+    supply = loaders.load_supply(client, street, facility_type, buffer_m=catchment_m)
+    ex_lon = np.array([f["lon"] for f in supply], dtype=float)
+    ex_lat = np.array([f["lat"] for f in supply], dtype=float)
+
+    cell_lon = np.asarray(cells["lon"], dtype=float)
+    cell_lat = np.asarray(cells["lat"], dtype=float)
+
+    # 路网矩阵（先 cells×现有设施，供盲区判定与评估同源同口径；候选点确定后扩全矩阵）
+    dist_exist, basis = None, "straightline"
+    engine = None
+    if config.ACCESSIBILITY_MODE == "network":
+        engine = net_engine or NetworkAccessibilityEngine()
+        dist_exist, basis = network_distance_matrix(
+            engine, boundary_geom, street,
+            cell_lon, cell_lat, ex_lon, ex_lat, max_time=int(round(catchment)),
+        )
+        if basis != "network":
+            print(f"[optimize] {street} × {facility_type} 路网不可用，回退直线（basis={basis}）")
+
+    cand, excluded = synthesize_candidates(
+        cell_lon, cell_lat, np.asarray(cells[demand_col], dtype=float),
+        ex_lon, ex_lat, catchment_m,
+        n_target=config.N_NEW_CAP, boundary_geom=boundary_geom,
+        dist_to_existing=dist_exist,
+    )
+    if not cand:
+        return []
+
+    all_lon = np.concatenate([ex_lon, np.array([c.lon for c in cand])])
+    all_lat = np.concatenate([ex_lat, np.array([c.lat for c in cand])])
+    vul = np.asarray(cells[vulnerable_col], dtype=float)
+
+    ctx = EvalContext(
+        cell_lon=cell_lon, cell_lat=cell_lat, fac_lon=all_lon, fac_lat=all_lat,
+        pop=np.asarray(cells[demand_col], dtype=float), vulnerable=vul,
+        catchment_m=catchment_m, n_exist=len(supply),
+    )
+    if engine is not None:
+        dist, _b = network_distance_matrix(
+            engine, boundary_geom, street,
+            cell_lon, cell_lat, all_lon, all_lat, max_time=int(round(catchment)),
+        )
+        ctx.dist = dist
+        ctx.basis = basis
+
+    diag = _load_diag(client, street, facility_type)
+    baseline_travel = ctx.evaluate([]).avg_travel_time_min
+    constraints = merge_approved_rule_constraints(
+        client, facility_type, street, diag,
+        baseline_travel_min=min(baseline_travel, 1e9),
+        vulnerable_metric=vul_metric,
+    )
+
+    n_cap = config.N_NEW_CAP
+    # -- 四维价值智能体多轮协商（SYNPLAN_NEGOTIATION_ROUNDS>0 时启用；0=与 W3 同解）--
+    neg_log: list[dict] = []
+    if config.NEGOTIATION_ROUNDS > 0:
+        from ..agents4d import run_negotiation
+        from ..loop.after_action_review import memories_for_negotiation
+
+        probe_sel, _tr, _st = greedy_select(ctx, n_cap, None)
+        neg = run_negotiation(constraints, ctx.evaluate(probe_sel),
+                              vulnerable_metric=vul_metric, diag=diag,
+                              memories=memories_for_negotiation(
+                                  client, street, facility_type,
+                                  scenario=str(diag.get("scenario_type") or "")) or None)
+        constraints = neg.constraints
+        neg_log = neg.rounds
+    results: list[dict] = []
+    for method in methods:
+        if method == "greedy":
+            sel, trace, stop = greedy_select(ctx, n_cap, None)
+        elif method == "nsga2":
+            sel, best, pareto = nsga2_select(ctx, n_cap, None)
+            stop = f"pareto_knee(|F0|={len(pareto)})"
+        elif method == "rules_nsga2":
+            sel, best, pareto = nsga2_select(ctx, n_cap, constraints)
+            stop = f"rule_feasible_knee(|F0|={len(pareto)})"
+        else:
+            continue
+        before = ctx.evaluate([])
+        after = ctx.evaluate(sel)
+        row = {
+            "street_name": street,
+            "facility_type": facility_type,
+            "method": method,
+            "scenario_type": diag.get("scenario_type") or classify_morphology(meta.get("isf")),
+            "n_new": after.n_new,
+            "before_coverage": round(before.coverage, 4),
+            "after_coverage": round(after.coverage, 4),
+            "before_gini": round(before.accessibility_gini, 4),
+            "after_gini": round(after.accessibility_gini, 4),
+            "before_vulnerable": round(before.vulnerable_coverage, 4),
+            "after_vulnerable": round(after.vulnerable_coverage, 4),
+            "before_travel": round(min(before.avg_travel_time_min, 999), 2),
+            "after_travel": round(min(after.avg_travel_time_min, 999), 2),
+            "selected_json": json.dumps([
+                {"cand_id": cand[i].cand_id, "lon": cand[i].lon, "lat": cand[i].lat,
+                 "source": cand[i].source} for i in sel
+            ], ensure_ascii=False),
+            "constraints_json": json.dumps({
+                "min_coverage": constraints.min_coverage,
+                "max_gini": constraints.max_gini,
+                "min_vulnerable": constraints.min_vulnerable,
+                "max_avg_travel_time": constraints.max_avg_travel_time,
+                "rule_soft_constraints": constraints.rule_soft_constraints,
+                "rule_priority_offsets": constraints.rule_priority_offsets,
+            }, ensure_ascii=False),
+            "audit_json": json.dumps({
+                "rule_audit": constraints.audit,
+                "negotiation_rounds": neg_log,
+                "candidate_pool": len(cand),
+                "candidate_excluded": excluded,
+                "stop_reason": stop,
+                "catchment_m": catchment_m,
+                "n_exist": len(supply),
+                "metric_basis": ctx.basis,
+                "demand_col": demand_col,
+                "demand_pop": float(np.asarray(cells[demand_col], dtype=float).sum()),
+                "vulnerable_col": vulnerable_col,
+                "vulnerable_metric": vul_metric,
+            }, ensure_ascii=False),
+        }
+        results.append(row)
+    return results
+
+
+def persist(rows: list[dict], client: PostGISClient) -> int:
+    client.execute(DDL)
+    n = 0
+    for r in rows:
+        client.execute(UPSERT, {**r, "selected_json": r["selected_json"],
+                                "constraints_json": r["constraints_json"],
+                                "audit_json": r["audit_json"]})
+        n += 1
+    return n
+
+
+def export_csv(rows: list[dict]) -> Path:
+    out_dir = config.OUTPUT_DIR / "optimization"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / "street_optimization_v2.csv"
+    fields = [k for k in rows[0].keys() if not k.endswith("_json")]
+    with out.open("w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(rows)
+    return out

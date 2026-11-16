@@ -1,0 +1,103 @@
+{
+ "n": 103,
+ "cov_min": 0.656,
+ "cov_max": 1.0,
+ "cov_below_0.8": 4,
+ "severities": {
+  "high": 1,
+  "medium": 9,
+  "low": 93
+ },
+ "lowest10": [
+  {
+   "street_name": "宗关街道",
+   "facility_type": "幼儿园",
+   "cov": "0.656",
+   "gap": "0.244",
+   "access_severity": "high",
+   "scale_gap": "0.000",
+   "cdi": "0.292"
+  },
+  {
+   "street_name": "汉水桥街道",
+   "facility_type": "幼儿园",
+   "cov": "0.787",
+   "gap": "0.113",
+   "access_severity": "medium",
+   "scale_gap": "0.000",
+   "cdi": "0.167"
+  },
+  {
+   "street_name": "二七街街道",
+   "facility_type": "幼儿园",
+   "cov": "0.790",
+   "gap": "0.110",
+   "access_severity": "medium",
+   "scale_gap": "0.000",
+   "cdi": "0.144"
+  },
+  {
+   "street_name": "首义路街街道",
+   "facility_type": "幼儿园",
+   "cov": "0.792",
+   "gap": "0.108",
+   "access_severity": "medium",
+   "scale_gap": "0.000",
+   "cdi": "0.175"
+  },
+  {
+   "street_name": "汉水桥街道",
+   "facility_type": "小学",
+   "cov": "0.804",
+   "gap": "0.096",
+   "access_severity": "medium",
+   "scale_gap": "0.000",
+   "cdi": "0.171"
+  },
+  {
+   "street_name": "劳动街街道",
+   "facility_type": "幼儿园",
+   "cov": "0.835",
+   "gap": "0.065",
+   "access_severity": "medium",
+   "scale_gap": "0.000",
+   "cdi": "0.110"
+  },
+  {
+   "street_name": "花桥街街道",
+   "facility_type": "幼儿园",
+   "cov": "0.838",
+   "gap": "0.062",
+   "access_severity": "medium",
+   "scale_gap": "0.000",
+   "cdi": "0.083"
+  },
+  {
+   "street_name": "中南路街街道",
+   "facility_type": "幼儿园",
+   "cov": "0.841",
+   "gap": "0.059",
+   "access_severity": "medium",
+   "scale_gap": "0.000",
+   "cdi": "0.113"
+  },
+  {
+   "street_name": "钢都花园街道",
+   "facility_type": "小学",
+   "cov": "0.842",
+   "gap": "0.058",
+   "access_severity": "medium",
+   "scale_gap": "0.000",
+   "cdi": "0.079"
+  },
+  {
+   "street_name": "紫阳街街道",
+   "facility_type": "幼儿园",
+   "cov": "0.844",
+   "gap": "0.056",
+   "access_severity": "medium",
+   "scale_gap": "0.000",
+   "cdi": "0.119"
+  }
+ ]
+}

@@ -1,0 +1,1202 @@
+{
+ "type": "FeatureCollection",
+ "name": "typical_street_new_sites",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.425038,
+     30.455766
+    ]
+   },
+   "properties": {
+    "street": "佛祖岭街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c001_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.46042,
+     30.441268
+    ]
+   },
+   "properties": {
+    "street": "佛祖岭街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c004_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.440741,
+     30.482506
+    ]
+   },
+   "properties": {
+    "street": "佛祖岭街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c006_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.444616,
+     30.459741
+    ]
+   },
+   "properties": {
+    "street": "佛祖岭街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c008_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.438576,
+     30.409804
+    ]
+   },
+   "properties": {
+    "street": "佛祖岭街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c011_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.427359,
+     30.466783
+    ]
+   },
+   "properties": {
+    "street": "佛祖岭街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c013_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.454442,
+     30.445888
+    ]
+   },
+   "properties": {
+    "street": "佛祖岭街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c020_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.456137,
+     30.472886
+    ]
+   },
+   "properties": {
+    "street": "佛祖岭街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c022_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.210415,
+     30.550417
+    ]
+   },
+   "properties": {
+    "street": "四新地区管委会",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c000_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.229279,
+     30.547084
+    ]
+   },
+   "properties": {
+    "street": "四新地区管委会",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c001_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.222473,
+     30.54625
+    ]
+   },
+   "properties": {
+    "street": "四新地区管委会",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c002_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.202666,
+     30.539867
+    ]
+   },
+   "properties": {
+    "street": "四新地区管委会",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c003_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.219419,
+     30.537235
+    ]
+   },
+   "properties": {
+    "street": "四新地区管委会",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c004_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.198211,
+     30.531983
+    ]
+   },
+   "properties": {
+    "street": "四新地区管委会",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c005_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.205607,
+     30.526534
+    ]
+   },
+   "properties": {
+    "street": "四新地区管委会",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c006_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.213897,
+     30.528096
+    ]
+   },
+   "properties": {
+    "street": "四新地区管委会",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c007_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.421873,
+     30.652132
+    ]
+   },
+   "properties": {
+    "street": "工人村街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c000_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.411351,
+     30.651026
+    ]
+   },
+   "properties": {
+    "street": "工人村街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c001_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.422986,
+     30.639566
+    ]
+   },
+   "properties": {
+    "street": "工人村街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c005_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.42698,
+     30.634481
+    ]
+   },
+   "properties": {
+    "street": "工人村街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c008_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.330123,
+     30.715219
+    ]
+   },
+   "properties": {
+    "street": "滠口街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c001_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.350494,
+     30.728574
+    ]
+   },
+   "properties": {
+    "street": "滠口街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c002_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.319316,
+     30.741942
+    ]
+   },
+   "properties": {
+    "street": "滠口街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c004_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.350452,
+     30.697325
+    ]
+   },
+   "properties": {
+    "street": "滠口街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c005_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.324755,
+     30.719579
+    ]
+   },
+   "properties": {
+    "street": "滠口街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c006_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.319609,
+     30.77336
+    ]
+   },
+   "properties": {
+    "street": "滠口街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c007_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.340476,
+     30.728594
+    ]
+   },
+   "properties": {
+    "street": "滠口街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c011_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.340043,
+     30.74236
+    ]
+   },
+   "properties": {
+    "street": "滠口街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c020_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.601525,
+     30.535416
+    ]
+   },
+   "properties": {
+    "street": "左岭街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c001_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.617742,
+     30.535445
+    ]
+   },
+   "properties": {
+    "street": "左岭街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c003_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.607844,
+     30.495205
+    ]
+   },
+   "properties": {
+    "street": "左岭街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c010_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.592573,
+     30.526635
+    ]
+   },
+   "properties": {
+    "street": "左岭街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c011_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.623671,
+     30.491892
+    ]
+   },
+   "properties": {
+    "street": "左岭街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c012_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.593686,
+     30.513807
+    ]
+   },
+   "properties": {
+    "street": "左岭街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c018_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.601062,
+     30.463696
+    ]
+   },
+   "properties": {
+    "street": "左岭街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c020_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.59729,
+     30.486475
+    ]
+   },
+   "properties": {
+    "street": "左岭街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c025_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.536746,
+     30.391522
+    ]
+   },
+   "properties": {
+    "street": "龙泉街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c001_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.475112,
+     30.400498
+    ]
+   },
+   "properties": {
+    "street": "龙泉街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c004_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.51627,
+     30.409464
+    ]
+   },
+   "properties": {
+    "street": "龙泉街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c006_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.506438,
+     30.387982
+    ]
+   },
+   "properties": {
+    "street": "龙泉街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c009_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.490748,
+     30.391753
+    ]
+   },
+   "properties": {
+    "street": "龙泉街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c012_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.527178,
+     30.383347
+    ]
+   },
+   "properties": {
+    "street": "龙泉街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c021_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.585408,
+     30.334448
+    ]
+   },
+   "properties": {
+    "street": "龙泉街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c022_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.462406,
+     30.398262
+    ]
+   },
+   "properties": {
+    "street": "龙泉街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c024_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.49877,
+     30.175902
+    ]
+   },
+   "properties": {
+    "street": "舒安街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c007_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.508705,
+     30.054831
+    ]
+   },
+   "properties": {
+    "street": "舒安街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c008_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.501232,
+     30.155358
+    ]
+   },
+   "properties": {
+    "street": "舒安街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c014_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.520362,
+     30.068098
+    ]
+   },
+   "properties": {
+    "street": "舒安街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c017_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.508256,
+     30.108127
+    ]
+   },
+   "properties": {
+    "street": "舒安街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c024_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.346319,
+     30.949063
+    ]
+   },
+   "properties": {
+    "street": "罗汉寺街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c000_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.341388,
+     30.949066
+    ]
+   },
+   "properties": {
+    "street": "罗汉寺街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c001_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.286964,
+     30.925908
+    ]
+   },
+   "properties": {
+    "street": "罗汉寺街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c002_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.322682,
+     31.020991
+    ]
+   },
+   "properties": {
+    "street": "罗汉寺街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c005_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.321946,
+     30.98533
+    ]
+   },
+   "properties": {
+    "street": "罗汉寺街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c012_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.293911,
+     30.966867
+    ]
+   },
+   "properties": {
+    "street": "罗汉寺街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c018_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.295583,
+     30.940334
+    ]
+   },
+   "properties": {
+    "street": "罗汉寺街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c019_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.320509,
+     30.926843
+    ]
+   },
+   "properties": {
+    "street": "罗汉寺街道",
+    "facility_type": "基层医疗卫生机构",
+    "cand_id": "c020_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.408538,
+     30.46386
+    ]
+   },
+   "properties": {
+    "street": "关东街道",
+    "facility_type": "小学",
+    "cand_id": "c000_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.424819,
+     30.499981
+    ]
+   },
+   "properties": {
+    "street": "关东街道",
+    "facility_type": "小学",
+    "cand_id": "c002_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.402884,
+     30.507828
+    ]
+   },
+   "properties": {
+    "street": "关东街道",
+    "facility_type": "小学",
+    "cand_id": "c005_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.420032,
+     30.491328
+    ]
+   },
+   "properties": {
+    "street": "关东街道",
+    "facility_type": "小学",
+    "cand_id": "c008_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.397113,
+     30.472128
+    ]
+   },
+   "properties": {
+    "street": "关东街道",
+    "facility_type": "小学",
+    "cand_id": "c010_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.415282,
+     30.482452
+    ]
+   },
+   "properties": {
+    "street": "关东街道",
+    "facility_type": "小学",
+    "cand_id": "c016_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.412515,
+     30.455207
+    ]
+   },
+   "properties": {
+    "street": "关东街道",
+    "facility_type": "小学",
+    "cand_id": "c021_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.375119,
+     30.438475
+    ]
+   },
+   "properties": {
+    "street": "关东街道",
+    "facility_type": "小学",
+    "cand_id": "c027_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.329361,
+     30.347513
+    ]
+   },
+   "properties": {
+    "street": "纸坊街道",
+    "facility_type": "小学",
+    "cand_id": "c001_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.329935,
+     30.369194
+    ]
+   },
+   "properties": {
+    "street": "纸坊街道",
+    "facility_type": "小学",
+    "cand_id": "c004_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.802792,
+     30.840846
+    ]
+   },
+   "properties": {
+    "street": "邾城街道",
+    "facility_type": "小学",
+    "cand_id": "c000_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.806094,
+     30.830417
+    ]
+   },
+   "properties": {
+    "street": "邾城街道",
+    "facility_type": "小学",
+    "cand_id": "c009_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.815307,
+     30.846203
+    ]
+   },
+   "properties": {
+    "street": "邾城街道",
+    "facility_type": "小学",
+    "cand_id": "c022_blind_zone_grid",
+    "source": "blind_zone_grid",
+    "source_zh": "盲区栅格"
+   }
+  }
+ ]
+}

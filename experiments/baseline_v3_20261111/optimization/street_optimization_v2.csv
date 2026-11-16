@@ -1,0 +1,10 @@
+﻿street_name,facility_type,method,scenario_type,n_new,before_coverage,after_coverage,before_gini,after_gini,before_vulnerable,after_vulnerable,before_travel,after_travel
+关东街道,小学,greedy,high_built,8,0.4616,0.6479,0.7735,0.6448,0.4616,0.6479,4.75,6.24
+关东街道,小学,nsga2,high_built,8,0.4616,0.6461,0.7735,0.6432,0.4616,0.6461,4.75,6.21
+关东街道,小学,rules_nsga2,high_built,8,0.4616,0.6479,0.7735,0.6448,0.4616,0.6479,4.75,6.24
+纸坊街道,小学,greedy,mixed_built,4,0.8143,0.8874,0.6416,0.5791,0.8143,0.8874,6.92,7.3
+纸坊街道,小学,nsga2,mixed_built,2,0.8143,0.8447,0.6416,0.6004,0.8143,0.8447,6.92,6.96
+纸坊街道,小学,rules_nsga2,mixed_built,2,0.8143,0.8447,0.6416,0.6004,0.8143,0.8447,6.92,6.96
+邾城街道,小学,greedy,low_built,5,0.6643,0.7948,0.7826,0.6796,0.6643,0.7948,6.42,7.06
+邾城街道,小学,nsga2,low_built,3,0.6643,0.7565,0.7826,0.7098,0.6643,0.7565,6.42,6.71
+邾城街道,小学,rules_nsga2,low_built,3,0.6643,0.7565,0.7826,0.7098,0.6643,0.7565,6.42,6.71

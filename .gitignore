@@ -1,0 +1,28 @@
+# secrets — never commit
+.env
+
+# GitHub hard limit: files >100MB are rejected by remote (kept on disk)
+data/dem/湖北省_全国高程数据30.tif
+data/pop/chn_T_F_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_T_M_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_00_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_01_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_05_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_10_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_15_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_20_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_25_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_30_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_35_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_40_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_45_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_50_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_55_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_60_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_65_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_70_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_75_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_80_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_85_2025_CN_100m_R2025A_v1.tif
+data/pop/chn_t_90_2025_CN_100m_R2025A_v1.tif
+交付包_20261105/数据库复原/hx_data_schema.sql
