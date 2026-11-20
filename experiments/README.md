@@ -29,6 +29,21 @@ python -m synplan deliver           # 成果包从当前 run 目录收编
 
 ## 现有内容
 
-| 目录 | 性质 |
+| 目录/文件 | 性质 |
 |---|---|
 | `baseline_v3_20261111/` | 口径重构 v3 正式基线（只读存档，见其 README） |
+| `run_20261115_baseline/` `run_20261115_agents/` | 2026-11-15/16 正式双配置全市跑批（688 诊断+1755 优化+闭环；表A-表D 证据源） |
+| `run_20261119_radius/` | 表H' 半径通道全市验证（--no-persist 零落库，55.9% 咬合） |
+| `run_20261120_split/` | ★ 二期初高中拆分口径全部产物（E2-E5，即将创建；`--no-persist --resume` 模式） |
+| `sweep_20261118/` | 表G 参数响应面（8 点 × 36 组合） |
+| `loop_panel_20261118.csv` `radius_panel_20261118.csv` | 表F/表H 面板数据 |
+| `ablation_20261115.md` | 证据链文档：表A-表H'（二期表 I/I' 续写于此） |
+| `FORMAL_RUN_LOG_20261115.md` | 执行日志（补充实验 1-5 已记） |
+| `edu_split_analysis_20261119.md` | 初高中识别方法与依据分析 |
+| `_smoke*` / `archive*` | 冒烟与归档（可随时清理） |
+
+## 断点续跑（2026-11-20 起）
+
+长跑批统一用 `run_citywide.py --no-persist --resume`：每组合完成即写检查点
+（`checkpoint.jsonl`），CSV 每 10 组合增量合并落盘；LLM 必需模式（`SYNPLAN_LLM_REQUIRED=1`）
+下调用失败自动中止（exit 2），修复网络/额度后**原命令重跑即续跑**，已完成组合不重算。

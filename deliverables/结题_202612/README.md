@@ -19,7 +19,7 @@
 python -m synplan selfcheck
 python -m synplan rule-audit
 python -m synplan standards
-python -m synplan edu-import            # OSM 试跑；用户数据: --file <路径>
+python -m synplan edu-import            # 多源教育 POI 已导入 22877 处；替换数据: --file <路径>（幂等）
 python -m synplan diagnose
 python -m synplan optimize
 python -m synplan simulate
