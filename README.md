@@ -8,10 +8,11 @@
 |---|---|
 | [项目结构说明.md](项目结构说明.md) | 代码库全景、synplan 各子包、数据/缓存、脚本清单、标准流程、运行开关、二期状态 |
 | [report/结题研究报告.md](report/结题研究报告.md) | 结题报告十章（2026-11-19 按正式跑批全量刷新） |
-| [report/智能体设计与空间优化实验设计报告.md](report/智能体设计与空间优化实验设计报告.md) | 智能体四层设计 + 优化配置 + 二期实验矩阵（E1-E5）与假设 H1-H5 |
+| [report/智能体设计与空间优化实验设计报告.md](report/智能体设计与空间优化实验设计报告.md) | 智能体四层设计 + 优化配置 + 运算模型详述（地理计算/NSGA-II）+ 二期实验矩阵（E1-E5）与假设 H1-H5 |
 | [experiments/README.md](experiments/README.md) | run 目录约定、断点续跑用法、既有实验清单 |
 | [experiments/ablation_20261115.md](experiments/ablation_20261115.md) | 消融证据链：表A-表H'（半径通道 5.6%→52.8%→55.9%） |
 | [deliverables/结题_202612/](deliverables/结题_202612/README.md) | 结题成果包五分册 |
+| [report/项目介绍PPT内容大纲.md](report/项目介绍PPT内容大纲.md) | 项目介绍 PPT 十六页大纲（含时间分配与删减适配） |
 | [项目书.docx](项目书.docx) | 课题任务书（只读） |
 
 ## 核心概念（30 秒版）
