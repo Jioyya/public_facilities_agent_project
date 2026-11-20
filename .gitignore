@@ -26,3 +26,4 @@ data/pop/chn_t_80_2025_CN_100m_R2025A_v1.tif
 data/pop/chn_t_85_2025_CN_100m_R2025A_v1.tif
 data/pop/chn_t_90_2025_CN_100m_R2025A_v1.tif
 交付包_20261105/数据库复原/hx_data_schema.sql
+__pycache__/
