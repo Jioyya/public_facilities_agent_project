@@ -125,6 +125,10 @@ def negotiate_street(client, street: str, facility_type: str,
                                base.rule_soft_constraints.get("min_vulnerable", 0.0)],
             },
         }
+        # L3 条款依据包：绑定条款原文 + 检索语料（模型只能引用见过的真实编号）
+        from ..knowledge.clause_retrieval import build_proposal_context
+
+        context = build_proposal_context(client, facility_type, context)
         proposals = propose_constraints(context, f"街道：{street}；类型：{facility_type}")
         try:
             known = {r["rule_id"] for r in client.query(
@@ -201,4 +205,28 @@ def export_results(results: list[dict]) -> list:
         p_llm.write_text(json.dumps({"accepted": llm_rows, "rejected": rej_rows},
                                     ensure_ascii=False, indent=2), encoding="utf-8")
         paths.append(p_llm)
+        # 人类可读审核报告（接纳/拒绝全过程 + 条款依据）
+        from ..knowledge.clause_retrieval import enrich_proposals as _enrich, review_markdown
+        from ..db.postgis_client import PostGISClient
+
+        client2 = PostGISClient()
+        try:
+            acc_e = _enrich(client2, llm_rows)
+            rej_e = _enrich(client2, rej_rows)
+        finally:
+            client2.close()
+        md = ["# LLM 提案审核（negotiate 会话汇总）", ""]
+        for r in results:
+            if not r["llm_accepted"] and not r["llm_rejected"]:
+                continue
+            acc = [p for p in acc_e if p.get("street_name") == r["street_name"]
+                   and p.get("facility_type") == r["facility_type"]]
+            rej = [p for p in rej_e if p.get("street_name") == r["street_name"]
+                   and p.get("facility_type") == r["facility_type"]]
+            md.append(review_markdown(
+                {"street": r["street_name"], "ftype": r["facility_type"]}, acc, rej,
+                r.get("base_bounds"), r.get("final_bounds")))
+        p_md = out_dir / "llm_proposals_review.md"
+        p_md.write_text("\n".join(md), encoding="utf-8")
+        paths.append(p_md)
     return paths

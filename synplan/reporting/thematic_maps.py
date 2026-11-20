@@ -116,6 +116,9 @@ def _choropleth(
     return _finish(fig, out)
 
 
+COVERAGE_MINUTES = {"幼儿园": 10, "小学": 15, "中学": 15, "基层医疗卫生机构": 15}
+
+
 def coverage_maps(gdf, diag_dir: Path, types: list[str]) -> list[Path]:
     """图 1：四类设施全域覆盖率分级（各一张，蓝渐变）。"""
     outs = []
@@ -123,9 +126,10 @@ def coverage_maps(gdf, diag_dir: Path, types: list[str]) -> list[Path]:
         csv_p = diag_dir / f"street_diagnostics_v2_{t}.csv"
         if not csv_p.exists():
             continue
+        mins = COVERAGE_MINUTES.get(t, 15)
         outs.append(_choropleth(
             gdf, csv_p, "coverage_rate",
-            f"武汉市街道级 {t} 覆盖率（直线口径）", CMAP_BLUE,
+            f"武汉市街道级 {t} 覆盖率（步行路网 {mins}min 口径）", CMAP_BLUE,
             norm=Normalize(0, 1), out_name=f"fig01_coverage_{t}.png",
         ))
     return outs
@@ -178,12 +182,12 @@ def lorenz_curves(diag_dir: Path, types: list[str]) -> Path:
     """
     import pandas as pd
 
-    # 直接标注手工错位排布（edu 三曲线右下角近重合，自动放置必碰撞）
+    # 直接标注手工错位排布（四曲线右下角近重合，自动放置必碰撞）
     label_pos = {
+        "基层医疗卫生机构": (0.80, 0.315),
         "幼儿园": (0.80, 0.235),
         "小学": (0.80, 0.155),
         "中学": (0.80, 0.075),
-        "基层医疗卫生机构": (0.33, 0.42),
     }
     fig, ax = plt.subplots(figsize=(6.5, 6))
     for t in types:

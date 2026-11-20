@@ -33,9 +33,9 @@ TYPE_SHORT = {"基层医疗卫生机构": "基层医疗", "小学": "小学", "�
 # 18 张图件清单（编号 → 文件 → 说明）
 FIGURE_MANIFEST = [
     ("图1a-1d", "fig01_coverage_基层医疗卫生机构.png", "基层医疗街道级覆盖率分级（路网 15min 口径）"),
-    ("图1b", "fig01_coverage_小学.png", "小学覆盖率分级"),
-    ("图1c", "fig01_coverage_幼儿园.png", "幼儿园覆盖率分级"),
-    ("图1d", "fig01_coverage_中学.png", "中学覆盖率分级"),
+    ("图1b", "fig01_coverage_小学.png", "小学覆盖率分级（步行路网 15min 口径）"),
+    ("图1c", "fig01_coverage_幼儿园.png", "幼儿园覆盖率分级（步行路网 10min 口径）"),
+    ("图1d", "fig01_coverage_中学.png", "中学覆盖率分级（步行路网 15min 口径）"),
     ("图5", "fig05_cdi4d_基层医疗卫生机构.png", "四维综合缺口指数 CDI 空间分布"),
     ("图9", "fig09_lorenz_coverage.png", "街道级覆盖人口洛伦兹曲线（人口加权）"),
     ("图10", "fig10_severity_distribution.png", "四类设施诊断严重度分布"),
@@ -149,7 +149,7 @@ def generate_missing_figures() -> list[Path]:
 # ---------------------------------------------------------------------------
 
 _COUNT_QUERIES = [
-    ("规则库 rules_norm（指标区间条款）", "SELECT count(*) AS n FROM knowledge.rules_norm WHERE approved=TRUE"),
+    ("规则库 rules_norm（指标区间条款）", "SELECT count(*) AS n FROM knowledge.rules_norm WHERE review_status='approved'"),
     ("规则库 rules_service_requirements", "SELECT count(*) AS n FROM knowledge.rules_service_requirements"),
     ("规则库 rules_priorities（候选优先级）", "SELECT count(*) AS n FROM knowledge.rules_priorities WHERE active=TRUE"),
     ("规则库 rules_constraints（硬约束）", "SELECT count(*) AS n FROM knowledge.rules_constraints"),
@@ -157,7 +157,7 @@ _COUNT_QUERIES = [
     ("街道边界 data_boundaries", "SELECT count(*) AS n FROM data.data_boundaries"),
     ("医疗设施 data_facilities_health（全类）", "SELECT count(*) AS n FROM data.data_facilities_health"),
     ("基层医疗设施（type_level2 匹配）", "SELECT count(*) AS n FROM data.data_facilities_health WHERE type_level2='基层医疗卫生机构' OR type_level2_zh='基层医疗卫生机构' OR type_level3='基层医疗卫生机构' OR type_level3_zh='基层医疗卫生机构' OR type='基层医疗卫生机构'"),
-    ("教育设施 data_facilities_edu（待重导）", "SELECT count(*) AS n FROM data.data_facilities_edu"),
+    ("教育设施 data_facilities_edu（多源导入）", "SELECT count(*) AS n FROM data.data_facilities_edu"),
     ("四维诊断 diagnostic.street_diagnostics_v2", "SELECT count(*) AS n FROM diagnostic.street_diagnostics_v2"),
     ("优化方案 optimization.street_optimization_v2", "SELECT count(*) AS n FROM optimization.street_optimization_v2"),
     ("闭环仿真 optimization.street_closed_loop_v2", "SELECT count(*) AS n FROM optimization.street_closed_loop_v2"),

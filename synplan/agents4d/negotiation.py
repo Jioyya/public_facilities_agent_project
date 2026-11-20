@@ -142,6 +142,7 @@ def run_negotiation(
     external_proposals: list[dict] | None = None,
     diag: dict | None = None,
     memories: list[dict] | None = None,
+    radius_ctx: dict | None = None,
 ) -> NegotiationResult:
     """多轮协商主入口。
 
@@ -155,6 +156,11 @@ def run_negotiation(
              才消费，默认关时整体忽略——与基线逐比特一致）
     memories: recall_memory 取回的同类街道复盘记忆（升级⑥调制源：capacity_binding
              存在时附加减速；同上默认关忽略）
+    radius_ctx: 半径通道（方案R，SYNPLAN_RADIUS_CHANNEL=1 时由 optimizer 传入）：
+             {"R_m": 政策半径, "unmet_now": 现状 R 外未覆盖占比, "rule_id", "source_title"}。
+             新增第四维智能体「支撑能力-半径」：界 max_unmet_radius ideal=0（政策语义
+             "半径外无人"）严格起步，floor=unmet_now×(1−DIAG_FLOOR_GAP_RESTORE)
+             （改善承诺）；严重度未定义 → step_factor 仅承载记忆调制。
     """
     max_rounds = max_rounds if max_rounds is not None else config.NEGOTIATION_MAX_ROUNDS
     step = step if step is not None else config.NEGOTIATION_STEP
@@ -217,6 +223,13 @@ def run_negotiation(
                                     float(soft.get("min_vulnerable", 0.0) or 0.0),
                                     floors[_metric_of("min_vulnerable", vulnerable_metric)]),
     }
+    if radius_ctx is not None:
+        unmet_now = float(radius_ctx.get("unmet_now") or 0.0)
+        floor_unmet = round(unmet_now * (1.0 - float(config.DIAG_FLOOR_GAP_RESTORE)), 6)
+        # 插入于 perceive 循环前 → severity=""（半径锚无严重度语义）→
+        # step_factor = 1.0 × mem_factor（仅记忆调制），由下方 perceive 循环统一赋值
+        agents["支撑能力-半径"] = DimensionAgent(
+            "支撑能力-半径", "max_unmet_radius", "upper", 0.0, floor_unmet)
     if perceive:
         for a in agents.values():
             a.gap = diag_gap.get(a.field_name, 0.0)
@@ -229,6 +242,8 @@ def run_negotiation(
         "max_gini": float(getattr(probe, "accessibility_gini", 1.0)),
         "min_vulnerable": float(getattr(probe, "vulnerable_coverage", 0.0)),
     }
+    if radius_ctx is not None:
+        field_probe["max_unmet_radius"] = float(getattr(probe, "unmet_radius", 0.0))
 
     # 外部（LLM）提案进入初始界（clamp 到 [floor, ideal] 区间；越权部分记日志）
     by_field = {a.field_name: a for a in agents.values()}
@@ -255,6 +270,8 @@ def run_negotiation(
     bounds = {"min_coverage": float(constraints.min_coverage),
               "max_gini": float(constraints.max_gini),
               "min_vulnerable": float(constraints.min_vulnerable)}
+    if radius_ctx is not None:
+        bounds["max_unmet_radius"] = 0.0   # 政策语义"半径外无人"：严格起步，向 floor 松弛
     for lg in external_log:
         fname = {"coverage": "min_coverage", "accessibility_gini": "max_gini",
                  "vulnerable": "min_vulnerable"}.get(lg["metric"], "")
@@ -299,6 +316,16 @@ def run_negotiation(
     constraints.min_coverage = bounds["min_coverage"]
     constraints.max_gini = bounds["max_gini"]
     constraints.min_vulnerable = bounds["min_vulnerable"]
+    if "max_unmet_radius" in bounds:
+        constraints.max_unmet_radius = bounds["max_unmet_radius"]
+        constraints.audit.append({
+            "metric": "radius_anchor", "target": "max_unmet_radius",
+            "value": {"R_m": radius_ctx.get("R_m"),
+                      "unmet_now": round(float(radius_ctx.get("unmet_now") or 0.0), 4),
+                      "final_bound": round(float(constraints.max_unmet_radius), 4)},
+            "source": str(radius_ctx.get("source") or "service_radius_rule"),
+            "rule_id": str(radius_ctx.get("rule_id") or ""),
+        })
     constraints.audit.append({
         "metric": "negotiation", "target": "final_bounds",
         "value": {k: round(v, 4) for k, v in bounds.items()},

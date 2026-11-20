@@ -1,0 +1,21 @@
+﻿facility_type,dimension,metric,direction,standard_value,unit,source,provenance,strategy,conflict,severity,authority_level,legal_effect
+幼儿园,支撑能力,access_time,upper,10.0,minute,rule_binding,"规则绑定 NRM-ACT-F8D4617083DE《关于开展城市居住社区建设补短板行动的意见》/条款clause_61f0b2a3342d8561 (,10]",unique,False,soft,national,recommended
+幼儿园,支撑能力,coverage,lower,0.9,,methodology_default,方法学默认(0.9)：规则库无可用锚点，采用显式方法学默认值（报告须标注）,methodology_default,False,,,
+幼儿园,规模总量,capacity_population_ratio,lower,36.0,名/千人,rule_norm_direct,"规则直读 NRM-CPR-828166C2205E《武汉市新建地区公共设施配套标准指引》/条款clause_20c12e20530415b0 [36,)",unique,False,soft,local,recommended
+幼儿园,空间品质,accessibility_gini,upper,0.4,,methodology_default,方法学默认(0.4)：规则库无可用锚点，采用显式方法学默认值（报告须标注）,methodology_default,False,,,
+幼儿园,空间品质,child_coverage,lower,0.9,,methodology_default,方法学默认(0.9)：规则库无可用锚点，采用显式方法学默认值（报告须标注）,methodology_default,False,,,
+小学,支撑能力,access_time,upper,15.0,minute,rule_binding,"规则绑定 NRM-ACT-D278AA9F27A8《完整居住社区建设标准》/条款clause_2631a298ef7ca1bd (,15]",unique,False,soft,national,recommended
+小学,支撑能力,coverage,lower,0.9,,methodology_default,方法学默认(0.9)：规则库无可用锚点，采用显式方法学默认值（报告须标注）,methodology_default,False,,,
+小学,规模总量,capacity_population_ratio,lower,65.0,座/千人,rule_norm_direct,"规则直读 NRM-CPR-D34D8862B33C《武汉市新建地区公共设施配套标准指引》/条款clause_20c12e20530415b0 [65,)",unique,False,soft,local,recommended
+小学,空间品质,accessibility_gini,upper,0.4,,methodology_default,方法学默认(0.4)：规则库无可用锚点，采用显式方法学默认值（报告须标注）,methodology_default,False,,,
+小学,空间品质,child_coverage,lower,0.9,,methodology_default,方法学默认(0.9)：规则库无可用锚点，采用显式方法学默认值（报告须标注）,methodology_default,False,,,
+中学,支撑能力,access_time,upper,15.0,分钟,rule_norm_direct,"规则直读 NRM-COV-5B7782850832《国土空间规划城市体检评估规程》/条款clause_659cc95cf1831ece [15,)",unique,False,soft,national,recommended
+中学,支撑能力,coverage,lower,0.85,,methodology_default,方法学默认(0.85)：规则库无可用锚点，采用显式方法学默认值（报告须标注）,methodology_default,False,,,
+中学,规模总量,capacity_population_ratio,lower,35.0,座/千人,rule_norm_direct,"规则直读 NRM-CPR-287E3703E1E4《武汉市新建地区公共设施配套标准指引》/条款clause_20c12e20530415b0 [35,)",strictest_wins,False,soft,local,recommended
+中学,空间品质,accessibility_gini,upper,0.4,,methodology_default,方法学默认(0.4)：规则库无可用锚点，采用显式方法学默认值（报告须标注）,methodology_default,False,,,
+中学,空间品质,child_coverage,lower,0.85,,methodology_default,方法学默认(0.85)：规则库无可用锚点，采用显式方法学默认值（报告须标注）,methodology_default,False,,,
+基层医疗卫生机构,支撑能力,access_time,upper,15.0,minute,rule_binding,"规则绑定 NRM-ACT-5D22345CD3CB《武汉市国土空间总体规划（2021-2035年）（条文摘编）》/条款clause_f843801e46c6beb4 (,15]",unique,False,soft,local,recommended
+基层医疗卫生机构,支撑能力,coverage,lower,0.65,,methodology_default,方法学默认(0.65)：规则库无可用锚点，采用显式方法学默认值（报告须标注）,methodology_default,False,,,
+基层医疗卫生机构,规模总量,service_population,upper,100000.0,person,rule_norm_direct,"规则直读 NRM-POP-E812ED7C1BCE《社区卫生服务中心、站建设标准》/条款clause_7fede3f58282e6f6 [30000,100000]",severity,False,hard,national,mandatory
+基层医疗卫生机构,空间品质,accessibility_gini,upper,0.4,,methodology_default,方法学默认(0.4)：规则库无可用锚点，采用显式方法学默认值（报告须标注）,methodology_default,False,,,
+基层医疗卫生机构,空间品质,elderly_coverage,lower,0.6,,methodology_default,方法学默认(0.6)：规则库无可用锚点，采用显式方法学默认值（报告须标注）,methodology_default,False,,,

@@ -295,6 +295,15 @@ NEGOTIATION_MAX_ROUNDS = 3                # 多轮协商轮次上限
 NEGOTIATION_STEP = 0.25                   # 每轮向可谈区间下限让步的比例
 NEGOTIATION_EPS = 0.02                    # 收敛阈：各维张力 ≤ 此值即收敛
 LLM_PROPOSER = _get("LLM_PROPOSER", "off")   # off | deepseek（提案强制过规则校验器）
+# L1 升级：LLM 提案接入优化主路径（optimize_street 协商前）——默认关=与基线逐比特一致；
+# 开启后提案仍强制过 validate_proposals（白名单+rule_id 存在性+可谈区间），只作协商初始界
+LLM_IN_LOOP = _get("SYNPLAN_LLM_IN_LOOP", "0") not in {"0", "false", "False"}
+# LLM 必需模式（与 LLM_IN_LOOP 同开使用）：提案调用失败（额度/断网/格式错）时
+# 抛错中止跑批（检查点已保存，修复后 --resume 续跑），而非静默回退确定性协商——
+# 用于保证主实验（M3/E5）每行结果都是完整主栈产物
+LLM_REQUIRED = _get("SYNPLAN_LLM_REQUIRED", "0") not in {"0", "false", "False"}
+LLM_CLAUSE_PACK_N = int(_get("SYNPLAN_LLM_CLAUSE_PACK_N", "12"))    # 主依据条款包上限
+LLM_CLAUSE_SEARCH_N = int(_get("SYNPLAN_LLM_CLAUSE_SEARCH_N", "8"))  # 检索语料补充上限
 
 # ---------------------------------------------------------------------------
 # 复盘式反思 + 跨运行记忆（W6+ 升级：预测 vs 仿真实测偏差 → agent_memory）
@@ -315,6 +324,23 @@ DIAGNOSTIC_AGENTS = _get("SYNPLAN_DIAGNOSTIC_AGENTS", "0") not in {"0", "false",
 DIAG_SEVERITY_STEP_FACTOR = {"critical": 0.5, "high": 0.75}   # 其余 severity=1.0
 DIAG_MEMORY_STEP_FACTOR = 0.75            # capacity_binding 记忆存在时的附加减速因子
 DIAG_FLOOR_GAP_RESTORE = 0.25             # 诊断底线：floor ≥ 现状 + 25%·(ideal−现状)
+
+# ---------------------------------------------------------------------------
+# 半径通道（方案R，第二代升级；默认关=逐比特同基线）
+# 机制：服务半径规则锚（resolve_radius）→ 协商新增第四维「支撑能力-半径」：
+#   max_unmet_radius 界（ideal=0 严格起步，floor=现状未覆盖×(1−RESTORE) 改善承诺），
+#   经 RuleConstraints.violation 进 NSGA-II。不改变主口径（catchment/诊断/基线解）。
+# ---------------------------------------------------------------------------
+RADIUS_CHANNEL = _get("SYNPLAN_RADIUS_CHANNEL", "0") not in {"0", "false", "False"}
+# 半径语料内质量闸（gen2_radius_audit 审计结论，全库统一适用、可复现）
+# 设置一处=配置密度语义（非服务半径上限）；出入口=非半径；测算/缓冲=覆盖评估方法；避难=混合条款
+RADIUS_SEMANTIC_EXCLUDE = ("出入口", "测算", "缓冲", "避难", "设置一处")
+RADIUS_SANITY_M = (50.0, 5000.0)          # 半径数值合理区间（米）
+# 人工确认覆盖表 {facility_type: R}（resolve_radius 最优先，审计标 MANUAL）
+# 高中=1000m：LLM 条款消歧裁定（2026-11-20，置信0.88）——《武汉市新建地区公共设施配套标准指引》
+# "高中服务半径不宜大于1000m"（地方现行）优先于《征求意见稿2018》"高中无半径要求"（寄宿语义）；
+# 与初中锚点梯度自洽（幼500/小500/初500/高1000），完全中学条款反向印证 1000m 量级
+RADIUS_MANUAL_OVERRIDE_M = {"高中": 1000.0}
 
 # ---------------------------------------------------------------------------
 # 闭环仿真（W4，项目书三类仿真智能体 + SimInformedLoop）

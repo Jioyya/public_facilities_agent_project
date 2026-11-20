@@ -175,6 +175,19 @@ def optimize_street(
         ctx.dist = dist
         ctx.basis = basis
 
+    # -- 半径通道（方案R；SYNPLAN_RADIUS_CHANNEL=1 时启用，默认关=与基线逐比特一致）--
+    # 服务半径规则锚 → ctx.radius_m（evaluate 侧额外产出 unmet_radius，不改主口径指标）
+    radius_ctx = None
+    if config.RADIUS_CHANNEL and config.NEGOTIATION_ROUNDS > 0:
+        from ..knowledge.runtime_provider import RuntimeRuleProvider
+
+        rr = RuntimeRuleProvider(client, strict=False).resolve_radius(facility_type)
+        if rr.standard_value is not None:
+            ctx.radius_m = rr.standard_value
+            radius_ctx = {"R_m": rr.standard_value, "unmet_now": ctx.evaluate([]).unmet_radius,
+                          "rule_id": rr.source_rule_id, "source_title": rr.source_title,
+                          "source": rr.source}
+
     diag = _load_diag(client, street, facility_type)
     baseline_travel = ctx.evaluate([]).avg_travel_time_min
     constraints = merge_approved_rule_constraints(
@@ -186,16 +199,72 @@ def optimize_street(
     n_cap = config.N_NEW_CAP
     # -- 四维价值智能体多轮协商（SYNPLAN_NEGOTIATION_ROUNDS>0 时启用；0=与 W3 同解）--
     neg_log: list[dict] = []
+    llm_audit: dict | None = None
+    external_proposals: list[dict] | None = None
     if config.NEGOTIATION_ROUNDS > 0:
         from ..agents4d import run_negotiation
         from ..loop.after_action_review import memories_for_negotiation
 
         probe_sel, _tr, _st = greedy_select(ctx, n_cap, None)
-        neg = run_negotiation(constraints, ctx.evaluate(probe_sel),
+        probe_res = ctx.evaluate(probe_sel)
+        # -- L1 升级：LLM 提案接入协商（SYNPLAN_LLM_IN_LOOP=1；默认关=逐比特同上）--
+        # 提案强制过 validate_proposals（指标白名单 + rule_id 存在性 + 可谈区间），
+        # 仅作为协商初始界；任何失败（无 KEY/超时/格式错）→ 空提案 → 纯确定性路径
+        if config.LLM_IN_LOOP:
+            from ..agents4d.llm_proposer import propose_constraints, validate_proposals
+            from ..knowledge.clause_retrieval import build_proposal_context, enrich_proposals
+            from ..nl.llm_client import COMPAT_PROVIDERS
+
+            if str(config.LLM_PROPOSER).strip().lower() in COMPAT_PROVIDERS:
+                context = {
+                    "street": street, "facility_type": facility_type,
+                    "rule_soft_constraints": {
+                        k: v for k, v in constraints.rule_soft_constraints.items()
+                        if not k.endswith("_source")},
+                    "diagnosis": {k: diag.get(k) for k in (
+                        "coverage_rate", "accessibility_gini", "vulnerable_coverage",
+                        "access_gap", "quality_gap", "severity_overall", "scenario_type")
+                        if k in diag},
+                    "probe": {"coverage": probe_res.coverage,
+                              "gini": probe_res.accessibility_gini,
+                              "vulnerable": probe_res.vulnerable_coverage},
+                    "radius": ({"R_m": radius_ctx["R_m"], "unmet_now": radius_ctx["unmet_now"]}
+                               if radius_ctx else None),
+                    "negotiable": {
+                        "coverage": [constraints.min_coverage * 0.85,
+                                     float(constraints.rule_soft_constraints.get("min_coverage", 0.0) or 0.0)],
+                        "accessibility_gini": [float(constraints.rule_soft_constraints.get("max_gini", 1.0) or 1.0),
+                                               constraints.max_gini * 1.10],
+                        "vulnerable": [constraints.min_vulnerable * 0.85,
+                                       float(constraints.rule_soft_constraints.get("min_vulnerable", 0.0) or 0.0)],
+                    },
+                }
+                context = build_proposal_context(
+                    client, facility_type, context)
+                raw = propose_constraints(
+                    context, f"街道：{street}；类型：{facility_type}",
+                    required=bool(getattr(config, "LLM_REQUIRED", False)))
+                try:
+                    known = {r["rule_id"] for r in client.query(
+                        "SELECT rule_id FROM knowledge.rules_norm")}
+                except Exception:  # noqa: BLE001
+                    known = None
+                accepted, rejected = validate_proposals(
+                    raw, constraints, vulnerable_metric=vul_metric, known_rule_ids=known)
+                external_proposals = accepted
+                llm_audit = {"provider": str(config.LLM_PROPOSER),
+                             "model": str(config.LLM_MODEL),
+                             "n_raw": len(raw),
+                             "accepted": enrich_proposals(client, accepted),
+                             "rejected": enrich_proposals(client, rejected)}
+
+        neg = run_negotiation(constraints, probe_res,
                               vulnerable_metric=vul_metric, diag=diag,
                               memories=memories_for_negotiation(
                                   client, street, facility_type,
-                                  scenario=str(diag.get("scenario_type") or "")) or None)
+                                  scenario=str(diag.get("scenario_type") or "")) or None,
+                              radius_ctx=radius_ctx,
+                              external_proposals=external_proposals)
         constraints = neg.constraints
         neg_log = neg.rounds
     results: list[dict] = []
@@ -234,6 +303,7 @@ def optimize_street(
                 "min_coverage": constraints.min_coverage,
                 "max_gini": constraints.max_gini,
                 "min_vulnerable": constraints.min_vulnerable,
+                "max_unmet_radius": constraints.max_unmet_radius,
                 "max_avg_travel_time": constraints.max_avg_travel_time,
                 "rule_soft_constraints": constraints.rule_soft_constraints,
                 "rule_priority_offsets": constraints.rule_priority_offsets,
@@ -251,8 +321,14 @@ def optimize_street(
                 "demand_pop": float(np.asarray(cells[demand_col], dtype=float).sum()),
                 "vulnerable_col": vulnerable_col,
                 "vulnerable_metric": vul_metric,
+                "radius_anchor": radius_ctx,
             }, ensure_ascii=False),
         }
+        if llm_audit is not None:
+            row["audit_json"] = json.dumps({
+                **json.loads(row["audit_json"]),
+                "llm_proposals": llm_audit,
+            }, ensure_ascii=False)
         results.append(row)
     return results
 

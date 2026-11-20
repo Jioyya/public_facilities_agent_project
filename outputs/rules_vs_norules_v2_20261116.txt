@@ -1,0 +1,16 @@
+=== 不可达口袋（after_travel=999 的组合占比，越少越好）===
+优化前（现状即有不可达格）: 7.0%
+greedy      :   0.2%
+nsga2       :   3.9%
+rules_nsga2 :   1.5%
+
+=== 中位数（不受哨兵污染）===
+覆盖cov            greedy 0.670 | nsga2 0.658 | rules_nsga2 0.613
+基尼(小好)           greedy 0.668 | nsga2 0.654 | rules_nsga2 0.683
+脆弱覆盖             greedy 0.670 | nsga2 0.658 | rules_nsga2 0.613
+
+=== 规则软目标达标率（对照协商后执行界=soft×0.95/×1.05）===
+coverage≥执行下界          greedy  69.6% | nsga2  68.5% | rules_nsga2  70.9%
+gini≤执行上界              greedy  88.0% | nsga2  91.8% | rules_nsga2  90.3%
+vulnerable≥执行下界        greedy  63.4% | nsga2  60.2% | rules_nsga2  64.1%
+三项全部达标                 greedy  55.7% | nsga2  53.7% | rules_nsga2  56.8%

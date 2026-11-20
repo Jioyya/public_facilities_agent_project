@@ -29,6 +29,7 @@ class EvalResult:
     covered_pop: float
     n_new: int
     violation: float = 0.0   # 约束违反量（正值=违反；由 RuleConstraints.violation 填入）
+    unmet_radius: float = 0.0  # 半径锚未覆盖占比（ctx.radius_m 为 None 时恒 0；方案R）
 
 
 class EvalContext:
@@ -47,6 +48,7 @@ class EvalContext:
         walk_speed_kmh: float = 5.0,
         dist: np.ndarray | None = None,
         basis: str = "straightline",
+        radius_m: float | None = None,
     ):
         self.pop = np.asarray(pop, dtype=float)
         self.vulnerable = np.asarray(vulnerable, dtype=float)
@@ -64,6 +66,7 @@ class EvalContext:
             self.basis = "straightline"
         self.n_exist = int(n_exist)
         self.n_candidates = int(self.dist.shape[1] - n_exist)
+        self.radius_m = float(radius_m) if radius_m is not None else None
 
     def evaluate(self, selected: list[int] | np.ndarray) -> EvalResult:
         """评估「现有 + selected（候选池索引）」的合并供给指标。"""
@@ -81,7 +84,8 @@ class EvalContext:
         vul_cov = vul_covered / self.total_vulnerable if self.total_vulnerable > 0 else 0.0
 
         if covered_mask.any():
-            min_dist = np.where(covered_mask, d.min(axis=1), np.nan)
+            dmin_all = d.min(axis=1)
+            min_dist = np.where(covered_mask, dmin_all, np.nan)
             finite = ~np.isnan(min_dist)
             avg_travel = (
                 float((min_dist[finite] / self.speed * self.pop[finite]).sum()) / self.total_pop
@@ -97,6 +101,17 @@ class EvalContext:
         access_i = decay @ supply_ratio
         gini = weighted_gini(access_i, np.maximum(self.pop, 0.0))
 
+        # 半径锚未覆盖占比（方案R）：最近同类设施路网距 > 政策半径 R 的人口占比。
+        # 复用 evaluate 已算的 d.min(axis=1)（radius_m=None 时零额外计算）。
+        unmet_radius = 0.0
+        if self.radius_m is not None:
+            if covered_mask.any():
+                beyond = dmin_all > self.radius_m
+                unmet_radius = float(self.pop[beyond].sum()) / self.total_pop \
+                    if self.total_pop > 0 else 0.0
+            else:
+                unmet_radius = 1.0 if self.total_pop > 0 else 0.0
+
         return EvalResult(
             coverage=float(coverage),
             accessibility_gini=float(gini),
@@ -104,4 +119,5 @@ class EvalContext:
             avg_travel_time_min=float(avg_travel),
             covered_pop=covered_pop,
             n_new=len(sel),
+            unmet_radius=unmet_radius,
         )

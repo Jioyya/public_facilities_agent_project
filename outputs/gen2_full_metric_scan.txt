@@ -1,0 +1,40 @@
+== ALL distinct metric_name (approved+executable) ==
+  (empty): 117
+  access_time: 23
+  annual_open_days: 3
+  bed_count: 7
+  beds_per_1000: 8
+  building_area: 133
+  building_area_per_bed: 10
+  building_area_per_student: 25
+  building_density: 17
+  capacity: 37
+  capacity_population_ratio: 19
+  class_size: 42
+  configuration_compliance: 8
+  coverage: 19
+  doctors_per_1000: 1
+  facility_configuration: 34
+  facility_count: 32
+  facility_spacing: 9
+  floor_area_ratio: 34
+  greening_rate: 18
+  land_area_per_bed: 19
+  land_area_per_student: 10
+  nurses_per_1000: 1
+  per_capita_area: 65
+  per_capita_building_area: 18
+  per_capita_land_area: 17
+  protection_area: 2
+  service_population: 23
+  service_radius: 67
+  site_area: 53
+  sports_land_ratio: 4
+  staff_count: 7
+  student_seats_per_1000: 10
+  teacher_student_ratio: 5
+  trail_length: 4
+  venue_count: 8
+  weekly_open_hours: 1
+
+rules_constraints columns: rule_id, semantic_id, extraction_batch, rule_name, rule_type, constraint_expr, detail_jsonb, condition_expr, target_population_groups, facility_scope_mode, type_level2, type_level3, spatial_scope_type, spatial_scope_ids, travel_mode, authority_level, legal_effect, severity, weight, source_chunk_id, source_text, confidence, source_document_id, source_clause_id, source_title, source_document_code, source_section_title, source_page_start, source_page_end, source_region_scope, source_effective_date, source_valid_status, review_status, active, executable, execution_error, scope_geom, created_at, updated_at

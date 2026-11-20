@@ -1,0 +1,12 @@
+agents: 新沟镇街道/中学 n_new=8 after_coverage=0.5858 after_gini=0.5927 after_vulnerable=0.5858 after_travel=4.68
+agents: 永丰街街道/幼儿园 n_new=8 after_coverage=0.7526 after_gini=0.5987 after_vulnerable=0.7526 after_travel=4.18
+agents: 法泗街道/中学 n_new=8 after_coverage=0.3178 after_gini=0.7813 after_vulnerable=0.3178 after_travel=2.73
+agents: 涨渡湖街道/中学 n_new=8 after_coverage=0.3718 after_gini=0.7679 after_vulnerable=0.3718 after_travel=3.14
+agents: 蔡店街道/中学 n_new=8 after_coverage=0.2724 after_gini=0.8333 after_vulnerable=0.2724 after_travel=2.58
+agents: 邾城街道/基层医疗卫生机构 n_new=3 after_coverage=0.7978 after_gini=0.6149 after_vulnerable=0.7978 after_travel=6.14
+baseline: 新沟镇街道/中学 n_new=8 after_coverage=0.5881 after_gini=0.5841 after_vulnerable=0.5881 after_travel=4.84
+baseline: 永丰街街道/幼儿园 n_new=8 after_coverage=0.7514 after_gini=0.595 after_vulnerable=0.7514 after_travel=4.16
+baseline: 法泗街道/中学 n_new=8 after_coverage=0.318 after_gini=0.7805 after_vulnerable=0.318 after_travel=2.73
+baseline: 涨渡湖街道/中学 n_new=8 after_coverage=0.3726 after_gini=0.7647 after_vulnerable=0.3726 after_travel=3.33
+baseline: 蔡店街道/中学 n_new=1 after_coverage=0.0 after_gini=0.0 after_vulnerable=0.0 after_travel=999
+baseline: 邾城街道/基层医疗卫生机构 n_new=5 after_coverage=0.8114 after_gini=0.6133 after_vulnerable=0.8114 after_travel=6.26

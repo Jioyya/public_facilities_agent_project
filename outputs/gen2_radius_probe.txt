@@ -1,0 +1,8 @@
+幼儿园 / resolve_radius: value=500.0 rule=NRM-OTH-D8BBFA1172E9 strat=strictest_wins conf=0.80 note=半径通道质量闸：闸前16候选→L3精确6→非片段6
+    title=城市居住区规划设计标准 expr=(,500]
+小学 / resolve_radius: value=500.0 rule=NRM-OTH-10D64DC7F97F strat=strictest_wins conf=0.80 note=半径通道质量闸：闸前19候选→L3精确9→非片段8
+    title=城市居住区规划设计标准 expr=(,500]
+中学 / resolve_radius: value=500.0 rule=NRM-OTH-4EADF628AB47 strat=strictest_wins conf=0.80 note=半径通道质量闸：闸前15候选→L3精确5→非片段5
+    title=城市公共服务设施规划标准 修订 征求意见稿2018 expr=[300,500]
+基层医疗卫生机构 / resolve_radius: value=1000.0 rule=NRM-OTH-860919D62CA3 strat=unique conf=0.95 note=半径通道质量闸：闸前10候选→L3精确1→非片段1
+    title=城市居住区规划设计标准 expr=(,1000]

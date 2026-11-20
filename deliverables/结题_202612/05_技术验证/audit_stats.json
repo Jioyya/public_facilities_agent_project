@@ -11,5 +11,5 @@
   "audit_db_rows": 160,
   "missing_data_rows": 0,
   "unmapped_metrics": 329,
-  "out_dir": "E:\\公共服务设施布局优化项目\\project\\outputs\\rule_audit"
+  "out_dir": "E:\\公共服务设施布局优化项目\\project\\experiments\\run_20261115_agents\\rule_audit"
 }

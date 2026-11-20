@@ -1,0 +1,271 @@
+total approved active service_radius rules: 67
+runtime_bound bindings by stage: []
+
+- NRM-COV-9B55E501B885 | 指标候选:coverage（适用范围待审） | expr=(,500] | unit=m | nums=['500']
+  types2=[] types3=['社区卫生服务站'] | national/recommended/soft
+  doc: 社区生活圈规划技术指南
+  text: 要素细分=医疗设施 | 空间载体=卫生服务站 | 设置要求=500m 设置一处，不小于120m2
+- NRM-OTH-019195E7217F | 体育公园服务半径 | expr=(,70] | unit=meter | nums=['70']
+  types2=['文体融合空间'] types3=['体育公园'] | national/recommended/soft
+  doc: 完整居住社区建设标准
+  text: 服务半径不宜超过70m
+- NRM-OTH-085185C26AB9 | 公共图书馆服务半径上限 | expr=(,1000] | unit=meter | nums=['1000']
+  types2=['图书阅览'] types3=['公共图书馆'] | national/mandatory/hard
+  doc: 城市居住区规划设计标准
+  text: 服务半径不宜大于1000m;
+- NRM-OTH-09E2CCF54C71 | 公共图书馆服务半径 | expr=(,300] | unit=meter | nums=['300']
+  types2=['图书阅览'] types3=['公共图书馆'] | national/mandatory/hard
+  doc: 城市居住区规划设计标准
+  text: （1）服务半径不宜大于300m
+- NRM-OTH-0CE6B246EB85 | 幼儿园服务半径 | expr=[300,500] | unit=meter | nums=['300', '500']
+  types2=['学校'] types3=['幼儿园'] | national/recommended/soft
+  doc: 幼儿园建设标准
+  text: 城镇幼儿园的服务半径宜为 300m一500m
+- NRM-OTH-0EE458A0FE16 | 公共管理与公共服务设施服务半径上限 | expr=(,500] | unit=meter | nums=['500']
+  types2=[] types3=[] | national/mandatory/hard
+  doc: 城市居住区规划设计标准
+  text: （2）服务半径不宜大于500m
+- NRM-OTH-1034ECAEB8CD | 社区政务服务设施服务半径 | expr=(,1000] | unit=meter | nums=['1000']
+  types2=['社区服务设施'] types3=['政务服务'] | national/mandatory/hard
+  doc: 城市居住区规划设计标准
+  text: 其服务半径不宜大于1000m
+- NRM-OTH-10D64DC7F97F | 小学服务半径上限 | expr=(,500] | unit=meter | nums=['500']
+  types2=['学校'] types3=['小学'] | national/mandatory/hard
+  doc: 城市居住区规划设计标准
+  text: 服务半径不宜大于500m
+- NRM-OTH-17BDBE9C15DD | 紧急避难场所服务半径 | expr=(,500] | unit=meter | nums=['500']
+  types2=['避难疏散'] types3=['应急避难场所'] | national/recommended/soft
+  doc: 社区生活圈规划技术指南
+  text: 半径不超过500m
+- NRM-OTH-18130886F024 | 服务半径要求 | expr=(,5000] | unit=meter | nums=['5000']
+  types2=['文体融合空间'] types3=['体育公园'] | national/recommended/soft
+  doc: 发改社会〔2021〕1497号 国家发展改革委 体育总局等7部门关于推进体育公园建设的指导意见
+  text: 服务半径≤5公里
+- NRM-OTH-20FE4C736AF0 | 小学服务半径 | expr=(,800] | unit=meter | nums=['800']
+  types2=['学校'] types3=['小学'] | unknown/recommended/soft
+  doc: GB 50180-2018 城市居住区规划设计标准（现行·全文）
+  text: 服务半径不宜大于 800m
+- NRM-OTH-2D84A2CB65A7 | 应急避难场所服务半径上限 | expr=(,300] | unit=meter | nums=['300']
+  types2=['避难疏散'] types3=['应急避难场所'] | national/mandatory/hard
+  doc: 城市居住区规划设计标准
+  text: 服务半径不宵大于300ms
+- NRM-OTH-2DD2CF132210 | 城镇幼儿园服务半径 | expr=[300,500] | unit=meter | nums=['300', '500']
+  types2=['学校'] types3=['幼儿园'] | national/recommended/soft
+  doc: 幼儿园建设标准
+  text: 城镇幼儿园的服务半径宜为 300m一500m。
+- NRM-OTH-2F87EF981664 | 室外综合健身场地服务半径 | expr=[300,300] | unit=meter | nums=['300', '300']
+  types2=['文体融合空间'] types3=['体育公园'] | national/recommended/soft
+  doc: 社区生活圈规划技术指南
+  text: 覆盖性指标=300
+- NRM-OTH-304D79843680 | 公共管理与公共服务设施服务半径 | expr=(,500] | unit=meter | nums=['500']
+  types2=[] types3=[] | national/mandatory/hard
+  doc: 城市居住区规划设计标准
+  text: （2）服务半径不宜大于500m
+- NRM-OTH-32E1483EDC60 | 区级以上医院服务半径 | expr=(,2000] | unit=meter | nums=['2000']
+  types2=['综合医院'] types3=['综合医院'] | national/mandatory/hard
+  doc: 城市公共服务设施规划标准 修订 征求意见稿2018
+  text: 本规范确定区 级以上医院服务半径不宜超过2km
+- NRM-OTH-42CBD72A7279 | 人力收集服务半径 | expr=[400,) | unit=meter | nums=['400']
+  types2=[] types3=[] | unknown/recommended/soft
+  doc: GB 50180-2018 城市居住区规划设计标准（现行·全文）
+  text: 采用人力收集的服务半径宜为400m
+- NRM-OTH-4B67AB0A9FAE | 教育设施服务半径控制 | expr=(,300] | unit=meter | nums=['300']
+  types2=['学校'] types3=[] | national/mandatory/hard
+  doc: 城市居住区规划设计标准
+  text: 服务半径不宵大于300ms
+- NRM-OTH-4EADF628AB47 | 中学服务半径 | expr=[300,500] | unit=meter | nums=['300', '500']
+  types2=['学校'] types3=['中学'] | national/mandatory/hard
+  doc: 城市公共服务设施规划标准 修订 征求意见稿2018
+  text: 300m～500m 的服务半径为宜
+- NRM-OTH-4FA44DC81970 | 社区中心服务半径 | expr=(,1000] | unit=meter | nums=['1000']
+  types2=['社区服务设施'] types3=['社区中心'] | national/mandatory/hard
+  doc: 城市居住区规划设计标准
+  text: 服务半径不宜大于1000m
+- NRM-OTH-504383651AF3 | 应急避难场所服务半径 | expr=(,800] | unit=meter | nums=['800']
+  types2=['避难疏散'] types3=['应急避难场所'] | national/mandatory/hard
+  doc: 城市居住区规划设计标准
+  text: （3）服务半径不宜大于800m
+- NRM-OTH-5161132004D7 | 公共图书馆服务半径 | expr=(,800] | unit=meter | nums=['800']
+  types2=['图书阅览'] types3=['公共图书馆'] | unknown/recommended/soft
+  doc: GB 50180-2018 城市居住区规划设计标准（现行·全文）
+  text: 服务半径不宜大于 800m
+- NRM-OTH-566A25014DE5 | 党群服务中心服务半径 | expr=(,1000] | unit=meter | nums=['1000']
+  types2=['社区服务设施'] types3=['党群服务'] | national/mandatory/hard
+  doc: 城市居住区规划设计标准
+  text: 服务半径宜为400m．最大不宜超过1km
+- NRM-OTH-571C9B4F4E41 | 城市消防站服务半径 | expr=(,300] | unit=meter | nums=['300']
+  types2=['消防设施'] types3=['城市消防站'] | unknown/recommended/soft
+  doc: GB 50180-2018 城市居住区规划设计标准（现行·全文）
+  text: 服务半径不宜大于 300m
+- NRM-OTH-59848AFCB3E4 | 社区小学服务半径500米覆盖测算 | expr=[500,500] | unit=meter | nums=['500', '500']
+  types2=['学校'] types3=['小学'] | national/recommended/soft
+  doc: 国土空间规划城市体检评估规程
+  text: 可采用分析设施服务半径覆盖的方法，以设施为中心，计算其向外缓冲500米半径覆盖的城区范围内居住用地面积占城区居住用地总面积的比例(或计算其向外缓冲500 米半径覆盖的城区范围内常住人口占城区总常住人口的比例)
+- NRM-OTH-5B664B2658AD | 社区政务服务设施服务半径 | expr=[800,1000] | unit=meter | nums=['800', '1000']
+  types2=['社区服务设施'] types3=['政务服务'] | national/recommended/soft
+  doc: 完整居住社区建设指南
+  text: 服务半径：800—1000米
+- NRM-OTH-633D46D05FC8 | 应急避难场所步行出行距离与服务半径 | expr=[300,500] | unit=meter | nums=['300', '500']
+  types2=['避难疏散'] types3=['应急避难场所'] | national/mandatory/hard
+  doc: 城市公共服务设施规划标准 修订 征求意见稿2018
+  text: 一般应以步行5 分钟～10 分钟的出行距离、300m～500m 的服务半径为宜
+- NRM-OTH-67629863661F | 十五分钟生活圈服务半径 | expr=[800,1000] | unit=meter | nums=['800', '1000']
+  types2=[] types3=[] | national/recommended/soft
+  doc: 完整居住社区建设指南
+  text: 服务半径为800一1000米
+- NRM-OTH-67A862187A78 | 特殊教育学校服务半径 | expr=(,1000] | unit=meter | nums=['1000']
+  types2=['学校'] types3=['学校'] | unknown/recommended/soft
+  doc: GB 50180-2018 城市居住区规划设计标准（现行·全文）
+  text: 其服务半径不宜大于1000m
+- NRM-OTH-6BF95A6F648F | 党群服务中心等服务半径 | expr=(,500] | unit=meter | nums=['500']
+  types2=['社区服务设施'] types3=['党群服务'] | unknown/recommended/soft
+  doc: GB 50180-2018 城市居住区规划设计标准（现行·全文）
+  text: 服务半径不宜大于 500ml
+- NRM-OTH-7C88B61DA716 | 公共图书馆服务半径 | expr=(,500] | unit=meter | nums=['500']
+  types2=['图书阅览'] types3=['公共图书馆'] | national/mandatory/hard
+  doc: 城市居住区规划设计标准
+  text: 服务半径不宜大于500m
+- NRM-OTH-7CAE0DEA0287 | 服务半径上限 | expr=(,1000] | unit=meter | nums=['1000']
+  types2=['文体融合空间'] types3=['体育公园'] | national/recommended/soft
+  doc: 发改社会〔2021〕1497号 国家发展改革委 体育总局等7部门关于推进体育公园建设的指导意见
+  text: 服务半径≤1公里
+- NRM-OTH-7CE0EDA34465 | 完全中学初中部服务半径 | expr=(,1000] | unit=meter | nums=['1000']
+  types2=['学校'] types3=['学校'] | national/mandatory/hard
+  doc: 城市公共服务设施规划标准 修订 征求意见稿2018
+  text: 应根据学校中初中部的1000 米服务半径要求进行布局
+- NRM-OTH-860919D62CA3 | 社区卫生服务站服务半径 | expr=(,1000] | unit=meter | nums=['1000']
+  types2=['基层医疗机构'] types3=['社区卫生服务站'] | national/mandatory/soft
+  doc: 城市居住区规划设计标准
+  text: （2）服务半径不宜大于1000m
+- NRM-OTH-8A9A36983721 | 大型馆服务半径 | expr=(,9000] | unit=meter | nums=['9000']
+  types2=['图书阅览'] types3=['公共图书馆'] | national/mandatory/hard
+  doc: 城市公共服务设施规划标准 修订 征求意见稿2018
+  text: 大型馆服务半径≤9.0km；
+- NRM-OTH-8BD6B55992E1 | 十分钟生活圈居住区服务半径 | expr=(,500] | unit=meter | nums=['500']
+  types2=['球类与专项场地'] types3=['足球场'] | national/recommended/soft
+  doc: 住房和城乡建设部 体育总局 城市社区足球场地设施建设技术指南
+  text: 十分钟生活圈居住区应满足服务半径500 米步行可达的要求
+- NRM-OTH-8CDF1D1A1349 | 中心避难场所服务范围与用地规模 | expr=(,300000] | unit=人 | nums=['300000']
+  types2=['避难疏散'] types3=['应急避难场所'] | national/mandatory/hard
+  doc: GB 51143-2015 防灾避难场所设计规范 局部修订条文
+  text: 中心避难场所：城市级应急功能服务范围宜按建设用地≤30 km²、服务总人口≤30万人；不超过50 km²／50万人。用地规模：50万人≥20 hm²；30万人≥15 hm²
+- NRM-OTH-98C661CE6048 | 中学服务半径 | expr=(,1000] | unit=meter | nums=['1000']
+  types2=['学校'] types3=['中学'] | national/mandatory/hard
+  doc: 城市居住区规划设计标准
+  text: 其服务半径不宜大于1000m
+- NRM-OTH-9A5061A2E071 | 综合性设施步行出行距离与服务半径 | expr=[300,500] | unit=meter | nums=['300', '500']
+  types2=[] types3=[] | national/mandatory/hard
+  doc: 城市公共服务设施规划标准 修订 征求意见稿2018
+  text: 一般应以步行5分钟～10分钟的出行距离、300m～500m的服务半径为宜。
+- NRM-OTH-9D948024DA0F | 党群服务中心服务半径 | expr=(,800] | unit=meter | nums=['800']
+  types2=['社区服务设施'] types3=['党群服务'] | unknown/recommended/soft
+  doc: GB 50180-2018 城市居住区规划设计标准（现行·全文）
+  text: 服务半径不宜大于800m
+- NRM-OTH-9FABA21ED3F0 | 社区服务设施服务半径与人口规模 | expr=[200,300] | unit=meter | nums=['200', '300']
+  types2=['社区服务设施'] types3=['社区服务'] | local/recommended/soft
+  doc: 武汉市15分钟社区生活圈标准指南报道
+  text: 基层社区服务半径200—300米，人口规模为0.5万—1万人；
+- NRM-OTH-A64BEFD66DC7 | 服务半径上限 | expr=(,500] | unit=meter | nums=['500']
+  types2=[] types3=[] | unknown/recommended/soft
+  doc: GB 50180-2018 城市居住区规划设计标准（现行·全文）
+  text: 服务半径不宜大于500m
+- NRM-OTH-A9A2F22C5E34 | 消防站服务半径 | expr=[300,500] | unit=meter | nums=['300', '500']
+  types2=['消防设施'] types3=['城市消防站'] | national/mandatory/hard
+  doc: 城市公共服务设施规划标准 修订 征求意见稿2018
+  text: 300m～500m 的 服务半径为宜
+- NRM-OTH-ABED431AB7DC | 小学服务半径 | expr=[800,1000] | unit=meter | nums=['800', '1000']
+  types2=['学校'] types3=['小学'] | national/recommended/soft
+  doc: 完整居住社区建设指南
+  text: 服务半径为800一1000米
+- NRM-OTH-B5C36AA8F16E | 中小学出入口服务半径 | expr=(,1000] | unit=meter | nums=['1000']
+  types2=['学校'] types3=['小学'] | national/mandatory/hard
+  doc: 城市居住区规划设计标准
+  text: 其服务半径不宜大于1000m
+- NRM-OTH-B72DA3BC7FB6 | 服务半径控制 | expr=(,1000] | unit=meter | nums=['1000']
+  types2=[] types3=[] | national/mandatory/hard
+  doc: 城市居住区规划设计标准
+  text: 服务半径不宜大于1000m
+- NRM-OTH-B8541B843BE3 | 服务半径上限 | expr=(,8000] | unit=meter | nums=['8000']
+  types2=[] types3=[] | national/mandatory/hard
+  doc: 城市公共设施规划规范
+  text: 服务半径不宜超过8km
+- NRM-OTH-B8C3BC356A54 | 固定避难场所服务半径 | expr=[2000,2000] | unit=meter | nums=['2000', '2000']
+  types2=['避难疏散'] types3=['应急避难场所'] | national/recommended/soft
+  doc: 社区生活圈规划技术指南
+  text: 服务半径2000m
+- NRM-OTH-B9394BE154EC | 市、区级医院均衡布局 | expr=1 | unit=none | nums=['1']
+  types2=['综合医院'] types3=['综合医院'] | national/mandatory/hard
+  doc: 城市公共服务设施规划标准 修订 征求意见稿2018
+  text: 以服务本地居民为主的市、区级医院，应根据人口分布的规模、 密度，结合服务半径控制，在城市中均衡布局
+- NRM-OTH-B990401A9511 | 城市消防站服务半径 | expr=(,800] | unit=meter | nums=['800']
+  types2=['消防设施'] types3=['城市消防站'] | unknown/recommended/soft
+  doc: GB 50180-2018 城市居住区规划设计标准（现行·全文）
+  text: 服务半径不宜大于 800m
+- NRM-OTH-C267029662DA | 居住小区级设施服务半径 | expr=[200,300] | unit=meter | nums=['200', '300']
+  types2=[] types3=[] | local/recommended/soft
+  doc: 武汉市新建地区公共设施配套标准指引
+  text: 居住小区级 200–300 m
+- NRM-OTH-CCDB1F18AA7D | 社区政务服务半径上限 | expr=(,500] | unit=meter | nums=['500']
+  types2=['社区服务设施'] types3=['政务服务'] | unknown/recommended/soft
+  doc: GB 50180-2018 城市居住区规划设计标准（现行·全文）
+  text: 服务半径不宜大于500m
+- NRM-OTH-CDACD69C5E1A | 城市消防站服务半径 | expr=(,500] | unit=meter | nums=['500']
+  types2=['消防设施'] types3=['城市消防站'] | unknown/recommended/soft
+  doc: GB 50180-2018 城市居住区规划设计标准（现行·全文）
+  text: 服务半径不宜大于 500m;
+- NRM-OTH-D53EB7E1F9E7 | 十五分钟生活圈服务半径 | expr=[800,1000] | unit=meter | nums=['800', '1000']
+  types2=[] types3=[] | national/recommended/soft
+  doc: 完整居住社区建设指南
+  text: 服务半径为800一1000米
+- NRM-OTH-D7FCFDD30C4D | 中型馆服务半径 | expr=(,6500] | unit=meter | nums=['6500']
+  types2=['图书阅览'] types3=['公共图书馆'] | national/mandatory/hard
+  doc: 城市公共服务设施规划标准 修订 征求意见稿2018
+  text: 中型馆服务半径≤6.5km；
+- NRM-OTH-D88874B008E9 | 文体设施服务半径控制 | expr=(,300] | unit=meter | nums=['300']
+  types2=['文体融合空间'] types3=[] | national/mandatory/hard
+  doc: 城市居住区规划设计标准
+  text: 服务半径不宜大于300m
+- NRM-OTH-D8BBFA1172E9 | 学龄儿童设施服务半径上限 | expr=(,500] | unit=meter | nums=['500']
+  types2=['学校'] types3=['学校'] | national/mandatory/hard
+  doc: 城市居住区规划设计标准
+  text: 服务半径不宜大于500m；
+- NRM-OTH-DF7A465BB64C | 应急避难场所服务半径 | expr=(,2000] | unit=meter | nums=['2000']
+  types2=['避难疏散'] types3=['应急避难场所'] | national/recommended/soft
+  doc: 社区生活圈规划技术指南
+  text: 服务半径2000m
+- NRM-OTH-E47ABF5A61A3 | 小型馆服务半径 | expr=(,2500] | unit=meter | nums=['2500']
+  types2=['图书阅览'] types3=['公共图书馆'] | national/mandatory/hard
+  doc: 城市公共服务设施规划标准 修订 征求意见稿2018
+  text: 小型馆服务半径≤2.5km。
+- NRM-OTH-E4D43708DAE0 | 居住区级服务半径 | expr=[800,1000] | unit=meter | nums=['800', '1000']
+  types2=[] types3=[] | local/recommended/soft
+  doc: 武汉市新建地区公共设施配套标准指引
+  text: 居住区级 | 3～5 万人 | 服务半径 800–1000 m
+- NRM-OTH-E746A1D677EB | 小学服务半径 | expr=(,500] | unit=meter | nums=['500']
+  types2=['学校'] types3=['小学'] | national/recommended/soft
+  doc: 社区生活圈规划技术指南
+  text: 覆盖性指标=500
+- NRM-OTH-EC1EDD815213 | 中小学幼儿园服务半径控制 | expr=(,1000] | unit=meter | nums=['1000']
+  types2=['学校'] types3=['幼儿园', '小学'] | unknown/recommended/soft
+  doc: GB 50180-2018 城市居住区规划设计标准（现行·全文）
+  text: 《规范》对中、小学和幼儿园服务半径的控制要求分别是不宜超过 1000m、500m 和 300m
+- NRM-OTH-F16215BEFBDC | 小学与应急避难场所步行服务半径 | expr=[300,500] | unit=meter | nums=['300', '500']
+  types2=['学校'] types3=['小学'] | national/mandatory/hard
+  doc: 城市公共服务设施规划标准 修订 征求意见稿2018
+  text: 一般应以步行5 分钟～10 分钟的出行距离、300m～500m 的服务半径为宜
+- NRM-OTH-F3CF6F0C1046 | 小学服务半径上限 | expr=(,300] | unit=meter | nums=['300']
+  types2=['学校'] types3=['小学'] | national/mandatory/hard
+  doc: 城市居住区规划设计标准
+  text: （1）服务半径不宜大于300m；
+- NRM-OTH-FBB5789517D0 | 社区政务服务设施服务半径 | expr=(,300] | unit=meter | nums=['300']
+  types2=['社区服务设施'] types3=['政务服务'] | unknown/recommended/soft
+  doc: GB 50180-2018 城市居住区规划设计标准（现行·全文）
+  text: 服务半径不宜大于300m
+- NRM-OTH-FC4DEB483C63 | 应急避难场所服务半径 | expr=(,500] | unit=meter | nums=['500']
+  types2=['避难疏散'] types3=['应急避难场所'] | national/mandatory/hard
+  doc: 城市居住区规划设计标准
+  text: （1）服务半径不大于500m；
+- NRM-OTH-FDC99AB35068 | 应急避难场所服务半径 | expr=(,70] | unit=meter | nums=['70']
+  types2=['避难疏散'] types3=['应急避难场所'] | national/recommended/soft
+  doc: 完整居住社区建设标准
+  text: 服务半径不宜超过70m

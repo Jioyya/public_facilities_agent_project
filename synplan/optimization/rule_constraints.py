@@ -32,16 +32,21 @@ class RuleConstraints:
     min_coverage: float = 0.0
     max_gini: float = 1.0
     min_vulnerable: float = 0.0
+    max_unmet_radius: float | None = None   # 半径锚界（None=通道关，violation 跳过该项）
     rule_soft_constraints: dict = field(default_factory=dict)
     rule_priority_offsets: dict = field(default_factory=lambda: {
         "coverage": 0.0, "vulnerable": 0.0, "gini": 0.0})
     audit: list[dict] = field(default_factory=list)
 
-    def violation(self, coverage: float, gini: float, vulnerable: float) -> float:
-        """约束违反量（正值=违反；0=可行）。"""
-        return max(0.0, self.min_coverage - coverage) \
-             + max(0.0, gini - self.max_gini) \
-             + max(0.0, self.min_vulnerable - vulnerable)
+    def violation(self, coverage: float, gini: float, vulnerable: float,
+                  unmet_radius: float = 0.0) -> float:
+        """约束违反量（正值=违反；0=可行）。unmet_radius 仅半径通道开启时计入。"""
+        v = max(0.0, self.min_coverage - coverage) \
+          + max(0.0, gini - self.max_gini) \
+          + max(0.0, self.min_vulnerable - vulnerable)
+        if self.max_unmet_radius is not None:
+            v += max(0.0, unmet_radius - self.max_unmet_radius)
+        return v
 
     @property
     def has_rules(self) -> bool:

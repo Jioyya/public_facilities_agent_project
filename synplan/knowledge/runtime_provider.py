@@ -402,6 +402,127 @@ class RuntimeRuleProvider:
             )
         return r.standard_value
 
+    # ---------------------------------------------------------- 半径通道（方案R）
+
+    _RADIUS_SQL = """
+        SELECT rule_id, rule_name, metric_name, requirement_kind, requirement_expr,
+               unit, type_level2, type_level3, authority_level, legal_effect, severity,
+               source_title, source_clause_id,
+               left(source_text, 300) AS src_text
+        FROM knowledge.rules_norm
+        WHERE metric_name = 'service_radius'
+          AND executable = TRUE AND review_status = 'approved' AND active = TRUE
+    """
+
+    def resolve_radius(self, facility_type: str) -> ResolvedMetric:
+        """服务半径锚（方案R 半径通道，gen2_radius_audit 审计后设计）。
+
+        service_radius 语料存在三类质量问题，闸后再走标准消歧决策表
+        （resolve_candidates，direction=upper→最小有限上界最严）：
+          闸1 单位/语义：meter|m|米；名称含 config.RADIUS_SEMANTIC_EXCLUDE 剔除
+              （出入口=非服务半径语义；测算/缓冲=覆盖评估方法条款；避难=混合条款）
+          闸2 片段降级：source_text 以 (N)/（N） 开头的原文片段，存在完整条款时降级
+              （如"（1）不宜大于300m"实为幼儿园段值误标小学）
+          闸3 伞形降级：L3 精确候选存在时，L2 伞形（L3 空）条目不上卷
+              （如"教育设施服务半径控制"300m 把幼儿园值带小学/中学）
+        人工覆盖：config.RADIUS_MANUAL_OVERRIDE_M 优先（MANUAL 策略，审计留痕）。
+        """
+        stage = "negotiation_reference"
+        cache_key = (facility_type, "service_radius", stage, "")
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+
+        dimension, _ = metric_dimension("service_radius")
+
+        # 0) 人工确认覆盖表
+        manual = config.RADIUS_MANUAL_OVERRIDE_M.get(facility_type)
+        if manual is not None:
+            resolved = ResolvedMetric(
+                facility_type=facility_type, metric="service_radius", stage=stage,
+                standard_value=float(manual), requirement_kind="interval",
+                requirement_expr=f"(,{float(manual)}]", unit="meter",
+                direction="upper", dimension=dimension,
+                source="manual_override", disambiguation=DisambiguationStrategy.MANUAL,
+                confidence=0.60,
+                note="人工确认覆盖表（config.RADIUS_MANUAL_OVERRIDE_M）",
+            )
+            self._pending_audit.append(self._audit_row(resolved))
+            self._cache[cache_key] = resolved
+            return resolved
+
+        # 闸1：类型/语义/单位/表达式/数值合理性
+        rows = self.client.query(self._RADIUS_SQL)
+        pool: list[RuleCandidate] = []
+        for r in rows:
+            l2 = r.get("type_level2") or []
+            l3 = r.get("type_level3") or []
+            if not type_matches(facility_type, l2, l3):
+                continue
+            # 语义排除双查：名称+条文文本（如"500m 设置一处"密度语义藏在 text 而非名称）
+            blob = "%s %s" % (r.get("rule_name") or "", r.get("src_text") or "")
+            if any(w in blob for w in config.RADIUS_SEMANTIC_EXCLUDE):
+                continue
+            if not _unit_ok("service_radius", r.get("unit")):
+                continue
+            try:
+                rng = parse_range(r.get("requirement_expr") or "")
+            except Exception:
+                continue
+            if rng is None or rng.upper is None:
+                continue
+            lo, hi = config.RADIUS_SANITY_M
+            if not (lo <= rng.upper <= hi):
+                continue
+            cand = self._candidate_from_row(r, "service_radius", stage)
+            cand.extra["l3_specific"] = bool(l3)
+            src0 = str(r.get("src_text") or "").lstrip()[:1]
+            cand.extra["is_fragment"] = src0 in ("(", "（")
+            pool.append(cand)
+
+        if not pool:
+            resolved = ResolvedMetric(
+                facility_type=facility_type, metric="service_radius", stage=stage,
+                standard_value=None, direction="upper", dimension=dimension,
+                source="none", disambiguation="no_candidate", confidence=0.0,
+                note="半径通道：无通过质量闸的候选",
+            )
+            self._pending_audit.append(self._audit_row(resolved))
+            self._cache[cache_key] = resolved
+            return resolved
+
+        # 闸2/闸3 分级降级（逐级回退：降级后为空则保留上一级）
+        tier = [c for c in pool if c.extra.get("l3_specific")] or pool
+        tier2 = [c for c in tier if not c.extra.get("is_fragment")] or tier
+        result = resolve_candidates(tier2, metric_name="service_radius", stage=stage)
+        chosen = result.chosen
+        value = parse_range(chosen.requirement_expr).upper
+        confidence = {
+            DisambiguationStrategy.UNIQUE: 0.95,
+            DisambiguationStrategy.AUTHORITY: 0.90,
+            DisambiguationStrategy.LEGAL: 0.88,
+            DisambiguationStrategy.SEVERITY: 0.86,
+            DisambiguationStrategy.DATE: 0.85,
+            DisambiguationStrategy.STRICTEST: 0.80,
+            DisambiguationStrategy.MANUAL: 0.60,
+        }.get(result.strategy, 0.60)
+        resolved = ResolvedMetric(
+            facility_type=facility_type, metric="service_radius", stage=stage,
+            standard_value=float(value), requirement_kind=chosen.requirement_kind,
+            requirement_expr=chosen.requirement_expr, unit=chosen.unit,
+            direction="upper", dimension=dimension, source="rule_norm_direct",
+            source_rule_id=chosen.rule_id, source_title=chosen.source_title,
+            source_clause_id=chosen.source_clause_id,
+            authority_level=chosen.authority_level, legal_effect=chosen.legal_effect,
+            severity=chosen.severity,
+            disambiguation=result.strategy, conflict=result.conflict,
+            confidence=confidence,
+            candidates_considered=[c.__dict__.copy() for c in pool],
+            note="半径通道质量闸：闸前%d候选→L3精确%d→非片段%d" % (len(pool), len(tier), len(tier2)),
+        )
+        self._pending_audit.append(self._audit_row(resolved))
+        self._cache[cache_key] = resolved
+        return resolved
+
     # ------------------------------------------------------------------ 审计
 
     @staticmethod
