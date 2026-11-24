@@ -62,7 +62,6 @@ def main():
         # 图例（含存量设施灰点示意）；指北针 + 比例尺
         m = gdf.total_bounds
         import numpy as _np
-        exl = [(float(q.get("lon", 0)), float(q.get("lat", 0))) for q in pts[:1]]
         from matplotlib.lines import Line2D
         handles = [Line2D([], [], marker="o", ls="", color=NEW_C, markersize=6, label=f"拟建设施 {n_new} 处")]
         ax.annotate("N", xy=(0.96, 0.95), xytext=(0.96, 0.87), xycoords="axes fraction",
