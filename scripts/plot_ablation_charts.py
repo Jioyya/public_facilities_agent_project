@@ -9,6 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+plt.rcParams.update({"font.sans-serif": ["Microsoft YaHei", "SimHei", "sans-serif"], "axes.unicode_minus": False})
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 METRICS = [("coverage", "C 覆盖率"), ("gini", "G 可达基尼"), ("vulnerable", "V 重点覆盖"),

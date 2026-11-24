@@ -71,3 +71,4 @@
 {"run_id": "wuhan-formal-a-pilot", "street_name": "旧街街道", "facility_type": "小学", "completed": true, "stage_status": {"diagnosis": "ok", "optimization": "not_applicable", "loop": "ok"}, "elapsed_s": 14000.14}
 {"run_id": "wuhan-formal-a-pilot", "street_name": "军山街道", "facility_type": "小学", "completed": true, "stage_status": {"diagnosis": "ok", "optimization": "not_applicable", "loop": "ok"}, "elapsed_s": 14237.75}
 {"run_id": "wuhan-formal-a-pilot", "street_name": "劳动街街道", "facility_type": "小学", "completed": true, "stage_status": {"diagnosis": "ok", "optimization": "not_applicable", "loop": "empty"}, "elapsed_s": 14237.94}
+{"run_id": "wuhan-formal-a-pilot", "street_name": "梨园街道", "facility_type": "小学", "completed": true, "stage_status": {"diagnosis": "ok", "optimization": "not_applicable", "loop": "ok"}, "elapsed_s": 14417.18}
