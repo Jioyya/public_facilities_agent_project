@@ -35,23 +35,9 @@ def main():
         fig, ax = plt.subplots(figsize=(9, 9.5))
         gdf.plot(ax=ax, color="#f4f3ef", edgecolor="#c9c7c0", linewidth=0.4)
         # 合并复评 JSON 结构兼容：推荐点列表在 points/new_facilities/recommendations 任一键
-        pts = None
-        for k in ("new_facilities", "points", "recommendations", "recommended_points"):
-            v = d.get(k)
-            if isinstance(v, list) and v:
-                pts = v; break
-        if not pts:
-            # 递归找第一个含 lon/lat 或坐标的列表
-            def find(v):
-                if isinstance(v, list) and v and isinstance(v[0], dict) \
-                        and (("lon" in v[0]) or ("coordinates" in v[0])):
-                    return v
-                if isinstance(v, dict):
-                    for vv in v.values():
-                        r = find(vv)
-                        if r: return r
-                return None
-            pts = find(d)
+        pts = []
+        for res in d.get("results", []):
+            pts.extend(res.get("new_points") or [])
         n_new = 0
         if pts:
             lons = [float(q.get("lon", q.get("coordinates", [0, 0])[0])) for q in pts]
