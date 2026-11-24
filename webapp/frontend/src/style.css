@@ -1,0 +1,62 @@
+:root {
+  --header-h: 56px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 12px;
+}
+
+/* 面板整体轻微缩小，给地图留足展示空间（地图容器不受影响） */
+.left-panel,
+.street-card,
+.ops-card,
+.map-legend,
+.chat-dock {
+  zoom: 0.92;
+}
+
+/* 地图主界面布局：顶栏 + 工作区（地图 | AI 停靠列） */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  position: relative; /* 任务中心卡在其内 absolute 定位（停靠列上方） */
+}
+
+.map-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.map-stage .maplibregl-map {
+  position: absolute;
+  inset: 0;
+}
+
+.chat-fab {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  width: 52px;
+  height: 52px;
+  box-shadow: 0 4px 12px rgba(64, 158, 255, 0.4);
+  z-index: 30;
+}

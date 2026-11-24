@@ -20,7 +20,7 @@ from ..knowledge.runtime_provider import RuntimeRuleProvider
 
 OPTIMIZER_STAGE = "optimizer_scenario_constraint"
 
-_HARD_TRAVEL_DEFAULT = 15.0
+_TRAVEL_TIME_REFERENCE_DEFAULT = 15.0
 _LEVEL_MAP = {"low": 0.02, "medium": 0.04, "high": 0.06, "critical": 0.08}
 
 
@@ -28,7 +28,9 @@ _LEVEL_MAP = {"low": 0.02, "medium": 0.04, "high": 0.06, "critical": 0.08}
 class RuleConstraints:
     """合并后的优化约束集（供 fitness/nsga2 消费）。"""
 
-    max_avg_travel_time: float = _HARD_TRAVEL_DEFAULT
+    max_avg_travel_time: float = _TRAVEL_TIME_REFERENCE_DEFAULT
+    travel_time_hard: bool = False
+    mandatory_bounds: dict = field(default_factory=dict)
     min_coverage: float = 0.0
     max_gini: float = 1.0
     min_vulnerable: float = 0.0
@@ -39,18 +41,22 @@ class RuleConstraints:
     audit: list[dict] = field(default_factory=list)
 
     def violation(self, coverage: float, gini: float, vulnerable: float,
-                  unmet_radius: float = 0.0) -> float:
+                  unmet_radius: float = 0.0,
+                  avg_travel_time: float | None = None) -> float:
         """约束违反量（正值=违反；0=可行）。unmet_radius 仅半径通道开启时计入。"""
         v = max(0.0, self.min_coverage - coverage) \
           + max(0.0, gini - self.max_gini) \
           + max(0.0, self.min_vulnerable - vulnerable)
         if self.max_unmet_radius is not None:
             v += max(0.0, unmet_radius - self.max_unmet_radius)
+        if self.travel_time_hard and avg_travel_time is not None:
+            v += max(0.0, float(avg_travel_time) - self.max_avg_travel_time)
         return v
 
     @property
     def has_rules(self) -> bool:
-        return bool(self.rule_soft_constraints)
+        return (bool(self.rule_soft_constraints) or self.max_unmet_radius is not None
+                or self.travel_time_hard)
 
 
 def _baseline_gap_value(metric: str, diag: dict) -> float | None:
@@ -82,24 +88,31 @@ def merge_approved_rule_constraints(
     merged = RuleConstraints()
     vulnerable_metrics = ("elderly_coverage", "child_coverage")
 
-    # -- 1. 出行硬界自适应（Fix 1）+ 规则 access_time 硬界 --------------------
-    # 母本语义：effective = max(15, 现状×0.95)；merged = min(规则硬界, effective)
-    effective_travel = max(_HARD_TRAVEL_DEFAULT, baseline_travel_min * 0.95)
+    # -- 1. 仅将 mandatory+hard 的适用出行条款作为硬界 -----------------------
     resolved_t = provider.resolve_metric(facility_type, "access_time", OPTIMIZER_STAGE, street)
-    rule_travel_bound = None
-    if resolved_t.standard_value is not None and resolved_t.disambiguation != "no_candidate":
-        rule_travel_bound = float(resolved_t.standard_value)
-    if rule_travel_bound is not None:
-        merged.max_avg_travel_time = min(rule_travel_bound, effective_travel)
-        merged.rule_soft_constraints["max_avg_travel_time"] = rule_travel_bound
-        merged.rule_soft_constraints["max_avg_travel_time_source"] = resolved_t.source
+    is_hard_travel_rule = (
+        resolved_t.standard_value is not None
+        and resolved_t.disambiguation != "no_candidate"
+        and resolved_t.legal_effect == "mandatory"
+        and resolved_t.severity == "hard"
+    )
+    if is_hard_travel_rule:
+        merged.max_avg_travel_time = float(resolved_t.standard_value)
+        merged.travel_time_hard = True
         merged.audit.append({
             "metric": "access_time", "target": "max_avg_travel_time",
-            "value": rule_travel_bound, "source": resolved_t.source,
+            "value": float(resolved_t.standard_value), "source": resolved_t.source,
             "rule_id": resolved_t.source_rule_id or None,
         })
     else:
-        merged.max_avg_travel_time = min(_HARD_TRAVEL_DEFAULT, effective_travel)
+        merged.max_avg_travel_time = _TRAVEL_TIME_REFERENCE_DEFAULT
+        if resolved_t.standard_value is not None:
+            merged.audit.append({
+                "metric": "access_time", "target": "objective_only",
+                "value": float(resolved_t.standard_value), "source": resolved_t.source,
+                "legal_effect": resolved_t.legal_effect, "severity": resolved_t.severity,
+                "rule_id": resolved_t.source_rule_id or None,
+            })
 
     # -- 2. 软约束（规则绑定优先，诊断相对兜底） ------------------------------
     soft_metric_map = {
@@ -116,6 +129,9 @@ def merge_approved_rule_constraints(
             value = float(resolved.standard_value)
             source = resolved.source
             rule_id = resolved.source_rule_id or None
+            if resolved.legal_effect == "mandatory" and resolved.severity == "hard":
+                merged.mandatory_bounds[metric] = {"value": value, "direction": bound,
+                                                   "rule_id": rule_id}
         else:
             value = _baseline_gap_value(metric, diag)
             source = "diagnostic_relative"

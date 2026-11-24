@@ -32,9 +32,10 @@ def _points_hash(lon: np.ndarray, lat: np.ndarray) -> str:
     候选合成由 config.RANDOM_SEED 驱动是确定性的，同街道同类型点位集合
     稳定 → 二次运行命中缓存；点位增删（如闭环 R2 rebound）自动落新 key。
     """
-    pairs = sorted(zip(np.round(lon, 6), np.round(lat, 6)))
+    # Matrix rows and columns follow input order, so order belongs in the key.
+    pairs = list(zip(np.round(lon, 6), np.round(lat, 6)))
     blob = ";".join(f"{a:.6f},{b:.6f}" for a, b in pairs).encode("utf-8")
-    return hashlib.md5(blob).hexdigest()[:12]
+    return hashlib.md5(b"ordered-v2;" + blob).hexdigest()[:12]
 
 
 def _cache_path(street: str, mode: str, fac_hash: str, dem_hash: str, max_time: int) -> Path:

@@ -44,8 +44,9 @@ def assess_plan(plan_id: str, method: str, rnd, constraints: RuleConstraints,
 
     # 底线管控：硬出行界违反 + 约束违反（violation 由优化端写进 fitness 前的检查）
     hard_violation = max(0.0, travel - constraints.max_avg_travel_time) \
-        if constraints.max_avg_travel_time else 0.0
-    constraint_violation = constraints.violation(cov, gini, vul)
+        if constraints.travel_time_hard else 0.0
+    constraint_violation = constraints.violation(cov, gini, vul,
+                                                 avg_travel_time=travel)
     bottomline_ok = hard_violation <= 1e-9 and constraint_violation <= 1e-9
 
     # 规模总量：容量合规（溢出率反向）+ n_new 相对规模缺口密度

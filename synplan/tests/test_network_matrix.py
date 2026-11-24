@@ -35,35 +35,106 @@ def test_config_caliber_mappings():
     # 需求列：教育分学段适龄、医疗总人口
     assert config.demand_col_for("幼儿园") == "age_b2"
     assert config.demand_col_for("小学") == "age_b3"
-    assert config.demand_col_for("中学") == "age_b4"
+    assert config.demand_col_for("初中") == "age_b4"
+    assert config.demand_col_for("高中") == "age_b5"
+    assert config.demand_col_for("中学") == "age_b4"  # 兼容旧调用
     assert config.demand_col_for("基层医疗卫生机构") == "pop"
+    assert config.EXPERIMENT_TYPES == ["幼儿园", "小学", "初中", "高中", "基层医疗卫生机构"]
     # 脆弱列：教育 1-14 整组、医疗 <10+65+
     assert config.vulnerable_col_for("幼儿园") == "child"
+    assert config.vulnerable_col_for("初中") == "child"
+    assert config.vulnerable_col_for("高中") == "child"
     assert config.vulnerable_col_for("基层医疗卫生机构") == "vul_medical"
     # 规则锚点键名不改
     assert config.vulnerable_metric_for("基层医疗卫生机构") == "elderly_coverage"
     for ft in config.EDU_TYPES:
         assert config.vulnerable_metric_for(ft) == "child_coverage"
     # 波段常量与用户口径逐项对拍（幼儿园1-5/小学5-10/中学10-15 → band2/3/4）
-    assert config.EDU_DEMAND_BANDS == {"幼儿园": (2,), "小学": (3,), "中学": (4,)}
+    assert config.EDU_DEMAND_BANDS == {"幼儿园": (2,), "小学": (3,), "初中": (4,), "高中": (5,)}
     assert config.EDUCATION_VULNERABLE_BANDS == (2, 3, 4)
     assert config.MEDICAL_VULNERABLE_BANDS == (1, 2, 3, 15, 16, 17, 18, 19, 20)
     assert config.ACCESSIBILITY_MODE in {"network", "straightline"}
 
 
 def test_age_band_targets_mapping():
-    # 波段→列索引：列序 (lon, lat, pop, age_b2, age_b3, age_b4, child, elderly, vul_medical)
+    # 波段→列索引：列序 (lon, lat, pop, age_b2, age_b3, age_b4, age_b5, child, elderly, vul_medical)
     t = loaders._AGE_BAND_TARGETS
-    assert t[1] == [8]               # <1 岁 → 仅 vul_medical
-    assert t[2] == [3, 6, 8]         # 1-4 岁 → age_b2 + child + vul_medical
-    assert t[3] == [4, 6, 8]         # 5-9 岁 → age_b3 + child + vul_medical
-    assert t[4] == [5, 6]            # 10-14 岁 → age_b4 + child（不入医疗脆弱）
-    assert t[15] == [7, 8]           # 65-69 岁 → elderly + vul_medical
-    # 教育需求波段与脆弱波段不重叠遗漏：band2/3/4 全部覆盖 child（列 6）
+    assert loaders._CELL_KEYS == (
+        "lon", "lat", "pop", "age_b2", "age_b3", "age_b4", "age_b5",
+        "child", "elderly", "vul_medical")
+    assert t[1] == [9]               # <1 岁 → 仅 vul_medical
+    assert t[2] == [3, 7, 9]         # 1-4 岁 → age_b2 + child + vul_medical
+    assert t[3] == [4, 7, 9]         # 5-9 岁 → age_b3 + child + vul_medical
+    assert t[4] == [5, 7]            # 10-14 岁 → age_b4 + child（不入医疗脆弱）
+    assert t[5] == [6]               # 15-19 岁 → age_b5
+    assert t[15] == [8, 9]           # 65-69 岁 → elderly + vul_medical
+    # 教育需求波段与脆弱波段不重叠遗漏：band2/3/4 全部覆盖 child（列 7）
     for b in (2, 3, 4):
-        assert 6 in t[b]
+        assert 7 in t[b]
     # 零分摊：每波段只写固定列集合，无 0.4 之类分摊系数入口
     assert all(isinstance(v, list) and v for v in t.values())
+
+
+def test_education_vulnerability_is_frozen_baseline_underservice():
+    demand = np.array([10.0, 20.0, 30.0])
+    dist = np.array([[100.0], [1500.0], [np.inf]])
+    weights = loaders.baseline_vulnerable_weights(
+        "高中", demand, dist, 1250.0, np.array([2.0, 4.0, 6.0]))
+    assert weights.tolist() == [0.0, 20.0, 30.0]
+    # Medical vulnerability remains its demographic population definition.
+    medical = loaders.baseline_vulnerable_weights(
+        "基层医疗卫生机构", demand, dist, 1250.0, np.array([2.0, 4.0, 6.0]))
+    assert medical.tolist() == [2.0, 4.0, 6.0]
+
+
+def test_education_supply_routes_composite_schools_by_stage():
+    from synplan.dataio.loaders import load_supply_edu
+
+    rows = [
+        {"facility_id": "p", "type_level2": "小学", "type_level3": "小学"},
+        {"facility_id": "9a", "type_level2": "中学", "type_level3": "九年一贯制"},
+        {"facility_id": "9b", "type_level2": "小学", "type_level3": "九年一贯制"},
+        {"facility_id": "c", "type_level2": "中学", "type_level3": "完全中学"},
+        {"facility_id": "j", "type_level2": "中学", "type_level3": "初中"},
+        {"facility_id": "s", "type_level2": "中学", "type_level3": "高中"},
+    ]
+
+    class FakeClient:
+        def query(self, sql, params):
+            return rows
+
+    client = FakeClient()
+    assert {r["facility_id"] for r in load_supply_edu(client, "s", "小学")} == {"p", "9a", "9b"}
+    assert {r["facility_id"] for r in load_supply_edu(client, "s", "初中")} == {"9a", "9b", "c", "j"}
+    assert {r["facility_id"] for r in load_supply_edu(client, "s", "高中")} == {"c", "s"}
+
+
+def test_project_ecological_bottomline_is_limited_to_core_zone_polygons():
+    from synplan.optimization.spatial_constraints import project_bottomline_id
+
+    assert project_bottomline_id(
+        "protected_area_function_zone", "MultiPolygon", {"ZRGNFQ": "核心保护区"}
+    ) == "PROJECT-BL-PA-CORE-INTERSECTION"
+    assert project_bottomline_id(
+        "protected_area_function_zone", "Polygon", {"ZRGNFQ": "一般控制区"}
+    ) is None
+    assert project_bottomline_id(
+        "historic_cultural_point", "Point", {"ZRGNFQ": "核心保护区"}
+    ) is None
+
+
+def test_existing_education_capacity_uses_data_then_audited_default():
+    from synplan.simulation.facility_agent import resolve_existing_capacity
+
+    assert resolve_existing_capacity("初中", {"capacity_seats": 840}) == (
+        840.0, "data_facilities_edu.capacity_seats")
+    value, source = resolve_existing_capacity("高中", {"capacity_seats": None})
+    assert value == config.EDU_SEATS_PER_FACILITY["高中"]
+    assert source == "method_default:EDU_SEATS_PER_FACILITY"
+    value, source = resolve_existing_capacity(
+        "高中", {"capacity_seats": 2400, "type_level3": "完全中学"})
+    assert value == config.EDU_SEATS_PER_FACILITY["高中"]
+    assert source == "method_default:composite_stage_capacity_unavailable"
 
 
 # ---------------------------------------------------------------------------
@@ -74,9 +145,9 @@ def test_points_hash_stable_and_sensitive():
     lon = np.array([114.123456, 114.200000, 114.300000])
     lat = np.array([30.500000, 30.600000, 30.700000])
     h1 = _points_hash(lon, lat)
-    # 顺序无关
+    # 顺序改变矩阵行列，缓存键必须变化
     h2 = _points_hash(lon[::-1].copy(), lat[::-1].copy())
-    assert h1 == h2
+    assert h1 != h2
     # 六位小数内抖动不敏感
     h3 = _points_hash(lon + 1e-9, lat - 1e-9)
     assert h3 == h1

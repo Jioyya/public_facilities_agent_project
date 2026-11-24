@@ -137,7 +137,8 @@ class TestPlannerAgent(unittest.TestCase):
         return LoopRound(**base)
 
     def test_assess_and_rank(self):
-        cons = RuleConstraints(max_avg_travel_time=15.0, min_coverage=0.4,
+        cons = RuleConstraints(max_avg_travel_time=15.0, travel_time_hard=True,
+                               min_coverage=0.4,
                                max_gini=0.8, min_vulnerable=0.5)
         good = self._rnd(effective_coverage=0.8, overflow_ratio=0.0)
         bad = self._rnd(round_id="R0", method="rules_nsga2",

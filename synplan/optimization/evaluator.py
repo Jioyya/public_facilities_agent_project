@@ -88,7 +88,7 @@ class EvalContext:
             min_dist = np.where(covered_mask, dmin_all, np.nan)
             finite = ~np.isnan(min_dist)
             avg_travel = (
-                float((min_dist[finite] / self.speed * self.pop[finite]).sum()) / self.total_pop
+                float((min_dist[finite] / self.speed * self.pop[finite]).sum()) / covered_pop
             )
         else:
             avg_travel = float("inf")
@@ -105,12 +105,9 @@ class EvalContext:
         # 复用 evaluate 已算的 d.min(axis=1)（radius_m=None 时零额外计算）。
         unmet_radius = 0.0
         if self.radius_m is not None:
-            if covered_mask.any():
-                beyond = dmin_all > self.radius_m
-                unmet_radius = float(self.pop[beyond].sum()) / self.total_pop \
-                    if self.total_pop > 0 else 0.0
-            else:
-                unmet_radius = 1.0 if self.total_pop > 0 else 0.0
+            beyond = d.min(axis=1) > self.radius_m
+            unmet_radius = float(self.pop[beyond].sum()) / self.total_pop \
+                if self.total_pop > 0 else 0.0
 
         return EvalResult(
             coverage=float(coverage),

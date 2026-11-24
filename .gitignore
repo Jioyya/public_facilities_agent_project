@@ -27,3 +27,9 @@ data/pop/chn_t_85_2025_CN_100m_R2025A_v1.tif
 data/pop/chn_t_90_2025_CN_100m_R2025A_v1.tif
 交付包_20261105/数据库复原/hx_data_schema.sql
 __pycache__/
+
+# webapp runtime artifacts
+webapp/runs/
+webapp/backend/tasks.db
+webapp/frontend/node_modules/
+webapp/frontend/dist/

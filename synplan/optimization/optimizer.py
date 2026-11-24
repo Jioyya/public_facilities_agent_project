@@ -111,6 +111,7 @@ def optimize_street(
     methods: tuple[str, ...] = ("greedy", "nsga2", "rules_nsga2"),
     use_cell_cache: bool = True,
     net_engine: NetworkAccessibilityEngine | None = None,
+    diagnosis: dict | None = None,
 ) -> list[dict]:
     """单街道 × 单类型三方法优化（路网主口径 + 适龄需求列）。
 
@@ -120,6 +121,9 @@ def optimize_street(
     std = load_standards(client, facility_type)
     catchment = std.access_time.value if std.access_time else 15.0
     catchment_m = catchment / 60.0 * (config.WALK_SPEED_KMH * 1000.0)
+    from ..knowledge.service_radius import resolve_service_radius, radius_matrix_time
+    radius_ctx = resolve_service_radius(client, facility_type)
+    matrix_time = radius_matrix_time(catchment, radius_ctx)
     cells = loaders.load_street_cells(client, street, use_cache=use_cell_cache)
     if cells["pop"].size == 0:
         return []
@@ -130,7 +134,9 @@ def optimize_street(
     vulnerable_col = config.vulnerable_col_for(facility_type)
     vul_metric = config.vulnerable_metric_for(facility_type)
 
-    supply = loaders.load_supply(client, street, facility_type, buffer_m=catchment_m)
+    supply = loaders.load_supply(
+        client, street, facility_type,
+        buffer_m=max(catchment_m, radius_ctx["R_m"] if radius_ctx else 0.0))
     ex_lon = np.array([f["lon"] for f in supply], dtype=float)
     ex_lat = np.array([f["lat"] for f in supply], dtype=float)
 
@@ -144,7 +150,7 @@ def optimize_street(
         engine = net_engine or NetworkAccessibilityEngine()
         dist_exist, basis = network_distance_matrix(
             engine, boundary_geom, street,
-            cell_lon, cell_lat, ex_lon, ex_lat, max_time=int(round(catchment)),
+            cell_lon, cell_lat, ex_lon, ex_lat, max_time=matrix_time,
         )
         if basis != "network":
             print(f"[optimize] {street} × {facility_type} 路网不可用，回退直线（basis={basis}）")
@@ -155,40 +161,39 @@ def optimize_street(
         n_target=config.N_NEW_CAP, boundary_geom=boundary_geom,
         dist_to_existing=dist_exist,
     )
+    from .spatial_constraints import screen_candidates
+    cand, spatial_audit = screen_candidates(
+        client, cand, facility_type=facility_type)
+    excluded.extend(["spatial_rule_exclude"] * sum(
+        r["decision"] == "excluded" for r in spatial_audit))
     if not cand:
         return []
 
     all_lon = np.concatenate([ex_lon, np.array([c.lon for c in cand])])
     all_lat = np.concatenate([ex_lat, np.array([c.lat for c in cand])])
-    vul = np.asarray(cells[vulnerable_col], dtype=float)
+    vul = loaders.baseline_vulnerable_weights(
+        facility_type, np.asarray(cells[demand_col], dtype=float), dist_exist,
+        catchment_m, np.asarray(cells[vulnerable_col], dtype=float),
+    )
 
     ctx = EvalContext(
         cell_lon=cell_lon, cell_lat=cell_lat, fac_lon=all_lon, fac_lat=all_lat,
         pop=np.asarray(cells[demand_col], dtype=float), vulnerable=vul,
         catchment_m=catchment_m, n_exist=len(supply),
+        radius_m=radius_ctx["R_m"] if radius_ctx else None,
     )
     if engine is not None:
         dist, _b = network_distance_matrix(
             engine, boundary_geom, street,
-            cell_lon, cell_lat, all_lon, all_lat, max_time=int(round(catchment)),
+            cell_lon, cell_lat, all_lon, all_lat, max_time=matrix_time,
         )
         ctx.dist = dist
         ctx.basis = basis
 
-    # -- 半径通道（方案R；SYNPLAN_RADIUS_CHANNEL=1 时启用，默认关=与基线逐比特一致）--
-    # 服务半径规则锚 → ctx.radius_m（evaluate 侧额外产出 unmet_radius，不改主口径指标）
-    radius_ctx = None
-    if config.RADIUS_CHANNEL and config.NEGOTIATION_ROUNDS > 0:
-        from ..knowledge.runtime_provider import RuntimeRuleProvider
+    if radius_ctx:
+        radius_ctx["unmet_now"] = ctx.evaluate([]).unmet_radius
 
-        rr = RuntimeRuleProvider(client, strict=False).resolve_radius(facility_type)
-        if rr.standard_value is not None:
-            ctx.radius_m = rr.standard_value
-            radius_ctx = {"R_m": rr.standard_value, "unmet_now": ctx.evaluate([]).unmet_radius,
-                          "rule_id": rr.source_rule_id, "source_title": rr.source_title,
-                          "source": rr.source}
-
-    diag = _load_diag(client, street, facility_type)
+    diag = diagnosis if diagnosis is not None else _load_diag(client, street, facility_type)
     baseline_travel = ctx.evaluate([]).avg_travel_time_min
     constraints = merge_approved_rule_constraints(
         client, facility_type, street, diag,
@@ -241,9 +246,23 @@ def optimize_street(
                 }
                 context = build_proposal_context(
                     client, facility_type, context)
-                raw = propose_constraints(
-                    context, f"街道：{street}；类型：{facility_type}",
-                    required=bool(getattr(config, "LLM_REQUIRED", False)))
+                from ..loop.after_action_review import recall_memory
+                context["agent_memory"] = recall_memory(
+                    client, street, facility_type,
+                    scenario=str(diag.get("scenario_type") or ""))
+                reasoning_audit = []
+                if config.AGENT_REASONING:
+                    from ..agents4d.reasoning import run_value_council
+                    try:
+                        raw, reasoning_audit = run_value_council(context)
+                    except Exception:
+                        if config.LLM_REQUIRED:
+                            raise
+                        raw = []
+                else:
+                    raw = propose_constraints(
+                        context, f"街道：{street}；类型：{facility_type}",
+                        required=bool(getattr(config, "LLM_REQUIRED", False)))
                 try:
                     known = {r["rule_id"] for r in client.query(
                         "SELECT rule_id FROM knowledge.rules_norm")}
@@ -255,6 +274,7 @@ def optimize_street(
                 llm_audit = {"provider": str(config.LLM_PROPOSER),
                              "model": str(config.LLM_MODEL),
                              "n_raw": len(raw),
+                             "agent_reasoning": reasoning_audit,
                              "accepted": enrich_proposals(client, accepted),
                              "rejected": enrich_proposals(client, rejected)}
 
@@ -281,6 +301,11 @@ def optimize_street(
             continue
         before = ctx.evaluate([])
         after = ctx.evaluate(sel)
+        rule_violation = constraints.violation(
+            after.coverage, after.accessibility_gini, after.vulnerable_coverage,
+            after.unmet_radius, after.avg_travel_time_min)
+        if method == "rules_nsga2" and rule_violation > 1e-9:
+            stop = f"nonfeasible_pareto_fallback(violation={rule_violation:.6f})"
         row = {
             "street_name": street,
             "facility_type": facility_type,
@@ -295,6 +320,9 @@ def optimize_street(
             "after_vulnerable": round(after.vulnerable_coverage, 4),
             "before_travel": round(min(before.avg_travel_time_min, 999), 2),
             "after_travel": round(min(after.avg_travel_time_min, 999), 2),
+            "after_unmet_radius": round(after.unmet_radius, 4),
+            "common_rule_violation": round(rule_violation, 6),
+            "common_rule_feasible": rule_violation <= 1e-9,
             "selected_json": json.dumps([
                 {"cand_id": cand[i].cand_id, "lon": cand[i].lon, "lat": cand[i].lat,
                  "source": cand[i].source} for i in sel
@@ -305,6 +333,8 @@ def optimize_street(
                 "min_vulnerable": constraints.min_vulnerable,
                 "max_unmet_radius": constraints.max_unmet_radius,
                 "max_avg_travel_time": constraints.max_avg_travel_time,
+                "travel_time_hard": constraints.travel_time_hard,
+                "rules_enabled_for_arm": method == "rules_nsga2",
                 "rule_soft_constraints": constraints.rule_soft_constraints,
                 "rule_priority_offsets": constraints.rule_priority_offsets,
             }, ensure_ascii=False),
@@ -313,6 +343,7 @@ def optimize_street(
                 "negotiation_rounds": neg_log,
                 "candidate_pool": len(cand),
                 "candidate_excluded": excluded,
+                "spatial_screen": spatial_audit,
                 "stop_reason": stop,
                 "catchment_m": catchment_m,
                 "n_exist": len(supply),
@@ -321,6 +352,13 @@ def optimize_street(
                 "demand_pop": float(np.asarray(cells[demand_col], dtype=float).sum()),
                 "vulnerable_col": vulnerable_col,
                 "vulnerable_metric": vul_metric,
+                "vulnerable_population_basis": (
+                    "baseline_underserved_stage_population" if config.FACILITY_TYPES[facility_type]["domain"] == "edu"
+                    and dist_exist is not None else
+                    "demographic_group_or_straightline_fallback"),
+                "after_unmet_radius": after.unmet_radius,
+                "common_rule_violation": rule_violation,
+                "common_rule_feasible": rule_violation <= 1e-9,
                 "radius_anchor": radius_ctx,
             }, ensure_ascii=False),
         }

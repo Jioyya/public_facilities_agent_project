@@ -135,6 +135,28 @@ class StreetTypeDiagnosis:
         )
         return d
 
+    def to_rule_context(self) -> dict:
+        """本次运行内直接供协商与优化读取的诊断快照，避免依赖旧数据库行。"""
+        return {
+            "street_name": self.street_name,
+            "facility_type": self.facility_type,
+            "scenario_type": self.scenario_type,
+            "coverage_rate": self.coverage_rate,
+            "accessibility_gini": self.accessibility_gini,
+            "vulnerable_coverage": self.vulnerable_coverage,
+            "severity_overall": self.severity_overall,
+            "access_gap": self.access.gap if self.access else None,
+            "access_severity": self.access.severity if self.access else None,
+            "quality_gap": self.quality.gap if self.quality else None,
+            "quality_severity": self.quality.severity if self.quality else None,
+            "scale_gap": self.scale.gap if self.scale else None,
+            "scale_severity": self.scale.severity if self.scale else None,
+            "bottomline_count": self.bottomline.actual if self.bottomline else 0,
+            "access_detail": self.access.detail if self.access else {},
+            "quality_detail": self.quality.detail if self.quality else {},
+            "bottomline_detail": self.bottomline.detail if self.bottomline else {},
+        }
+
 
 def diagnose_street_type(
     client: PostGISClient,
@@ -177,6 +199,7 @@ def diagnose_street_type(
     fac_lon = np.array([f["lon"] for f in supply_buffer], dtype=float)
     fac_lat = np.array([f["lat"] for f in supply_buffer], dtype=float)
 
+    dist = None
     if config.ACCESSIBILITY_MODE == "network":
         engine = net_engine or NetworkAccessibilityEngine()
         boundary_geom = loaders.street_boundary_geom(client, street)
@@ -187,20 +210,28 @@ def diagnose_street_type(
         )
         if basis != "network":
             print(f"[diagnose] {street} × {facility_type} 路网不可用，回退直线（basis={basis}）")
+        baseline_vulnerable = loaders.baseline_vulnerable_weights(
+            facility_type, np.asarray(cells[demand_col], dtype=float), dist,
+            catchment_meters, np.asarray(cells[vulnerable_col], dtype=float),
+        )
         res = compute_coverage_from_matrix(
             dist,
             np.asarray(cells[demand_col], dtype=float),
-            np.asarray(cells[vulnerable_col], dtype=float),
+            baseline_vulnerable,
             catchment_m=catchment_meters,
         )
     else:  # 显式直线对拍口径
         basis = "straightline"
+        baseline_vulnerable = loaders.baseline_vulnerable_weights(
+            facility_type, np.asarray(cells[demand_col], dtype=float), None,
+            catchment_meters, np.asarray(cells[vulnerable_col], dtype=float),
+        )
         res = compute_coverage_straight_line(
             cell_lon=np.asarray(cells["lon"], dtype=float),
             cell_lat=np.asarray(cells["lat"], dtype=float),
             cell_pop=np.asarray(cells[demand_col], dtype=float),
-            cell_elderly=np.asarray(cells[vulnerable_col], dtype=float),
-            cell_child=np.asarray(cells[vulnerable_col], dtype=float),
+            cell_elderly=baseline_vulnerable,
+            cell_child=baseline_vulnerable,
             fac_lon=fac_lon,
             fac_lat=fac_lat,
             catchment_meters=catchment_meters,
@@ -283,6 +314,11 @@ def diagnose_street_type(
             "equity_gap": equity_gap,
             "vulnerable_field": vulnerable_field,
             "vulnerable_col": vulnerable_col,
+            "vulnerable_population_basis": (
+                "基线现状服务半径外的学段适龄人口" if std.domain == "edu" and basis == "network"
+                else "人口学脆弱组回退" if std.domain == "edu"
+                else "<10岁与65岁以上人口"
+            ),
             "vulnerable_bands": list(vul_bands),
             "vulnerable_covered_pop": round(vulnerable_coverage * res.elderly_total, 1),
             "vulnerable_total": res.elderly_total,

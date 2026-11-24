@@ -109,7 +109,8 @@ def nsga2_select(
         for g in pop:
             res = ctx.evaluate(decode(g))
             viol = constraints.violation(res.coverage, res.accessibility_gini,
-                                         res.vulnerable_coverage, res.unmet_radius) \
+                                         res.vulnerable_coverage, res.unmet_radius,
+                                         res.avg_travel_time_min) \
                 if (constraints is not None and constraints.has_rules) else 0.0
             objs.append(_objectives(res))
             viols.append(viol)

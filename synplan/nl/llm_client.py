@@ -59,3 +59,27 @@ def chat_completion(user: str, system: str, provider: str, *,
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     return data["choices"][0]["message"]["content"]
+
+
+def chat_tool_turn(messages: list[dict], tools: list[dict], provider: str, *,
+                   base_url: str = "", model: str = "", api_key: str = "",
+                   timeout: int = 90) -> dict:
+    """OpenAI 兼容原生 tools/function calling 单轮响应；消息由调用方维护。"""
+    provider = provider.strip().lower()
+    base = (base_url or _DEFAULT_BASE.get(provider, "")).rstrip("/")
+    model = model or _DEFAULT_MODEL.get(provider, "")
+    if not base or not model:
+        raise RuntimeError(f"provider `{provider}` 缺少 base_url 或 model")
+    payload = {"model": model, "messages": messages, "temperature": 0.2,
+               "tools": tools, "tool_choice": "auto"}
+    req = urllib.request.Request(
+        f"{base}/chat/completions",
+        data=json.dumps(payload, ensure_ascii=False, default=str).encode("utf-8"),
+        headers={"Content-Type": "application/json",
+                 "Authorization": f"Bearer {api_key}"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    message = data["choices"][0]["message"]
+    if not isinstance(message, dict):
+        raise ValueError("模型返回了无效 message")
+    return message

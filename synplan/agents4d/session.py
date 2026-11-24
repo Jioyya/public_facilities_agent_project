@@ -42,11 +42,16 @@ def negotiate_street(client, street: str, facility_type: str,
     std = load_standards(client, facility_type)
     catchment = std.access_time.value if std.access_time else 15.0
     catchment_m = catchment / 60.0 * (config.WALK_SPEED_KMH * 1000.0)
+    from ..knowledge.service_radius import resolve_service_radius, radius_matrix_time
+    radius_ctx = resolve_service_radius(client, facility_type)
+    matrix_time = radius_matrix_time(catchment, radius_ctx)
     cells = loaders.load_street_cells(client, street, use_cache=use_cell_cache)
     if cells["pop"].size == 0:
         return None
     boundary_geom = street_boundary_geom(client, street)
-    supply = loaders.load_supply(client, street, facility_type, buffer_m=catchment_m)
+    supply = loaders.load_supply(
+        client, street, facility_type,
+        buffer_m=max(catchment_m, radius_ctx["R_m"] if radius_ctx else 0.0))
 
     ex_lon_np = np.asarray([f["lon"] for f in supply], dtype=float)
     ex_lat_np = np.asarray([f["lat"] for f in supply], dtype=float)
@@ -61,7 +66,7 @@ def negotiate_street(client, street: str, facility_type: str,
         dist_exist, basis = network_distance_matrix(
             engine, boundary_geom, street,
             np.asarray(cells["lon"], dtype=float), np.asarray(cells["lat"], dtype=float),
-            ex_lon_np, ex_lat_np, max_time=int(round(catchment)),
+            ex_lon_np, ex_lat_np, max_time=matrix_time,
         )
         if basis != "network":
             print(f"[negotiate] {street} × {facility_type} 路网不可用，回退直线（basis={basis}）")
@@ -77,8 +82,11 @@ def negotiate_street(client, street: str, facility_type: str,
         cell_lon=cells["lon"], cell_lat=cells["lat"],
         fac_lon=np.concatenate([ex_lon_np, np.array([c.lon for c in cand])]),
         fac_lat=np.concatenate([ex_lat_np, np.array([c.lat for c in cand])]),
-        pop=demand, vulnerable=np.asarray(cells[vulnerable_col], dtype=float),
+        pop=demand, vulnerable=loaders.baseline_vulnerable_weights(
+            facility_type, demand, dist_exist, catchment_m,
+            np.asarray(cells[vulnerable_col], dtype=float)),
         catchment_m=catchment_m, n_exist=len(supply),
+        radius_m=radius_ctx["R_m"] if radius_ctx else None,
     )
     if engine is not None:
         dist, _b = network_distance_matrix(
@@ -86,7 +94,7 @@ def negotiate_street(client, street: str, facility_type: str,
             np.asarray(cells["lon"], dtype=float), np.asarray(cells["lat"], dtype=float),
             np.concatenate([ex_lon_np, np.array([c.lon for c in cand])]),
             np.concatenate([ex_lat_np, np.array([c.lat for c in cand])]),
-            max_time=int(round(catchment)),
+            max_time=matrix_time,
         )
         ctx.dist = dist
         ctx.basis = basis
@@ -98,6 +106,8 @@ def negotiate_street(client, street: str, facility_type: str,
     )
 
     probe_sel, _tr, _st = greedy_select(ctx, config.N_NEW_CAP, None)
+    if radius_ctx:
+        radius_ctx["unmet_now"] = ctx.evaluate([]).unmet_radius
     probe = ctx.evaluate(probe_sel)
 
     accepted: list[dict] = []
@@ -129,7 +139,16 @@ def negotiate_street(client, street: str, facility_type: str,
         from ..knowledge.clause_retrieval import build_proposal_context
 
         context = build_proposal_context(client, facility_type, context)
-        proposals = propose_constraints(context, f"街道：{street}；类型：{facility_type}")
+        from ..loop.after_action_review import recall_memory
+        context["agent_memory"] = recall_memory(
+            client, street, facility_type,
+            scenario=str(diag.get("scenario_type") or ""))
+        reasoning_audit = []
+        if config.AGENT_REASONING:
+            from .reasoning import run_value_council
+            proposals, reasoning_audit = run_value_council(context)
+        else:
+            proposals = propose_constraints(context, f"街道：{street}；类型：{facility_type}")
         try:
             known = {r["rule_id"] for r in client.query(
                 "SELECT rule_id FROM knowledge.rules_norm")}
@@ -142,6 +161,7 @@ def negotiate_street(client, street: str, facility_type: str,
                           max_rounds=max(config.NEGOTIATION_ROUNDS, config.NEGOTIATION_MAX_ROUNDS)
                           if config.NEGOTIATION_ROUNDS else config.NEGOTIATION_MAX_ROUNDS,
                           external_proposals=accepted,
+                          radius_ctx=radius_ctx,
                           diag=diag,
                           memories=memories_for_negotiation(
                               client, street, facility_type,
@@ -158,11 +178,14 @@ def negotiate_street(client, street: str, facility_type: str,
                          "max_gini": neg.constraints.max_gini,
                          "min_vulnerable": neg.constraints.min_vulnerable},
         "probe": {"coverage": probe.coverage, "gini": probe.accessibility_gini,
-                  "vulnerable": probe.vulnerable_coverage},
+                  "vulnerable": probe.vulnerable_coverage,
+                  "unmet_radius": probe.unmet_radius},
+        "radius_rule": radius_ctx,
         "rounds": neg.rounds,
         "converged": neg.converged,
         "llm_accepted": accepted,
         "llm_rejected": rejected,
+        "agent_reasoning": reasoning_audit if use_llm else [],
         "constraints": neg.constraints,
     }
 

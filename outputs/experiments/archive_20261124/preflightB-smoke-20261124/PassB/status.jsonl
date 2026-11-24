@@ -1,0 +1,1 @@
+{"run_id": "preflightB-smoke-20261124", "street_name": "安山街道", "facility_type": "幼儿园", "completed": true, "stage_status": {"diagnosis": "ok", "optimization": "ok", "loop": "not_applicable", "arms": {"A0": "ok", "A1": "ok", "A2": "ok"}}, "elapsed_s": 15.74}

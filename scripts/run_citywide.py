@@ -69,7 +69,11 @@ def main() -> int:
     args = ap.parse_args()
     stages = [s.strip() for s in args.stages.split(",") if s.strip()]
     types = ([t.strip() for t in args.types.split(",") if t.strip()]
-             if args.types else list(config.FACILITY_TYPES))
+             if args.types else list(config.EXPERIMENT_TYPES))
+    invalid_types = sorted(set(types) - set(config.EXPERIMENT_TYPES))
+    if invalid_types:
+        ap.error("正式实验只接受五类设施：" + ",".join(config.EXPERIMENT_TYPES)
+                 + "；不支持：" + ",".join(invalid_types))
 
     out_dir = config.OUTPUT_DIR / "citywide"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -257,13 +261,15 @@ def main() -> int:
             for street in streets:
                 for ftype in types:
                     try:
-                        res = run_loop(client, street, ftype, net_engine=engine)
+                        res = run_loop(client, street, ftype, net_engine=engine,
+                                       persist_memory=not args.no_persist)
                         if res:
                             loop_results.append(res)
                     except Exception as exc:  # noqa: BLE001
                         _log_failure(fail_log, street, ftype, "simulate", exc)
             if loop_results:
-                persist_loop(loop_results, client)
+                if not args.no_persist:
+                    persist_loop(loop_results, client)
                 print(f"→ {export_compare_csv(loop_results)}")
                 print(f"→ {export_audit_json(loop_results)}")
         print(f"跑批完成：{n_total} 组合，耗时 {(time.time() - t0) / 60:.1f} min，"

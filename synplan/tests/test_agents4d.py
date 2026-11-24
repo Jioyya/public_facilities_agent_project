@@ -194,8 +194,8 @@ def _mk_round(coverage, effective, overflow):
 
 
 def test_flags_defaults_preserve_reproducibility():
-    # 默认 NEGOTIATION_ROUNDS=0（与 W3/W4 同解）；AAR 默认开（只记不改数值）
-    assert NEGOTIATION_ROUNDS == 0
+    # 主方法默认协商；静态对照组须显式把轮数设为 0。
+    assert NEGOTIATION_ROUNDS == 3
     assert isinstance(AFTER_ACTION_REVIEW, bool)
     assert json.dumps({"ok": 1})  # json 可用性占位断言
 

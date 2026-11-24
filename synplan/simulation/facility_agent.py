@@ -21,6 +21,22 @@ def resolve_capacity_per_facility(facility_type: str) -> float:
     raise ValueError(f"未知设施类型：{facility_type}")
 
 
+def resolve_existing_capacity(facility_type: str, facility: dict) -> tuple[float, str]:
+    """优先用库内教育学位容量；缺失时返回可追溯的方法学默认值。"""
+    if facility_type in config.EDU_TYPES:
+        if facility.get("type_level3") in {"九年一贯制", "完全中学"}:
+            return (resolve_capacity_per_facility(facility_type),
+                    "method_default:composite_stage_capacity_unavailable")
+        try:
+            seats = float(facility.get("capacity_seats"))
+        except (TypeError, ValueError):
+            seats = 0.0
+        if np.isfinite(seats) and seats > 0:
+            return seats, "data_facilities_edu.capacity_seats"
+        return resolve_capacity_per_facility(facility_type), "method_default:EDU_SEATS_PER_FACILITY"
+    return resolve_capacity_per_facility(facility_type), "rule_or_method_capacity_default"
+
+
 def classify_status(load: float, cap: float, sat_ratio: float | None = None) -> str:
     """单体状态：open（<sat_ratio）/ crowded（[sat_ratio,1]）/ saturated（>1）。"""
     sat = config.SIM_SATURATION_RATIO if sat_ratio is None else sat_ratio

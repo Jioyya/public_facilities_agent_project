@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import csv
+import copy
 import json
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -59,6 +60,8 @@ CREATE TABLE IF NOT EXISTS optimization.street_closed_loop_v2 (
     vulnerable_coverage numeric,
     travel_min numeric,
     fitness numeric,
+    rule_violation numeric,
+    rule_feasible boolean,
     resilience_pair_share numeric,
     single_point_max_loss numeric,
     n_candidates int,
@@ -68,6 +71,9 @@ CREATE TABLE IF NOT EXISTS optimization.street_closed_loop_v2 (
     updated_at timestamptz DEFAULT now(),
     PRIMARY KEY (street_name, facility_type, round_id)
 );
+ALTER TABLE optimization.street_closed_loop_v2
+    ADD COLUMN IF NOT EXISTS rule_violation numeric,
+    ADD COLUMN IF NOT EXISTS rule_feasible boolean;
 """
 
 UPSERT = """
@@ -75,11 +81,13 @@ INSERT INTO optimization.street_closed_loop_v2 (
     street_name, facility_type, round_id, method, n_new,
     coverage, effective_coverage, overflow_ratio, accessibility_gini,
     vulnerable_coverage, travel_min, fitness, resilience_pair_share,
-    single_point_max_loss, n_candidates, n_saturated, note, selected_json)
+    single_point_max_loss, rule_violation, rule_feasible,
+    n_candidates, n_saturated, note, selected_json)
 VALUES (%(street_name)s, %(facility_type)s, %(round_id)s, %(method)s, %(n_new)s,
     %(coverage)s, %(effective_coverage)s, %(overflow_ratio)s, %(accessibility_gini)s,
     %(vulnerable_coverage)s, %(travel_min)s, %(fitness)s, %(resilience_pair_share)s,
-    %(single_point_max_loss)s, %(n_candidates)s, %(n_saturated)s, %(note)s, %(selected_json)s)
+    %(single_point_max_loss)s, %(rule_violation)s, %(rule_feasible)s,
+    %(n_candidates)s, %(n_saturated)s, %(note)s, %(selected_json)s)
 ON CONFLICT (street_name, facility_type, round_id) DO UPDATE SET
     method=EXCLUDED.method, n_new=EXCLUDED.n_new, coverage=EXCLUDED.coverage,
     effective_coverage=EXCLUDED.effective_coverage, overflow_ratio=EXCLUDED.overflow_ratio,
@@ -87,6 +95,7 @@ ON CONFLICT (street_name, facility_type, round_id) DO UPDATE SET
     vulnerable_coverage=EXCLUDED.vulnerable_coverage, travel_min=EXCLUDED.travel_min,
     fitness=EXCLUDED.fitness, resilience_pair_share=EXCLUDED.resilience_pair_share,
     single_point_max_loss=EXCLUDED.single_point_max_loss,
+    rule_violation=EXCLUDED.rule_violation, rule_feasible=EXCLUDED.rule_feasible,
     n_candidates=EXCLUDED.n_candidates, n_saturated=EXCLUDED.n_saturated,
     note=EXCLUDED.note, selected_json=EXCLUDED.selected_json, updated_at=now();
 """
@@ -105,11 +114,17 @@ class LoopRound:
     vulnerable_coverage: float = 0.0
     travel_min: float = 0.0
     fitness: float = 0.0
+    rule_violation: float = 0.0
+    rule_feasible: bool = True
+    unmet_radius: float = 0.0
     resilience_pair_share: float = 0.0
     single_point_max_loss: float = 0.0
     n_candidates: int = 0
     n_saturated: int = 0
     note: str = ""
+    final_selection: bool = False
+    common_rule_violation: float = 0.0
+    mandatory_rule_violation: float = 0.0
 
 
 def _sim_fitness(res, sim_res, constraints) -> float:
@@ -127,11 +142,15 @@ def _objectives_sim(res, sim_res) -> tuple[float, float, float, float]:
             res.vulnerable_coverage, -travel)
 
 
-def _sim_on(ctx: EvalContext, selected: list[int], cap: float) -> ResidentSimulator:
+def _sim_on(ctx: EvalContext, selected: list[int], cap: float,
+            existing_capacities: np.ndarray | None = None) -> ResidentSimulator:
     """居民智能体：现有 + 选中候选构成供给（未选中候选不参与分配）。"""
     cols = list(range(ctx.n_exist)) + [ctx.n_exist + c for c in selected]
+    old_caps = (np.full(ctx.n_exist, cap) if existing_capacities is None
+                else np.asarray(existing_capacities, dtype=float))
+    capacities = np.concatenate([old_caps, np.full(len(selected), cap)])
     return ResidentSimulator(
-        ctx.dist[:, cols], ctx.pop, ctx.catchment_m, np.full(len(cols), cap))
+        ctx.dist[:, cols], ctx.pop, ctx.catchment_m, capacities)
 
 
 def resilience_metrics(ctx: EvalContext, selected: list[int]) -> tuple[float, float]:
@@ -160,6 +179,9 @@ def run_loop(
     facility_type: str,
     use_cell_cache: bool = True,
     net_engine: NetworkAccessibilityEngine | None = None,
+    diagnosis: dict | None = None,
+    memory_snapshot: list[dict] | None = None,
+    persist_memory: bool = True,
 ) -> dict | None:
     """单街道 × 单类型闭环（R0→R1→R2；路网主口径 + 适龄需求列）。
 
@@ -169,12 +191,17 @@ def run_loop(
     std = load_standards(client, facility_type)
     catchment = std.access_time.value if std.access_time else 15.0
     catchment_m = catchment / 60.0 * (config.WALK_SPEED_KMH * 1000.0)
+    from ..knowledge.service_radius import resolve_service_radius, radius_matrix_time
+    radius_ctx = resolve_service_radius(client, facility_type)
+    matrix_time = radius_matrix_time(catchment, radius_ctx)
     cells = loaders.load_street_cells(client, street, use_cache=use_cell_cache)
     if cells["pop"].size == 0:
         return None
     meta = loaders.street_meta(client, street)
     boundary_geom = street_boundary_geom(client, street)
-    supply = loaders.load_supply(client, street, facility_type, buffer_m=catchment_m)
+    supply = loaders.load_supply(
+        client, street, facility_type,
+        buffer_m=max(catchment_m, radius_ctx["R_m"] if radius_ctx else 0.0))
     ex_lon = np.array([f["lon"] for f in supply], dtype=float)
     ex_lat = np.array([f["lat"] for f in supply], dtype=float)
 
@@ -189,7 +216,7 @@ def run_loop(
         dist_exist, basis = network_distance_matrix(
             engine, boundary_geom, street,
             np.asarray(cells["lon"], dtype=float), np.asarray(cells["lat"], dtype=float),
-            ex_lon, ex_lat, max_time=int(round(catchment)),
+            ex_lon, ex_lat, max_time=matrix_time,
         )
         if basis != "network":
             print(f"[loop] {street} × {facility_type} 路网不可用，回退直线（basis={basis}）")
@@ -199,6 +226,11 @@ def run_loop(
         n_target=config.N_NEW_CAP, boundary_geom=boundary_geom,
         dist_to_existing=dist_exist,
     )
+    from ..optimization.spatial_constraints import screen_candidates
+    cand, spatial_audit = screen_candidates(
+        client, cand, facility_type=facility_type)
+    excluded.extend(["spatial_rule_exclude"] * sum(
+        r["decision"] == "excluded" for r in spatial_audit))
     if not cand:
         return None
 
@@ -206,8 +238,11 @@ def run_loop(
         cell_lon=cells["lon"], cell_lat=cells["lat"],
         fac_lon=np.concatenate([ex_lon, np.array([c.lon for c in cand])]),
         fac_lat=np.concatenate([ex_lat, np.array([c.lat for c in cand])]),
-        pop=demand, vulnerable=np.asarray(cells[vulnerable_col], dtype=float),
+        pop=demand, vulnerable=loaders.baseline_vulnerable_weights(
+            facility_type, demand, dist_exist, catchment_m,
+            np.asarray(cells[vulnerable_col], dtype=float)),
         catchment_m=catchment_m, n_exist=len(supply),
+        radius_m=radius_ctx["R_m"] if radius_ctx else None,
     )
     if engine is not None:
         dist, _b = network_distance_matrix(
@@ -215,49 +250,121 @@ def run_loop(
             np.asarray(cells["lon"], dtype=float), np.asarray(cells["lat"], dtype=float),
             np.concatenate([ex_lon, np.array([c.lon for c in cand])]),
             np.concatenate([ex_lat, np.array([c.lat for c in cand])]),
-            max_time=int(round(catchment)),
+            max_time=matrix_time,
         )
         ctx.dist = dist
         ctx.basis = basis
-    diag_row = client.query_one(
-        "SELECT * FROM diagnostic.street_diagnostics_v2 "
-        "WHERE street_name=%s AND facility_type=%s", [street, facility_type])
-    diag = dict(diag_row) if diag_row else {}
+    if diagnosis is None:
+        diag_row = client.query_one(
+            "SELECT * FROM diagnostic.street_diagnostics_v2 "
+            "WHERE street_name=%s AND facility_type=%s", [street, facility_type])
+        diag = dict(diag_row) if diag_row else {}
+    else:
+        diag = diagnosis
     baseline_travel = ctx.evaluate([]).avg_travel_time_min
+    if radius_ctx:
+        radius_ctx["unmet_now"] = ctx.evaluate([]).unmet_radius
     constraints = merge_approved_rule_constraints(
         client, facility_type, street, diag,
         baseline_travel_min=min(baseline_travel, 1e9),
         vulnerable_metric=vul_metric,
     )
+    common_constraints = copy.deepcopy(constraints)
 
     # -- 四维协商（SYNPLAN_NEGOTIATION_ROUNDS>0 启用；0=单轮最严格界，与 W4 同解）--
     neg_log: list[dict] = []
+    value_audit: list[dict] = []
     if config.NEGOTIATION_ROUNDS > 0:
         from ..agents4d import run_negotiation
         from ..optimization.greedy import greedy_select
         from .after_action_review import memories_for_negotiation
 
         probe_sel, _tr, _st = greedy_select(ctx, config.N_NEW_CAP, None)
-        neg = run_negotiation(constraints, ctx.evaluate(probe_sel),
+        probe = ctx.evaluate(probe_sel)
+        external_proposals = None
+        if config.LLM_IN_LOOP:
+            from ..agents4d.llm_proposer import propose_constraints, validate_proposals
+            from ..knowledge.clause_retrieval import build_proposal_context
+
+            proposal_context = build_proposal_context(client, facility_type, {
+                "street": street, "facility_type": facility_type,
+                "diagnosis": diag,
+                "probe": {"coverage": probe.coverage,
+                          "gini": probe.accessibility_gini,
+                          "vulnerable": probe.vulnerable_coverage,
+                          "unmet_radius": probe.unmet_radius},
+                "radius": radius_ctx,
+                "rule_soft_constraints": constraints.rule_soft_constraints,
+                "negotiable": {
+                    "coverage": [constraints.min_coverage * 0.85,
+                                 constraints.rule_soft_constraints.get("min_coverage")],
+                    "accessibility_gini": [constraints.rule_soft_constraints.get("max_gini"),
+                                            constraints.max_gini * 1.10],
+                    "vulnerable": [constraints.min_vulnerable * 0.85,
+                                   constraints.rule_soft_constraints.get("min_vulnerable")],
+                },
+            })
+            from .after_action_review import recall_memory
+            proposal_context["agent_memory"] = (
+                memory_snapshot if memory_snapshot is not None else recall_memory(
+                    client, street, facility_type,
+                    scenario=str(diag.get("scenario_type") or "")))
+            if config.AGENT_REASONING:
+                from ..agents4d.reasoning import run_value_council
+                try:
+                    raw, value_audit = run_value_council(proposal_context)
+                except Exception:
+                    if config.LLM_REQUIRED:
+                        raise
+                    raw = []
+            else:
+                raw = propose_constraints(proposal_context, required=config.LLM_REQUIRED)
+            known = {str(c.get("rule_id")) for c in
+                     proposal_context.get("clause_pack", []) if c.get("rule_id")}
+            external_proposals, rejected = validate_proposals(
+                raw, constraints, vulnerable_metric=vul_metric,
+                known_rule_ids=known)
+            value_audit.append({"accepted": external_proposals, "rejected": rejected})
+        neg = run_negotiation(constraints, probe,
                               vulnerable_metric=vul_metric, diag=diag,
-                              memories=memories_for_negotiation(
-                                  client, street, facility_type,
-                                  scenario=str(diag.get("scenario_type") or "")) or None)
+                              radius_ctx=radius_ctx,
+                              external_proposals=external_proposals,
+                              memories=(memory_snapshot if memory_snapshot is not None else
+                                        memories_for_negotiation(
+                                            client, street, facility_type,
+                                            scenario=str(diag.get("scenario_type") or ""))) or None)
         constraints = neg.constraints
         neg_log = neg.rounds
 
     cap = resolve_capacity_per_facility(facility_type)
+    from ..simulation.facility_agent import resolve_existing_capacity
+    existing_capacity_records = [resolve_existing_capacity(facility_type, f) for f in supply]
+    existing_capacities = np.asarray([x[0] for x in existing_capacity_records], dtype=float)
+    capacity_sources = [x[1] for x in existing_capacity_records]
     scenario = diag.get("scenario_type") or classify_morphology(meta.get("isf"))
     rounds: list[LoopRound] = []
+    round_inputs = {}
     cand_all: list[Candidate] = list(cand)      # 逐步累积（R2 追加 rebound 点）
 
     def _record(rid: str, method: str, sel: list[int], ctx_cur: EvalContext,
                 cand_cur: list[Candidate], note: str) -> LoopRound:
         res = ctx_cur.evaluate(sel)
-        sim = _sim_on(ctx_cur, sel, cap)
+        sim = _sim_on(ctx_cur, sel, cap, existing_capacities)
         sim_res = sim.simulate()
         pair, loss = resilience_metrics(ctx_cur, sel)
-        sat_n = sum(1 for load in sim_res.loads if load > cap)
+        rule_violation = constraints.violation(
+            res.coverage, res.accessibility_gini, res.vulnerable_coverage,
+            res.unmet_radius, res.avg_travel_time_min)
+        values = {"coverage": res.coverage, "accessibility_gini": res.accessibility_gini,
+                  vul_metric: res.vulnerable_coverage}
+        mandatory_violation = sum(
+            max(0.0, bound["value"] - values[metric]) if bound["direction"] == "lower"
+            else max(0.0, values[metric] - bound["value"])
+            for metric, bound in common_constraints.mandatory_bounds.items())
+        if common_constraints.travel_time_hard:
+            mandatory_violation += max(0.0, res.avg_travel_time_min - common_constraints.max_avg_travel_time)
+        sat_n = sum(1 for load, capacity in zip(sim_res.loads, sim_res.capacities)
+                    if capacity > 0 and load > capacity)
         rnd = LoopRound(
             round_id=rid, method=method,
             selected=[{"cand_id": cand_cur[i].cand_id, "lon": round(cand_cur[i].lon, 6),
@@ -271,28 +378,60 @@ def run_loop(
             vulnerable_coverage=round(res.vulnerable_coverage, 4),
             travel_min=round(min(res.avg_travel_time_min, 999), 2),
             fitness=round(_sim_fitness(res, sim_res, constraints), 4),
+            rule_violation=round(rule_violation, 6),
+            rule_feasible=rule_violation <= 1e-9,
+            unmet_radius=res.unmet_radius,
+            common_rule_violation=common_constraints.violation(
+                res.coverage, res.accessibility_gini, res.vulnerable_coverage,
+                res.unmet_radius, res.avg_travel_time_min),
+            mandatory_rule_violation=mandatory_violation,
             resilience_pair_share=round(pair, 4),
             single_point_max_loss=round(loss, 4),
             n_candidates=ctx_cur.n_candidates,
             n_saturated=sat_n, note=note,
         )
         rounds.append(rnd)
+        round_inputs[rid] = (ctx_cur, list(sel), list(cand_cur))
         return rnd
 
     # -- R0：规则基线（与 W3 rules_nsga2 同口径同解） ------------------------
     sel0, _res0, _f0 = nsga2_select(ctx, config.N_NEW_CAP, constraints)
-    _record("R0", "rules_nsga2", sel0, ctx, cand, "规则基线（与 W3 结果同口径）")
+    r0 = _record("R0", "rules_nsga2", sel0, ctx, cand, "规则基线（与 W3 结果同口径）")
 
     # -- R1：仿真修正适应度（有效覆盖目标 + λ·溢出惩罚） ---------------------
-    sel1, note1 = _nsga2_with_sim(ctx, config.N_NEW_CAP, constraints, cap, "sim_nsga2")
+    sel1, note1 = _nsga2_with_sim(ctx, config.N_NEW_CAP, constraints, cap, "sim_nsga2",
+                                  existing_capacities)
     r1 = _record("R1", "sim_nsga2", sel1, ctx, cand, note1)
 
-    # -- R2：约束反馈（超载盲区补候选 + n_cap 上调） --------------------------
-    if r1.overflow_ratio > config.LOOP_OVERFLOW_TRIGGER:
+    subject_audit: list[dict] = []
+    subject_action = {"expand": False, "n_cap": config.LOOP_N_NEW_CAP_R2,
+                      "priority_cells": [], "priority_facilities": []}
+    if config.LLM_IN_LOOP and config.AGENT_REASONING:
+        from ..simulation.reasoning import run_subject_council
+
         cols1 = list(range(ctx.n_exist)) + [ctx.n_exist + c for c in sel1]
-        sim_r1 = ResidentSimulator(ctx.dist[:, cols1], ctx.pop, ctx.catchment_m,
-                                   np.full(len(cols1), cap))
-        sat_local = sim_r1.saturated_facilities()
+        sim_r1 = _sim_on(ctx, sel1, cap, existing_capacities).simulate()
+        try:
+            from .after_action_review import recall_memory
+            past = (memory_snapshot if memory_snapshot is not None else
+                    recall_memory(client, street, facility_type, scenario=str(scenario)))
+            subject_action = run_subject_council(
+                ctx, sel1, sim_r1, r0, r1, constraints, candidate_capacity=cap, memories=past)
+            subject_audit = subject_action.pop("audit")
+        except Exception:
+            if config.LLM_REQUIRED:
+                raise
+
+    # -- R2：约束反馈（超载盲区补候选 + n_cap 上调） --------------------------
+    if r1.overflow_ratio > config.LOOP_OVERFLOW_TRIGGER or subject_action["expand"]:
+        cols1 = list(range(ctx.n_exist)) + [ctx.n_exist + c for c in sel1]
+        sim_r1 = _sim_on(ctx, sel1, cap, existing_capacities).simulate()
+        # SimResult is an immutable output record; saturation is derived from
+        # its load/capacity vectors (the simulator owns saturated_facilities()).
+        sat_local = [j for j, (load, facility_cap) in enumerate(
+            zip(sim_r1.loads, sim_r1.capacities))
+            if facility_cap > 0 and load > facility_cap]
+        sat_local = list(dict.fromkeys(sat_local + subject_action["priority_facilities"]))
         extra: list[Candidate] = []
         seen = {(round(c.lon, 6), round(c.lat, 6)) for c in cand}
         for j_local in sat_local:
@@ -311,14 +450,33 @@ def run_loop(
                     seen.add(key)
                     extra.append(Candidate(f"x{len(extra):03d}_rebound",
                                            p.lon, p.lat, "r2_rebound", p.weight))
+        priority_cells = subject_action["priority_cells"]
+        if priority_cells:
+            rebound_pts, _ex = synthesize_candidates(
+                cells["lon"][priority_cells], cells["lat"][priority_cells],
+                demand[priority_cells], ex_lon, ex_lat, catchment_m,
+                n_target=2, boundary_geom=boundary_geom,
+                dist_to_existing=dist_exist[priority_cells]
+                if dist_exist is not None else None)
+            for p in rebound_pts:
+                key = (round(p.lon, 6), round(p.lat, 6))
+                if key not in seen:
+                    seen.add(key)
+                    extra.append(Candidate(f"x{len(extra):03d}_resident",
+                                           p.lon, p.lat, "resident_priority", p.weight))
         if extra:
             cand2 = cand_all + extra
+            cand2, spatial_audit_r2 = screen_candidates(
+                client, cand2, facility_type=facility_type)
             ctx2 = EvalContext(
                 cell_lon=cells["lon"], cell_lat=cells["lat"],
                 fac_lon=np.concatenate([ex_lon, np.array([c.lon for c in cand2])]),
                 fac_lat=np.concatenate([ex_lat, np.array([c.lat for c in cand2])]),
-                pop=demand, vulnerable=np.asarray(cells[vulnerable_col], dtype=float),
+                pop=demand, vulnerable=loaders.baseline_vulnerable_weights(
+                    facility_type, demand, dist_exist, catchment_m,
+                    np.asarray(cells[vulnerable_col], dtype=float)),
                 catchment_m=catchment_m, n_exist=len(supply),
+                radius_m=radius_ctx["R_m"] if radius_ctx else None,
             )
             if engine is not None:
                 dist2, _b2 = network_distance_matrix(
@@ -326,22 +484,53 @@ def run_loop(
                     np.asarray(cells["lon"], dtype=float), np.asarray(cells["lat"], dtype=float),
                     np.concatenate([ex_lon, np.array([c.lon for c in cand2])]),
                     np.concatenate([ex_lat, np.array([c.lat for c in cand2])]),
-                    max_time=int(round(catchment)),
+                    max_time=matrix_time,
                 )
                 ctx2.dist = dist2
                 ctx2.basis = basis
-            sel2, note2 = _nsga2_with_sim(ctx2, config.LOOP_N_NEW_CAP_R2, constraints,
-                                          cap, "sim_nsga2_expanded")
+            r2_cap = subject_action["n_cap"]
+            sel2, note2 = _nsga2_with_sim(ctx2, r2_cap, constraints,
+                                          cap, "sim_nsga2_expanded", existing_capacities)
             _record("R2", "sim_nsga2_expanded", sel2, ctx2, cand2,
                     f"{note2}；超载设施 {len(sat_local)} 个，盲区补候选 {len(extra)} 个，"
-                    f"n_cap 上调至 {config.LOOP_N_NEW_CAP_R2}")
+                    f"n_cap 上调至 {r2_cap}")
             cand_all = cand2
+            spatial_audit.extend(spatial_audit_r2)
         else:
             _record("R2", "sim_nsga2_expanded", sel1, ctx, cand,
                     f"超载设施 {len(sat_local)} 个但盲区无可补候选，维持 R1 解")
     else:
         _record("R2", "converged", sel1, ctx, cand,
                 f"R1 overflow {r1.overflow_ratio:.4f} ≤ 触发阈值 {config.LOOP_OVERFLOW_TRIGGER}，闭环收敛")
+
+    def final_rank(r):
+        return (r.mandatory_rule_violation > 1e-9, r.mandatory_rule_violation,
+                r.common_rule_violation > 1e-9, r.common_rule_violation,
+                -r.effective_coverage, r.accessibility_gini, r.n_new, r.travel_min)
+
+    final_round = min(rounds, key=final_rank)
+    final_round.final_selection = True
+    final_ctx, final_indices, final_candidates = round_inputs[final_round.round_id]
+    final_metrics = final_ctx.evaluate(final_indices)
+    final_sim = _sim_on(final_ctx, final_indices, cap, existing_capacities).simulate()
+    final_points, final_screen = screen_candidates(
+        client, [final_candidates[i] for i in final_indices], facility_type=facility_type)
+    if len(final_points) != len(final_indices):
+        raise RuntimeError("终选点位复核发现空间底线冲突")
+    independent_review = {
+        "coverage": final_metrics.coverage,
+        "gini": final_metrics.accessibility_gini,
+        "vulnerable_coverage": final_metrics.vulnerable_coverage,
+        "travel_min": final_metrics.avg_travel_time_min,
+        "unmet_radius": final_metrics.unmet_radius,
+        "effective_coverage": final_sim.effective_coverage,
+        "overflow_ratio": final_sim.overflow_ratio,
+        "common_rule_violation": common_constraints.violation(
+            final_metrics.coverage, final_metrics.accessibility_gini,
+            final_metrics.vulnerable_coverage, final_metrics.unmet_radius,
+            final_metrics.avg_travel_time_min),
+        "spatial_screen": final_screen,
+    }
 
     result = {
         "street_name": street,
@@ -353,14 +542,30 @@ def run_loop(
         "audit": {
             "rule_audit": constraints.audit,
             "negotiation_rounds": neg_log,
+            "value_agent_reasoning": value_audit,
             "candidate_excluded": excluded,
+            "spatial_screen": spatial_audit,
             "capacity_per_facility": cap,
+            "existing_capacity_sources": capacity_sources,
+            "existing_capacity_from_data": sum(
+                source == "data_facilities_edu.capacity_seats" for source in capacity_sources),
+            "existing_capacity_method_default": sum(
+                source != "data_facilities_edu.capacity_seats" for source in capacity_sources),
             "n_candidates_final": len(cand_all),
             "metric_basis": ctx.basis,
             "demand_col": demand_col,
             "demand_pop": float(demand.sum()),
             "vulnerable_col": vulnerable_col,
             "vulnerable_metric": vul_metric,
+            "radius_rule": radius_ctx,
+            "subject_agent_reasoning": subject_audit,
+            "subject_agent_action": subject_action,
+            "initial_memory_snapshot": memory_snapshot,
+            "final_round_id": final_round.round_id,
+            "final_selection_feasible": final_round.rule_feasible,
+            "final_selection_rule_violation": final_round.rule_violation,
+            "final_independent_review": independent_review,
+            "common_rule_violations": {r.round_id: r.common_rule_violation for r in rounds},
         },
     }
 
@@ -370,19 +575,22 @@ def run_loop(
 
         try:
             review = review_round(result)
-            if review and write_memory(client, review):
+            if review:
                 result["memory"] = {
                     **review,
-                    "related_lessons": recall_memory(client, street, facility_type,
-                                                     scenario=scenario),
+                    "related_lessons": (recall_memory(client, street, facility_type,
+                                                       scenario=scenario)
+                                        if persist_memory else memory_snapshot or []),
                 }
+                if persist_memory:
+                    write_memory(client, review)
         except Exception:  # noqa: BLE001  复盘失败不阻断闭环
             pass
     return result
 
 
 def _nsga2_with_sim(ctx: EvalContext, n_cap: int, constraints, cap: float,
-                    method: str) -> tuple[list[int], str]:
+                    method: str, existing_capacities: np.ndarray | None = None) -> tuple[list[int], str]:
     """带仿真的 NSGA-II 变体：目标=有效覆盖四目标，核解=sim 适应度最高可行解。
 
     复用 nsga2 模块的排序/算子实现，仅替换评估与选核。
@@ -395,7 +603,7 @@ def _nsga2_with_sim(ctx: EvalContext, n_cap: int, constraints, cap: float,
 
     def full_eval(sel):
         res = ctx.evaluate(sel)
-        sim = _sim_on(ctx, sel, cap)
+        sim = _sim_on(ctx, sel, cap, existing_capacities)
         return res, sim.simulate()
 
     def evaluate_pop(genomes):
@@ -405,7 +613,8 @@ def _nsga2_with_sim(ctx: EvalContext, n_cap: int, constraints, cap: float,
             res, sim_res = full_eval(sel)
             objs.append(_objectives_sim(res, sim_res))
             viols.append(constraints.violation(res.coverage, res.accessibility_gini,
-                                               res.vulnerable_coverage)
+                                               res.vulnerable_coverage, res.unmet_radius,
+                                               res.avg_travel_time_min)
                          if constraints.has_rules else 0.0)
             keys.append(_sim_fitness(res, sim_res, constraints))
             ress.append((res, sim_res))
@@ -497,7 +706,8 @@ def export_compare_csv(loop_results: list[dict]) -> Path:
     fields = ["street_name", "facility_type", "round_id", "method", "n_new",
               "coverage", "effective_coverage", "overflow_ratio",
               "accessibility_gini", "vulnerable_coverage", "travel_min",
-              "fitness", "resilience_pair_share", "single_point_max_loss",
+              "fitness", "rule_violation", "rule_feasible",
+              "resilience_pair_share", "single_point_max_loss",
               "n_candidates", "n_saturated", "note"]
     with out.open("w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
