@@ -31,7 +31,7 @@ def main():
         if not p.exists():
             print("skip", arm, "（无 merged-review）"); continue
         d = json.loads(p.read_text(encoding="utf-8"))
-        fig, ax = fig, plt.subplots(figsize=(9, 9.5))[1]
+        fig, ax = plt.subplots(figsize=(9, 9.5))
         gdf.plot(ax=ax, color="#f4f3ef", edgecolor="#c9c7c0", linewidth=0.4)
         # 合并复评 JSON 结构兼容：推荐点列表在 points/new_facilities/recommendations 任一键
         pts = None
