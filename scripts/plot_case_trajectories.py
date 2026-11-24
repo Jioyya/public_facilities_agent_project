@@ -7,6 +7,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams.update({"font.sans-serif": ["Microsoft YaHei", "SimHei", "sans-serif"], "axes.unicode_minus": False})
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 ROUND_C = {"R0": "#c3c2b7", "R1": "#2a78d6", "R2": "#1baf7a", "final": "#eb6834"}
@@ -65,6 +66,22 @@ def main():
     ax.set_axis_off()
     ax.set_title(f"{args.street} × {args.facility_type}｜A3 分轮点位轨迹", fontsize=13,
                  color=INK, loc="left")
+    ax.legend(frameon=False, fontsize=9, loc="upper right")
+    # 地图要素：指北针 + 比例尺 + 图例（无点位时也显示说明）
+    ax.annotate("N", xy=(0.96, 0.94), xytext=(0.96, 0.86), xycoords="axes fraction",
+                arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.4), ha="center", fontsize=12, color=INK)
+    ax.text(0.90, 0.88, "北", fontsize=9, color=INK, ha="center", transform=ax.transAxes)
+    m = gdf.total_bounds if not gdf.empty else [0, 0, 1, 1]
+    span_m = (m[3] - m[1]) * 111000 * 0.25
+    import numpy as _np
+    x0, y0 = m[0] + (m[2] - m[0]) * 0.05, m[1] + (m[3] - m[1]) * 0.05
+    ax.annotate("", xy=(x0 + span_m / 111000, y0), xytext=(x0, y0),
+                arrowprops=dict(arrowstyle="-", color=INK, lw=1.6))
+    ax.text(x0 + span_m / 222000, y0 + (m[3] - m[1]) * 0.012, f"{span_m/1000:.1f} km",
+            fontsize=8, color=INK, ha="center")
+    if not ax.get_legend_handles_labels()[0]:
+        ax.text(0.02, 0.04, "（审计记录未含点位坐标，轨迹待补）", fontsize=9,
+                color="#6b6b6b", transform=ax.transAxes)
     ax.legend(frameon=False, fontsize=9, loc="upper right")
     out = fig_dir / f"case_{args.street}_{args.facility_type}_trajectory.png"
     fig.savefig(out, dpi=300, bbox_inches="tight", facecolor="white")
