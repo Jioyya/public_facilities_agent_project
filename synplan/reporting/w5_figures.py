@@ -23,6 +23,8 @@ from matplotlib.colors import Normalize
 from matplotlib.lines import Line2D
 
 from .. import config
+from .cartography import (MAP_CRS, BOUNDARY, LAND, add_north_arrow,
+                          add_scale_bar, map_extent, set_map_fonts)
 from .thematic_maps import (
     BASELINE,
     BLUE_SEQ,
@@ -91,15 +93,20 @@ def site_selection_map(client, street: str, ftype: str,
                        method: str = "rules_nsga2", out_name: str = "") -> Path:
     """选址图：街道边界 + 人口需求单元（浅灰）+ 现状设施（深灰圆）+ 规则方案选中新址。"""
     import shapely
+    from pyproj import Transformer
+    from shapely.ops import transform as shp_transform
 
     from ..dataio import loaders
     from ..optimization.optimizer import street_boundary_geom
 
     setup_style()
+    set_map_fonts()
     boundary = street_boundary_geom(client, street)
     if isinstance(boundary, shapely.geometry.GeometryCollection):
         geoms = [g for g in boundary.geoms]
         boundary = max(geoms, key=lambda g: g.area)
+    xy_tf = Transformer.from_crs("EPSG:4326", MAP_CRS, always_xy=True)
+    boundary = shp_transform(xy_tf.transform, boundary)
 
     sel_row = client.query_one(
         "SELECT selected_json, n_new FROM optimization.street_optimization_v2 "
@@ -119,38 +126,42 @@ def site_selection_map(client, street: str, ftype: str,
     # 边界底图
     gx, gy = boundary.exterior.xy if boundary.geom_type == "Polygon" else ([], [])
     if gx:
-        ax.fill(gx, gy, color=NEUTRAL_GRAY, alpha=0.55, zorder=0)
-        ax.plot(gx, gy, color=BASELINE, linewidth=1.0, zorder=1)
+        ax.fill(gx, gy, color=LAND, zorder=0)
+        ax.plot(gx, gy, color=BOUNDARY, linewidth=1.0, zorder=1)
     else:
         for g in boundary.geoms:
-            ax.fill(*g.exterior.xy, color=NEUTRAL_GRAY, alpha=0.55, zorder=0)
-            ax.plot(*g.exterior.xy, color=BASELINE, linewidth=1.0, zorder=1)
+            ax.fill(*g.exterior.xy, color=LAND, zorder=0)
+            ax.plot(*g.exterior.xy, color=BOUNDARY, linewidth=1.0, zorder=1)
 
     # 需求单元（点大小 ∝ 人口，浅灰，仅示意分布）
     if cells and cells["pop"].size:
         pop = cells["pop"]
         size = 1.0 + 6.0 * np.sqrt(pop / max(pop.max(), 1e-9))
-        ax.scatter(cells["lon"], cells["lat"], s=size, c=BASELINE, alpha=0.45,
+        cx, cy = xy_tf.transform(cells["lon"], cells["lat"])
+        ax.scatter(cx, cy, s=size, c=BASELINE, alpha=0.45,
                    linewidths=0, zorder=2)
 
     # 现状设施
     if supply:
-        ax.scatter([f["lon"] for f in supply], [f["lat"] for f in supply],
+        sx, sy = xy_tf.transform([f["lon"] for f in supply], [f["lat"] for f in supply])
+        ax.scatter(sx, sy,
                    s=52, c=INK_2, marker="o", edgecolor=SURFACE, linewidth=0.9,
-                   zorder=4, label=f"现状设施（{len(supply)}）")
+                   zorder=4, label=f"街道及邻近现状设施（{len(supply)}）")
 
     # 选中新址（按源着色+形）
     for src, (color, marker, label) in SOURCE_STYLE.items():
         pts = [s for s in selected if s.get("source") == src]
         if pts:
-            ax.scatter([p["lon"] for p in pts], [p["lat"] for p in pts],
+            px, py = xy_tf.transform([p["lon"] for p in pts], [p["lat"] for p in pts])
+            ax.scatter(px, py,
                        s=150, c=color, marker=marker, edgecolor=SURFACE,
                        linewidth=1.0, zorder=5, label=f"新增-{label}（{len(pts)}）")
 
     ax.set_title(f"{street} {ftype} 选址方案（{METHOD_LABEL.get(method, method)}，"
                  f"新增 {len(selected)} 处）", fontsize=12, color=INK, loc="left")
-    ax.set_aspect("equal")
-    ax.set_axis_off()
+    map_extent(ax, boundary.bounds, bottom_pad=.16)
+    add_north_arrow(ax, x=.92, y=.81, size=.075)
+    add_scale_bar(ax, x=.065, y=.04, target_fraction=.24)
     ax.legend(frameon=False, fontsize=8.5, loc="lower right")
     out = config.OUTPUT_DIR / "figures" / (out_name or f"fig12_site_{street}_{ftype}.png")
     return _finish(fig, out)
@@ -482,8 +493,9 @@ def isochrone_map(street: str, ftype: str, minutes: float = 15.0,
             f"可达路段 {n_in} 条 / 路网节点触及率 {reach_share:.0%}"
             f"（锚点：{fac.get('name', '')}）",
             fontsize=11.5, color=INK, loc="left")
-        ax.set_aspect("equal")
-        ax.set_axis_off()
+        map_extent(ax, boundary.bounds, bottom_pad=.16)
+        add_north_arrow(ax, x=.92, y=.81, size=.075)
+        add_scale_bar(ax, x=.065, y=.04, target_fraction=.24)
         handles = [
             Line2D([], [], color=BLUE_SEQ[7], linewidth=2,
                    label=f"≤{minutes:.0f}min 可达路段"),

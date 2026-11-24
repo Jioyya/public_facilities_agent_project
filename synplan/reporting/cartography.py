@@ -1,0 +1,75 @@
+"""Shared print-ready map furniture. Distances require a metric map CRS."""
+from __future__ import annotations
+
+import math
+import matplotlib.pyplot as plt
+from matplotlib.offsetbox import AnnotationBbox, DrawingArea
+from matplotlib.patches import Polygon, Rectangle
+from matplotlib.font_manager import FontProperties
+from matplotlib.text import Text
+
+MAP_CRS = "EPSG:32650"  # Wuhan UTM zone 50N, metres
+INK = "#30343a"
+BOUNDARY = "#42464a"
+INNER = "#aeb4b8"
+LAND = "#edf2f5"
+
+def set_map_fonts() -> None:
+    plt.rcParams.update({"font.family": ["Times New Roman", "SimSun", "Microsoft YaHei"],
+        "axes.unicode_minus": False, "pdf.fonttype": 42, "svg.fonttype": "none",
+        "figure.facecolor": "white", "savefig.facecolor": "white"})
+
+def cn_font(size: float = 10, bold: bool = False) -> FontProperties:
+    return FontProperties(family="SimSun", size=size, weight="bold" if bold else "normal")
+
+def number_font(size: float = 10, bold: bool = False) -> FontProperties:
+    return FontProperties(family="Times New Roman", size=size, weight="bold" if bold else "normal")
+
+def nice_distance_km(target_km: float) -> float:
+    """Pick a legible 1/2/5 × 10^n distance no longer than target."""
+    if not math.isfinite(target_km) or target_km <= 0:
+        raise ValueError("target_km must be positive")
+    power = 10 ** math.floor(math.log10(target_km))
+    return max(v * power for v in (0.1, 0.2, 0.5, 1, 2, 5, 10) if v * power <= target_km)
+
+def add_north_arrow(ax, x: float = .93, y: float = .82, size: float = .09) -> None:
+    """Fixed-size compass glyph; DrawingArea prevents axes-ratio distortion."""
+    height = 42 * size / .09
+    width = 25 * size / .09
+    cx = width / 2
+    base, tip, notch = 3, height - 13, 15 * size / .09
+    glyph = DrawingArea(width, height, clip=False)
+    glyph.add_artist(Polygon([(cx,tip),(cx-width*.28,base),(cx,notch)],
+                             closed=True,facecolor=INK,edgecolor=INK,lw=.8))
+    glyph.add_artist(Polygon([(cx,tip),(cx+width*.28,base),(cx,notch)],
+                             closed=True,facecolor="white",edgecolor=INK,lw=.8))
+    glyph.add_artist(Text(cx,height-1,"N",ha="center",va="top",
+                          fontproperties=number_font(11),color=INK))
+    ax.add_artist(AnnotationBbox(glyph,(x,y),xycoords=ax.transAxes,
+                                 box_alignment=(.5,.5),frameon=False,
+                                 pad=0,zorder=20))
+
+def add_scale_bar(ax, *, x: float = .06, y: float = .06,
+                  target_fraction: float = .21) -> float:
+    """Two-tone scale bar; map axis must be metric with equal aspect."""
+    span_m = abs(ax.get_xlim()[1] - ax.get_xlim()[0])
+    km = nice_distance_km(span_m * target_fraction / 1000)
+    fraction = km * 1000 / span_m
+    for i, face in enumerate((INK,"white")):
+        ax.add_patch(Rectangle((x+i*fraction/2,y),fraction/2,.008,
+            transform=ax.transAxes,facecolor=face,edgecolor=INK,
+            linewidth=.85,zorder=20,clip_on=False))
+    ax.text(x,y-.008,"0",transform=ax.transAxes,ha="center",va="top",
+        fontproperties=number_font(9),color=INK)
+    ax.text(x+fraction,y-.008,f"{km:g} km",transform=ax.transAxes,
+        ha="center",va="top",fontproperties=number_font(9),color=INK)
+    return km
+
+def map_extent(ax, bounds, *, side_pad: float = .04, bottom_pad: float = .07,
+               top_pad: float = .04) -> None:
+    x0,y0,x1,y1 = bounds
+    dx,dy = x1-x0,y1-y0
+    ax.set_xlim(x0-dx*side_pad,x1+dx*side_pad)
+    ax.set_ylim(y0-dy*bottom_pad,y1+dy*top_pad)
+    ax.set_aspect("equal",adjustable="box")
+    ax.set_axis_off()

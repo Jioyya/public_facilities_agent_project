@@ -18,6 +18,8 @@ import numpy as np
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 
 from .. import config
+from .cartography import (MAP_CRS, BOUNDARY, add_north_arrow,
+                          add_scale_bar, map_extent, set_map_fonts)
 
 # ---------------------------------------------------------------------------
 # 调色板（dataviz 参考实例，light 模式）
@@ -94,8 +96,12 @@ def _choropleth(
     fmt: str = "{:.2f}",
 ) -> Path:
     """单色/发散 choropleth：无数据街道灰底，colorbar 连续图例。"""
+    set_map_fonts()
+    # Metric projection keeps the map undistorted and makes the scale bar measurable.
+    gdf = gdf.to_crs(MAP_CRS)
     merged, n_missing = _join(gdf, diag_csv, value_col)
-    fig, ax = plt.subplots(figsize=(8.5, 9))
+    fig = plt.figure(figsize=(8.4, 8.9))
+    ax = fig.add_axes([.035, .045, .93, .89])
     vals = merged[value_col].astype(float)
     n = norm or Normalize(vmin=float(np.nanpercentile(vals.dropna(), 2)),
                           vmax=float(np.nanpercentile(vals.dropna(), 98)))
@@ -106,12 +112,16 @@ def _choropleth(
     if not missing.empty:
         missing.set_geometry("__geom").plot(ax=ax, color=NEUTRAL_GRAY, edgecolor=SURFACE,
                                             linewidth=0.4)
+    gdf.dissolve().boundary.plot(ax=ax, color=BOUNDARY, linewidth=.9, zorder=5)
     sm = plt.cm.ScalarMappable(cmap=cmap, norm=n)
-    cbar = fig.colorbar(sm, ax=ax, fraction=0.032, pad=0.02)
+    cax = fig.add_axes([.88, .14, .024, .23])
+    cbar = fig.colorbar(sm, cax=cax)
     cbar.ax.tick_params(color=MUTED, labelcolor=INK_2, labelsize=8)
     cbar.outline.set_edgecolor(BASELINE)
-    ax.set_title(f"{title}\n（灰底=无数据街道 {n_missing} 条）", fontsize=12, color=INK, loc="left")
-    ax.set_axis_off()
+    ax.set_title(title, fontsize=12, color=INK, loc="left")
+    map_extent(ax, gdf.total_bounds, bottom_pad=.13)
+    add_north_arrow(ax, x=.90, y=.87, size=.075)
+    add_scale_bar(ax, x=.045, y=.025, target_fraction=.24)
     out = config.OUTPUT_DIR / "figures" / out_name
     return _finish(fig, out)
 
