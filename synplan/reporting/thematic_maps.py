@@ -18,8 +18,9 @@ import numpy as np
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 
 from .. import config
-from .cartography import (MAP_CRS, BOUNDARY, add_north_arrow,
-                          add_scale_bar, map_extent, set_map_fonts)
+from .cartography import (MAP_CRS, BOUNDARY, add_north_arrow, cn_font,
+                          add_scale_bar, map_extent, plot_outer_exteriors,
+                          set_map_fonts)
 
 # ---------------------------------------------------------------------------
 # 调色板（dataviz 参考实例，light 模式）
@@ -112,16 +113,18 @@ def _choropleth(
     if not missing.empty:
         missing.set_geometry("__geom").plot(ax=ax, color=NEUTRAL_GRAY, edgecolor=SURFACE,
                                             linewidth=0.4)
-    gdf.dissolve().boundary.plot(ax=ax, color=BOUNDARY, linewidth=.9, zorder=5)
+    plot_outer_exteriors(ax, gdf.geometry.union_all(),
+                         color=BOUNDARY, linewidth=1.05, zorder=5)
     sm = plt.cm.ScalarMappable(cmap=cmap, norm=n)
-    cax = fig.add_axes([.88, .14, .024, .23])
+    cax = fig.add_axes([.81, .15, .03, .28])
     cbar = fig.colorbar(sm, cax=cax)
-    cbar.ax.tick_params(color=MUTED, labelcolor=INK_2, labelsize=8)
+    cbar.ax.tick_params(color=MUTED, labelcolor=INK_2, labelsize=11)
     cbar.outline.set_edgecolor(BASELINE)
-    ax.set_title(title, fontsize=12, color=INK, loc="left")
+    fig.text(.5, .965, title, ha="center", color=INK,
+             fontproperties=cn_font(15, True))
     map_extent(ax, gdf.total_bounds, bottom_pad=.13)
-    add_north_arrow(ax, x=.90, y=.87, size=.075)
-    add_scale_bar(ax, x=.045, y=.025, target_fraction=.24)
+    add_north_arrow(ax, x=.89, y=.90, size=.12)
+    add_scale_bar(ax, x=.09, y=.055, target_fraction=.24)
     out = config.OUTPUT_DIR / "figures" / out_name
     return _finish(fig, out)
 

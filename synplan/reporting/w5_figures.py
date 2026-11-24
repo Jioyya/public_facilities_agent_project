@@ -23,7 +23,7 @@ from matplotlib.colors import Normalize
 from matplotlib.lines import Line2D
 
 from .. import config
-from .cartography import (MAP_CRS, BOUNDARY, LAND, add_north_arrow,
+from .cartography import (MAP_CRS, BOUNDARY, LAND, add_north_arrow, cn_font,
                           add_scale_bar, map_extent, set_map_fonts)
 from .thematic_maps import (
     BASELINE,
@@ -122,7 +122,8 @@ def site_selection_map(client, street: str, ftype: str,
     supply = loaders.load_supply(client, street, ftype, buffer_m=1250)
     cells = loaders.load_street_cells(client, street, use_cache=True)
 
-    fig, ax = plt.subplots(figsize=(8.5, 9))
+    fig = plt.figure(figsize=(8.0, 8.5))
+    ax = fig.add_axes([.03, .05, .94, .89])
     # 边界底图
     gx, gy = boundary.exterior.xy if boundary.geom_type == "Polygon" else ([], [])
     if gx:
@@ -157,12 +158,12 @@ def site_selection_map(client, street: str, ftype: str,
                        s=150, c=color, marker=marker, edgecolor=SURFACE,
                        linewidth=1.0, zorder=5, label=f"新增-{label}（{len(pts)}）")
 
-    ax.set_title(f"{street} {ftype} 选址方案（{METHOD_LABEL.get(method, method)}，"
-                 f"新增 {len(selected)} 处）", fontsize=12, color=INK, loc="left")
-    map_extent(ax, boundary.bounds, bottom_pad=.16)
-    add_north_arrow(ax, x=.92, y=.81, size=.075)
-    add_scale_bar(ax, x=.065, y=.04, target_fraction=.24)
-    ax.legend(frameon=False, fontsize=8.5, loc="lower right")
+    fig.text(.5, .965, f"{street} {ftype}选址方案", ha="center",
+             fontproperties=cn_font(15, True), color=INK)
+    map_extent(ax, boundary.bounds, bottom_pad=.10)
+    add_north_arrow(ax, x=.89, y=.90, size=.12)
+    add_scale_bar(ax, x=.09, y=.06, target_fraction=.24)
+    ax.legend(frameon=False, fontsize=10.5, loc="lower right", labelspacing=.8)
     out = config.OUTPUT_DIR / "figures" / (out_name or f"fig12_site_{street}_{ftype}.png")
     return _finish(fig, out)
 
@@ -461,7 +462,8 @@ def isochrone_map(street: str, ftype: str, minutes: float = 15.0,
         reach = set(nx.single_source_dijkstra_path_length(
             graph, n_node, cutoff=cutoff_m, weight="length"))
 
-        fig, ax = plt.subplots(figsize=(8.5, 9))
+        fig = plt.figure(figsize=(8.0, 8.5))
+        ax = fig.add_axes([.03, .05, .94, .89])
         gx, gy = boundary.exterior.xy if boundary.geom_type == "Polygon" else ([], [])
         if gx:
             ax.fill(gx, gy, color=NEUTRAL_GRAY, alpha=0.5, zorder=0)
@@ -488,14 +490,11 @@ def isochrone_map(street: str, ftype: str, minutes: float = 15.0,
         ax.scatter([fx], [fy], s=170, c=INK_2, marker="o",
                    edgecolor=SURFACE, linewidth=1.2, zorder=5)
         reach_share = len(reach) / max(len(graph.nodes), 1)
-        ax.set_title(
-            f"{street} {ftype} {minutes:.0f}min 步行等时圈（路网最短路 ≤{cutoff_m:.0f}m）\n"
-            f"可达路段 {n_in} 条 / 路网节点触及率 {reach_share:.0%}"
-            f"（锚点：{fac.get('name', '')}）",
-            fontsize=11.5, color=INK, loc="left")
-        map_extent(ax, boundary.bounds, bottom_pad=.16)
-        add_north_arrow(ax, x=.92, y=.81, size=.075)
-        add_scale_bar(ax, x=.065, y=.04, target_fraction=.24)
+        fig.text(.5, .965, f"{street} {ftype} {minutes:.0f}min 步行等时圈",
+                 ha="center", fontproperties=cn_font(15, True), color=INK)
+        map_extent(ax, boundary.bounds, bottom_pad=.10)
+        add_north_arrow(ax, x=.89, y=.90, size=.12)
+        add_scale_bar(ax, x=.09, y=.06, target_fraction=.24)
         handles = [
             Line2D([], [], color=BLUE_SEQ[7], linewidth=2,
                    label=f"≤{minutes:.0f}min 可达路段"),
@@ -503,7 +502,8 @@ def isochrone_map(street: str, ftype: str, minutes: float = 15.0,
             Line2D([], [], marker="o", linestyle="", color=INK_2, markersize=9,
                    label="锚点设施"),
         ]
-        ax.legend(handles=handles, frameon=False, fontsize=8.5, loc="lower right")
+        ax.legend(handles=handles, frameon=False, fontsize=10.5,
+                  loc="lower right", labelspacing=.8)
         out = config.OUTPUT_DIR / "figures" / (out_name or f"fig19_isochrone_{street}.png")
     finally:
         if own_client:
@@ -565,10 +565,8 @@ def _import_ox():
     ax.scatter([fac["lon"]], [fac["lat"]], s=170, c=INK_2, marker="o",
                edgecolor=SURFACE, linewidth=1.2, zorder=5)
     reach_share = len(reach) / max(len(graph.nodes), 1)
-    ax.set_title(
-        f"{street} {ftype} {minutes:.0f}min 步行等时圈（路网最短路 ≤{cutoff_m:.0f}m）\n"
-        f"可达路段 {n_in} 条 / 路网节点触及率 {reach_share:.0%}（锚点：{fac.get('name', '')}）",
-        fontsize=11.5, color=INK, loc="left")
+    ax.set_title(f"{street} {ftype} {minutes:.0f}min 步行等时圈",
+                 fontsize=15, fontweight="bold", color=INK, loc="center")
     ax.set_aspect("equal")
     ax.set_axis_off()
     handles = [

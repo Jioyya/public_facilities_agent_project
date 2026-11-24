@@ -45,7 +45,7 @@ def main():
     set_map_fonts()
     fig = plt.figure(figsize=(6.8, 8.1))
     ax = fig.add_axes([.04,.06,.92,.86])
-    legend_ax = fig.add_axes([.70,.13,.28,.18])
+    legend_ax = fig.add_axes([.68,.15,.30,.20])
     legend_ax.set_axis_off()
     transformer = Transformer.from_crs("EPSG:4326", MAP_CRS, always_xy=True)
     if not gdf.empty:
@@ -85,16 +85,15 @@ def main():
     if gdf.empty:
         raise ValueError(f"街道边界不存在：{args.street}")
     map_extent(ax, gdf.total_bounds, bottom_pad=.08)
-    fig.text(.05,.96,f"{args.street} · {args.facility_type}点位轨迹（A3）",
-             fontproperties=cn_font(15,True),color=INK)
-    add_north_arrow(ax,x=.90,y=.88,size=.09)
-    legend_ax.text(.03,.96,"图例",fontproperties=cn_font(11,True),
-                   color=INK,transform=legend_ax.transAxes)
+    fig.text(.5,.96,f"{args.street} · {args.facility_type}点位轨迹（A3）",
+             ha="center",fontproperties=cn_font(15,True),color=INK)
+    add_north_arrow(ax,x=.89,y=.90,size=.12)
     handles, labels = ax.get_legend_handles_labels()
     if handles:
-        legend_ax.legend(handles,labels,frameon=False,prop=cn_font(9),
-                         loc="upper left",bbox_to_anchor=(.02,.82),borderaxespad=0)
-    add_scale_bar(ax,x=.05,y=.03,target_fraction=.22)
+        legend_ax.legend(handles,labels,frameon=False,prop=cn_font(11),
+                         loc="upper left",bbox_to_anchor=(0,1),borderaxespad=0,
+                         labelspacing=.85,handlelength=1.6)
+    add_scale_bar(ax,x=.09,y=.055,target_fraction=.24)
     out = fig_dir / f"case_{args.street}_{args.facility_type}_trajectory.png"
     fig.savefig(out, dpi=300, facecolor="white")
     fig.savefig(out.with_suffix(".pdf"), facecolor="white")

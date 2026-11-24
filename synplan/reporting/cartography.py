@@ -20,7 +20,8 @@ def set_map_fonts() -> None:
         "figure.facecolor": "white", "savefig.facecolor": "white"})
 
 def cn_font(size: float = 10, bold: bool = False) -> FontProperties:
-    return FontProperties(family="SimSun", size=size, weight="bold" if bold else "normal")
+    return FontProperties(family="Microsoft YaHei" if bold else "SimSun",
+                          size=size, weight="bold" if bold else "normal")
 
 def number_font(size: float = 10, bold: bool = False) -> FontProperties:
     return FontProperties(family="Times New Roman", size=size, weight="bold" if bold else "normal")
@@ -34,17 +35,18 @@ def nice_distance_km(target_km: float) -> float:
 
 def add_north_arrow(ax, x: float = .93, y: float = .82, size: float = .09) -> None:
     """Fixed-size compass glyph; DrawingArea prevents axes-ratio distortion."""
-    height = 42 * size / .09
-    width = 25 * size / .09
+    scale = size / .12
+    height = 46 * scale
+    width = 34 * scale
     cx = width / 2
-    base, tip, notch = 3, height - 13, 15 * size / .09
+    base, tip, notch = 4 * scale, 34 * scale, 17 * scale
     glyph = DrawingArea(width, height, clip=False)
-    glyph.add_artist(Polygon([(cx,tip),(cx-width*.28,base),(cx,notch)],
+    glyph.add_artist(Polygon([(cx,tip),(cx-width*.32,base),(cx,notch)],
                              closed=True,facecolor=INK,edgecolor=INK,lw=.8))
-    glyph.add_artist(Polygon([(cx,tip),(cx+width*.28,base),(cx,notch)],
+    glyph.add_artist(Polygon([(cx,tip),(cx+width*.32,base),(cx,notch)],
                              closed=True,facecolor="white",edgecolor=INK,lw=.8))
     glyph.add_artist(Text(cx,height-1,"N",ha="center",va="top",
-                          fontproperties=number_font(11),color=INK))
+                          fontproperties=number_font(13 * scale),color=INK))
     ax.add_artist(AnnotationBbox(glyph,(x,y),xycoords=ax.transAxes,
                                  box_alignment=(.5,.5),frameon=False,
                                  pad=0,zorder=20))
@@ -56,14 +58,28 @@ def add_scale_bar(ax, *, x: float = .06, y: float = .06,
     km = nice_distance_km(span_m * target_fraction / 1000)
     fraction = km * 1000 / span_m
     for i, face in enumerate((INK,"white")):
-        ax.add_patch(Rectangle((x+i*fraction/2,y),fraction/2,.008,
+        ax.add_patch(Rectangle((x+i*fraction/2,y),fraction/2,.012,
             transform=ax.transAxes,facecolor=face,edgecolor=INK,
-            linewidth=.85,zorder=20,clip_on=False))
-    ax.text(x,y-.008,"0",transform=ax.transAxes,ha="center",va="top",
-        fontproperties=number_font(9),color=INK)
-    ax.text(x+fraction,y-.008,f"{km:g} km",transform=ax.transAxes,
-        ha="center",va="top",fontproperties=number_font(9),color=INK)
+            linewidth=1.0,zorder=20,clip_on=False))
+    ax.text(x,y-.011,"0",transform=ax.transAxes,ha="center",va="top",
+        fontproperties=number_font(11),color=INK)
+    ax.text(x+fraction,y-.011,f"{km:g} km",transform=ax.transAxes,
+        ha="center",va="top",fontproperties=number_font(11),color=INK)
     return km
+
+def plot_outer_exteriors(ax, geometry, *, color: str = BOUNDARY,
+                         linewidth: float = 1.0, zorder: int = 5) -> int:
+    """Plot polygon exteriors only; union holes are not city outer boundaries."""
+    if geometry.geom_type == "Polygon":
+        polygons = [geometry]
+    elif geometry.geom_type == "MultiPolygon":
+        polygons = list(geometry.geoms)
+    else:
+        raise TypeError(f"expected polygonal geometry, got {geometry.geom_type}")
+    for polygon in polygons:
+        x, y = polygon.exterior.xy
+        ax.plot(x, y, color=color, linewidth=linewidth, zorder=zorder)
+    return len(polygons)
 
 def map_extent(ax, bounds, *, side_pad: float = .04, bottom_pad: float = .07,
                top_pad: float = .04) -> None:
