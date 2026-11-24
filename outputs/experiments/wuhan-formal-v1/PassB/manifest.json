@@ -196,5 +196,6 @@
   "nsga2_population": 40,
   "nsga2_generations": 60,
   "network_pbf_exists": true,
-  "started_at": "2026-11-24T18:12:26+0800"
+  "started_at": "2026-11-24T22:18:49+0800",
+  "finished_at": "2026-11-24T22:20:32+0800"
 }

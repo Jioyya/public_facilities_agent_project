@@ -83,7 +83,7 @@ class EvalContext:
         coverage = covered_pop / self.total_pop if self.total_pop > 0 else 0.0
         vul_cov = vul_covered / self.total_vulnerable if self.total_vulnerable > 0 else 0.0
 
-        if covered_mask.any():
+        if covered_mask.any() and covered_pop > 0:
             dmin_all = d.min(axis=1)
             min_dist = np.where(covered_mask, dmin_all, np.nan)
             finite = ~np.isnan(min_dist)
