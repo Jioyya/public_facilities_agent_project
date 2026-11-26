@@ -1,0 +1,114 @@
+{
+  "quota": 30,
+  "selected": [
+    {
+      "street_name": "沌口街道",
+      "facility_type": "小学",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.1272381366373,
+      "lat": 30.46836556301277,
+      "source": "blind_zone_grid",
+      "marginal_pop": 853.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "沌口街道",
+      "facility_type": "小学",
+      "cand_id": "c009_blind_zone_grid",
+      "lon": 114.1530733287306,
+      "lat": 30.48619146826436,
+      "source": "blind_zone_grid",
+      "marginal_pop": 842.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "关东街道",
+      "facility_type": "小学",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.42481911124031,
+      "lat": 30.499981239198625,
+      "source": "blind_zone_grid",
+      "marginal_pop": 798.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "慈惠街道",
+      "facility_type": "小学",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.133751320524,
+      "lat": 30.602890719960914,
+      "source": "blind_zone_grid",
+      "marginal_pop": 672.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "关东街道",
+      "facility_type": "小学",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.40853753499242,
+      "lat": 30.463860282704204,
+      "source": "blind_zone_grid",
+      "marginal_pop": 668.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "关东街道",
+      "facility_type": "小学",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.3776612358637,
+      "lat": 30.441680856969874,
+      "source": "blind_zone_grid",
+      "marginal_pop": 635.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "沌口街道",
+      "facility_type": "小学",
+      "cand_id": "c024_blind_zone_grid",
+      "lon": 114.16528030730603,
+      "lat": 30.478229729168294,
+      "source": "blind_zone_grid",
+      "marginal_pop": 541.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "慈惠街道",
+      "facility_type": "小学",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 114.14487934661817,
+      "lat": 30.603217602548273,
+      "source": "blind_zone_grid",
+      "marginal_pop": 311.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "慈惠街道",
+      "facility_type": "小学",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.09308520663252,
+      "lat": 30.607888384300182,
+      "source": "blind_zone_grid",
+      "marginal_pop": 242.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "武东街道",
+      "facility_type": "小学",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.45316339774847,
+      "lat": 30.594421644713762,
+      "source": "blind_zone_grid",
+      "marginal_pop": 43.2,
+      "basis": "greedy_marginal_rank"
+    }
+  ],
+  "rejected": [],
+  "n_candidates_input": 10,
+  "total_marginal_pop": 5608.3,
+  "streets_used": 4,
+  "note": "街道≤1 由上游街道上限保证；格网去重经 covered_mask；落选原因逐条登记",
+  "arm": "A1",
+  "facility_type": "小学",
+  "quota_basis": "scale_sum_30(Σ街道千人指标核算K_s)",
+  "run_dir": "outputs\\experiments\\quota-stage1-20261126"
+}

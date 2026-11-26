@@ -1,0 +1,33 @@
+{
+  "quota": 20,
+  "selected": [
+    {
+      "street_name": "慈惠街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.12112209507815,
+      "lat": 30.610416880225003,
+      "source": "blind_zone_grid",
+      "marginal_pop": 6013.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "安山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.26178730012116,
+      "lat": 30.15478136598647,
+      "source": "blind_zone_grid",
+      "marginal_pop": 894.5,
+      "basis": "greedy_marginal_rank"
+    }
+  ],
+  "rejected": [],
+  "n_candidates_input": 2,
+  "total_marginal_pop": 6907.8,
+  "streets_used": 2,
+  "note": "街道≤1 由上游街道上限保证；格网去重经 covered_mask；落选原因逐条登记",
+  "arm": "A2",
+  "facility_type": "基层医疗卫生机构",
+  "run_dir": "outputs\\experiments\\quota-smoke-20261126"
+}

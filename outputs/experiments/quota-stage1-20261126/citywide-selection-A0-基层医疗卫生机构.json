@@ -1,0 +1,144 @@
+{
+  "quota": 13,
+  "selected": [
+    {
+      "street_name": "关东街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.39272449361157,
+      "lat": 30.45039129020844,
+      "source": "blind_zone_grid",
+      "marginal_pop": 24092.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "关东街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.40240371404622,
+      "lat": 30.481256761651004,
+      "source": "blind_zone_grid",
+      "marginal_pop": 22775.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "沌口街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.16405909223259,
+      "lat": 30.499776818850822,
+      "source": "blind_zone_grid",
+      "marginal_pop": 19861.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "沌口街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.12723813664579,
+      "lat": 30.468365563016274,
+      "source": "blind_zone_grid",
+      "marginal_pop": 17956.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "沌口街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 114.15855151488519,
+      "lat": 30.481692552621166,
+      "source": "blind_zone_grid",
+      "marginal_pop": 16562.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "关东街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c010_blind_zone_grid",
+      "lon": 114.42435818857739,
+      "lat": 30.495065707509553,
+      "source": "blind_zone_grid",
+      "marginal_pop": 16074.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "慈惠街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.12112209507815,
+      "lat": 30.610416880225003,
+      "source": "blind_zone_grid",
+      "marginal_pop": 6013.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "慈惠街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.09782016368823,
+      "lat": 30.607526145613612,
+      "source": "blind_zone_grid",
+      "marginal_pop": 5415.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "慈惠街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c014_blind_zone_grid",
+      "lon": 114.1494058533786,
+      "lat": 30.603085567129714,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2817.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "武东街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.44825728665354,
+      "lat": 30.59362306013952,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1741.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "武东街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.46831360939956,
+      "lat": 30.585102940639086,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1330.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "武东街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.47224523690574,
+      "lat": 30.593109232717325,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1011.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "安山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.26178730012116,
+      "lat": 30.15478136598647,
+      "source": "blind_zone_grid",
+      "marginal_pop": 894.5,
+      "basis": "greedy_marginal_rank"
+    }
+  ],
+  "rejected": [],
+  "n_candidates_input": 13,
+  "total_marginal_pop": 136546.4,
+  "streets_used": 5,
+  "note": "街道≤1 由上游街道上限保证；格网去重经 covered_mask；落选原因逐条登记",
+  "arm": "A0",
+  "facility_type": "基层医疗卫生机构",
+  "quota_basis": "no_rule_anchor(医疗盲区+间距自然收敛)",
+  "run_dir": "outputs\\experiments\\quota-stage1-20261126"
+}

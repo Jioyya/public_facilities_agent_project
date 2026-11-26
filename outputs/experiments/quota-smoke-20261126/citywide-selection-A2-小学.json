@@ -1,0 +1,23 @@
+{
+  "quota": 20,
+  "selected": [
+    {
+      "street_name": "慈惠街道",
+      "facility_type": "小学",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.133751320524,
+      "lat": 30.602890719960914,
+      "source": "blind_zone_grid",
+      "marginal_pop": 672.7,
+      "basis": "greedy_marginal_rank"
+    }
+  ],
+  "rejected": [],
+  "n_candidates_input": 1,
+  "total_marginal_pop": 672.7,
+  "streets_used": 1,
+  "note": "街道≤1 由上游街道上限保证；格网去重经 covered_mask；落选原因逐条登记",
+  "arm": "A2",
+  "facility_type": "小学",
+  "run_dir": "outputs\\experiments\\quota-smoke-20261126"
+}

@@ -1,0 +1,693 @@
+{
+  "quota": 75,
+  "selected": [
+    {
+      "street_name": "关山街道",
+      "facility_type": "小学",
+      "cand_id": "c013_blind_zone_grid",
+      "lon": 114.36360563769105,
+      "lat": 30.50057093050646,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1042.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "徐家棚街街道",
+      "facility_type": "小学",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.33799464771596,
+      "lat": 30.58546941598579,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1018.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江夏区经济开发区庙山街道",
+      "facility_type": "小学",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.36570820580013,
+      "lat": 30.405268408518484,
+      "source": "blind_zone_grid",
+      "marginal_pop": 935.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "汉兴街街道",
+      "facility_type": "小学",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.22410753659868,
+      "lat": 30.62565995798523,
+      "source": "blind_zone_grid",
+      "marginal_pop": 932.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "沌口街道",
+      "facility_type": "小学",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.1272381366373,
+      "lat": 30.46836556301277,
+      "source": "blind_zone_grid",
+      "marginal_pop": 853.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "沌口街道",
+      "facility_type": "小学",
+      "cand_id": "c009_blind_zone_grid",
+      "lon": 114.1530733287306,
+      "lat": 30.48619146826436,
+      "source": "blind_zone_grid",
+      "marginal_pop": 842.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "关山街道",
+      "facility_type": "小学",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.3725800335599,
+      "lat": 30.50881211088245,
+      "source": "blind_zone_grid",
+      "marginal_pop": 840.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "关山街道",
+      "facility_type": "小学",
+      "cand_id": "c010_blind_zone_grid",
+      "lon": 114.40542465339544,
+      "lat": 30.50906539908927,
+      "source": "blind_zone_grid",
+      "marginal_pop": 825.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "关东街道",
+      "facility_type": "小学",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.42481911124031,
+      "lat": 30.499981239198625,
+      "source": "blind_zone_grid",
+      "marginal_pop": 798.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "佛祖岭街道",
+      "facility_type": "小学",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.42735913303203,
+      "lat": 30.466783194277333,
+      "source": "blind_zone_grid",
+      "marginal_pop": 727.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "慈惠街道",
+      "facility_type": "小学",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.133751320524,
+      "lat": 30.602890719960914,
+      "source": "blind_zone_grid",
+      "marginal_pop": 672.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "关东街道",
+      "facility_type": "小学",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.40853753499242,
+      "lat": 30.463860282704204,
+      "source": "blind_zone_grid",
+      "marginal_pop": 668.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "关东街道",
+      "facility_type": "小学",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.3776612358637,
+      "lat": 30.441680856969874,
+      "source": "blind_zone_grid",
+      "marginal_pop": 635.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "狮子山街道",
+      "facility_type": "小学",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.34649037705955,
+      "lat": 30.477346001683152,
+      "source": "blind_zone_grid",
+      "marginal_pop": 633.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "青菱街道",
+      "facility_type": "小学",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.26213612498655,
+      "lat": 30.44579614805258,
+      "source": "blind_zone_grid",
+      "marginal_pop": 617.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "丹水池街街道",
+      "facility_type": "小学",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.32874751011602,
+      "lat": 30.66593104350672,
+      "source": "blind_zone_grid",
+      "marginal_pop": 600.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "五里墩街街道",
+      "facility_type": "小学",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.24526373258523,
+      "lat": 30.54803928916469,
+      "source": "blind_zone_grid",
+      "marginal_pop": 556.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江夏区经济开发区藏龙岛街道",
+      "facility_type": "小学",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.42388241365411,
+      "lat": 30.437093065606312,
+      "source": "blind_zone_grid",
+      "marginal_pop": 552.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "沌口街道",
+      "facility_type": "小学",
+      "cand_id": "c024_blind_zone_grid",
+      "lon": 114.16528030730603,
+      "lat": 30.478229729168294,
+      "source": "blind_zone_grid",
+      "marginal_pop": 541.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "梨园街道",
+      "facility_type": "小学",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.35783072933886,
+      "lat": 30.589457831170304,
+      "source": "blind_zone_grid",
+      "marginal_pop": 530.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江夏区经济开发区藏龙岛街道",
+      "facility_type": "小学",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.40284128382388,
+      "lat": 30.43216386720529,
+      "source": "blind_zone_grid",
+      "marginal_pop": 523.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "和平街道",
+      "facility_type": "小学",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.41749112878215,
+      "lat": 30.6116355570747,
+      "source": "blind_zone_grid",
+      "marginal_pop": 514.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "佛祖岭街道",
+      "facility_type": "小学",
+      "cand_id": "c014_blind_zone_grid",
+      "lon": 114.46042009089042,
+      "lat": 30.441268343227602,
+      "source": "blind_zone_grid",
+      "marginal_pop": 500.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "洪山街道",
+      "facility_type": "小学",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 114.31257723189435,
+      "lat": 30.4539297744719,
+      "source": "blind_zone_grid",
+      "marginal_pop": 500.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "武钢厂区",
+      "facility_type": "小学",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.44763270913691,
+      "lat": 30.638746540332573,
+      "source": "blind_zone_grid",
+      "marginal_pop": 467.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "珞南街道",
+      "facility_type": "小学",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.3454890541022,
+      "lat": 30.521282249839782,
+      "source": "blind_zone_grid",
+      "marginal_pop": 445.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "和平街道",
+      "facility_type": "小学",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.4308302242748,
+      "lat": 30.611719378891905,
+      "source": "blind_zone_grid",
+      "marginal_pop": 445.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "鹦鹉街街道",
+      "facility_type": "小学",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.25949667266238,
+      "lat": 30.53186719005133,
+      "source": "blind_zone_grid",
+      "marginal_pop": 427.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "洪山街道",
+      "facility_type": "小学",
+      "cand_id": "c008_blind_zone_grid",
+      "lon": 114.30578432953291,
+      "lat": 30.44682462059074,
+      "source": "blind_zone_grid",
+      "marginal_pop": 400.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "东湖风景区街道(洪山)",
+      "facility_type": "小学",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 114.42121049522605,
+      "lat": 30.589740795094833,
+      "source": "blind_zone_grid",
+      "marginal_pop": 395.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "万松街街道",
+      "facility_type": "小学",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.2482729817493,
+      "lat": 30.594168475231054,
+      "source": "blind_zone_grid",
+      "marginal_pop": 388.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "常青街街道",
+      "facility_type": "小学",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.2596977238556,
+      "lat": 30.607073481287536,
+      "source": "blind_zone_grid",
+      "marginal_pop": 386.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "东湖风景区街道(洪山)",
+      "facility_type": "小学",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.44122899928058,
+      "lat": 30.598072907684323,
+      "source": "blind_zone_grid",
+      "marginal_pop": 386.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "武钢厂区",
+      "facility_type": "小学",
+      "cand_id": "c010_blind_zone_grid",
+      "lon": 114.45321560035286,
+      "lat": 30.621208442076835,
+      "source": "blind_zone_grid",
+      "marginal_pop": 371.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江夏区经济开发区藏龙岛街道",
+      "facility_type": "小学",
+      "cand_id": "c008_blind_zone_grid",
+      "lon": 114.4076978405868,
+      "lat": 30.40508010288252,
+      "source": "blind_zone_grid",
+      "marginal_pop": 363.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "武钢厂区",
+      "facility_type": "小学",
+      "cand_id": "c012_blind_zone_grid",
+      "lon": 114.44259903211977,
+      "lat": 30.616682704315945,
+      "source": "blind_zone_grid",
+      "marginal_pop": 354.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "后湖街街道",
+      "facility_type": "小学",
+      "cand_id": "c008_blind_zone_grid",
+      "lon": 114.27587006270036,
+      "lat": 30.63009192714538,
+      "source": "blind_zone_grid",
+      "marginal_pop": 344.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "后湖街街道",
+      "facility_type": "小学",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.31233115909275,
+      "lat": 30.643041686877662,
+      "source": "blind_zone_grid",
+      "marginal_pop": 328.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "洪山街道",
+      "facility_type": "小学",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.320621947095,
+      "lat": 30.469183862652148,
+      "source": "blind_zone_grid",
+      "marginal_pop": 321.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "工人村街道",
+      "facility_type": "小学",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.42231283837921,
+      "lat": 30.639184366938974,
+      "source": "blind_zone_grid",
+      "marginal_pop": 317.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "狮子山街道",
+      "facility_type": "小学",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.35627860969663,
+      "lat": 30.47713821403928,
+      "source": "blind_zone_grid",
+      "marginal_pop": 314.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "东湖风景区街道(洪山)",
+      "facility_type": "小学",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.3840530685068,
+      "lat": 30.593830287454672,
+      "source": "blind_zone_grid",
+      "marginal_pop": 300.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "珞南街道",
+      "facility_type": "小学",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.35746466237201,
+      "lat": 30.51345144660867,
+      "source": "blind_zone_grid",
+      "marginal_pop": 300.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江夏区经济开发区庙山街道",
+      "facility_type": "小学",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.36672126073104,
+      "lat": 30.41928248089216,
+      "source": "blind_zone_grid",
+      "marginal_pop": 296.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "慈惠街道",
+      "facility_type": "小学",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.13966028172948,
+      "lat": 30.60307471814825,
+      "source": "blind_zone_grid",
+      "marginal_pop": 292.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江夏区经济开发区庙山街道",
+      "facility_type": "小学",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 114.3754197924337,
+      "lat": 30.386902726903912,
+      "source": "blind_zone_grid",
+      "marginal_pop": 260.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "慈惠街道",
+      "facility_type": "小学",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.09782016363975,
+      "lat": 30.607526145574795,
+      "source": "blind_zone_grid",
+      "marginal_pop": 255.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "后湖街街道",
+      "facility_type": "小学",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 114.2823262356818,
+      "lat": 30.639671308196952,
+      "source": "blind_zone_grid",
+      "marginal_pop": 251.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "丹水池街街道",
+      "facility_type": "小学",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.33402239510403,
+      "lat": 30.648616514822635,
+      "source": "blind_zone_grid",
+      "marginal_pop": 250.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "柏泉街道",
+      "facility_type": "小学",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.1164545698446,
+      "lat": 30.7252063955018,
+      "source": "blind_zone_grid",
+      "marginal_pop": 249.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "晴川街街道",
+      "facility_type": "小学",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.27786638983021,
+      "lat": 30.56180729448499,
+      "source": "blind_zone_grid",
+      "marginal_pop": 237.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "水果湖街街道",
+      "facility_type": "小学",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.33289360966538,
+      "lat": 30.562889035289487,
+      "source": "blind_zone_grid",
+      "marginal_pop": 229.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "梨园街道",
+      "facility_type": "小学",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.35263070873695,
+      "lat": 30.589495591066918,
+      "source": "blind_zone_grid",
+      "marginal_pop": 208.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "水果湖街街道",
+      "facility_type": "小学",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.35651360538935,
+      "lat": 30.575104558744307,
+      "source": "blind_zone_grid",
+      "marginal_pop": 200.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "厂前街道",
+      "facility_type": "小学",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.43249933012147,
+      "lat": 30.62138663823371,
+      "source": "blind_zone_grid",
+      "marginal_pop": 157.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "五里墩街街道",
+      "facility_type": "小学",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.24198138449779,
+      "lat": 30.55698562846417,
+      "source": "blind_zone_grid",
+      "marginal_pop": 156.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "万松街街道",
+      "facility_type": "小学",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.24830835007604,
+      "lat": 30.606791327297294,
+      "source": "blind_zone_grid",
+      "marginal_pop": 144.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "水果湖街街道",
+      "facility_type": "小学",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.32957963920954,
+      "lat": 30.55250038358006,
+      "source": "blind_zone_grid",
+      "marginal_pop": 136.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "青山镇街道",
+      "facility_type": "小学",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.43778952539644,
+      "lat": 30.652323086825643,
+      "source": "blind_zone_grid",
+      "marginal_pop": 122.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "常青街街道",
+      "facility_type": "小学",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.24036258963064,
+      "lat": 30.617374927412037,
+      "source": "blind_zone_grid",
+      "marginal_pop": 108.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "鹦鹉街街道",
+      "facility_type": "小学",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.25396964434447,
+      "lat": 30.535854492344104,
+      "source": "blind_zone_grid",
+      "marginal_pop": 76.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "五里墩街街道",
+      "facility_type": "小学",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.22606237622173,
+      "lat": 30.562187604032577,
+      "source": "blind_zone_grid",
+      "marginal_pop": 62.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "狮子山街道",
+      "facility_type": "小学",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.3409579956785,
+      "lat": 30.47747133978197,
+      "source": "blind_zone_grid",
+      "marginal_pop": 60.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "武东街道",
+      "facility_type": "小学",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.45316339774847,
+      "lat": 30.594421644713762,
+      "source": "blind_zone_grid",
+      "marginal_pop": 43.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "徐家棚街街道",
+      "facility_type": "小学",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.33346951731481,
+      "lat": 30.585338686911864,
+      "source": "blind_zone_grid",
+      "marginal_pop": 14.5,
+      "basis": "greedy_marginal_rank"
+    }
+  ],
+  "rejected": [
+    {
+      "street_name": "珞南街道",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.36005826648854,
+      "lat": 30.503205154538907,
+      "reason": "min_separation_conflict_with_关山街道"
+    },
+    {
+      "street_name": "新村街街道",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.3127317732767,
+      "lat": 30.639378963962795,
+      "reason": "min_separation_conflict_with_后湖街街道"
+    },
+    {
+      "street_name": "八吉府街街道",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.5324071717635,
+      "lat": 30.643884593961506,
+      "reason": "zero_marginal"
+    },
+    {
+      "street_name": "八吉府街街道",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.5324071717635,
+      "lat": 30.643884593961506,
+      "reason": "quota_exhausted"
+    }
+  ],
+  "n_candidates_input": 68,
+  "total_marginal_pop": 27738.0,
+  "streets_used": 30,
+  "note": "街道≤1 由上游街道上限保证；格网去重经 covered_mask；落选原因逐条登记",
+  "arm": "A2",
+  "facility_type": "小学",
+  "quota_basis": "scale_sum_75(Σ街道千人指标核算K_s)",
+  "run_dir": "outputs\\experiments\\quota-citywide-20261126"
+}

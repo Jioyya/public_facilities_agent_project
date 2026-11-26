@@ -37,6 +37,10 @@ def _get(name: str, default: str = "") -> str:
     return os.environ.get(name) or _FILE_ENV.get(name) or default
 
 
+# 静态制图专用；网页仍从 TIANDITU_KEY 读取浏览器端密钥。
+TIANDITU_SERVER_KEY = _get("TIANDITU_SERVER_KEY")
+
+
 # ---------------------------------------------------------------------------
 # 路径（SYNPLAN_OUTPUT_DIR 可把一次正式实验的全部产物定向到独立 run 目录，
 # 如 experiments/run_20261112_full；缺省 outputs/ 为开发沙盒）
@@ -288,6 +292,25 @@ ACCESSIBILITY_MODE = _get("SYNPLAN_ACCESSIBILITY_MODE", "network")
 # ---------------------------------------------------------------------------
 
 N_NEW_CAP = 8                             # 单街道新增上限（benchmark n_new_cap=8）
+
+# -- 市域限额实验（2026-11-26 设计；默认 fixed8 保持既有口径逐比特可复现） ------
+# policy 模式两级数量约束（均溯源规则库，无硬编码总盘）：
+#   街道层：自身千人指标缺口折算 K_s（ceil((常住×座/千人−校数×席位)/席位)，封顶 3），
+#           K_s=0 街道输出"规模达标·本期不建"；
+#   全市层：Σ K_s（各街道自身核算汇总）= 市级整理的总量约束（citywide_selector），
+#           超出的街道选址按总量做名额调剂/落选。
+# CITYWIDE_QUOTA 仅作敏感性/对照情景（民生实事节奏，非规则库锚点，报告须标注）。
+N_NEW_CAP_MODE = _get("SYNPLAN_N_NEW_CAP_MODE", "fixed8")   # fixed8 | policy
+POLICY_CAP_MAX = int(_get("SYNPLAN_POLICY_CAP_MAX", "3"))   # 街道自身缺口折算上限（防单街道一轮 4+ 所）
+CITYWIDE_QUOTA = int(_get("SYNPLAN_CITYWIDE_QUOTA", "20"))  # 敏感性情景总量（非主约束）
+# 候选需求门槛（policy 模式生效）：候选簇需求人口低于阈值即剔除（防微格网锚点）。
+# 医疗 200 = 自然村民小组级下限（防几户散居触发锚点；村室 500-3000 服务人口语义
+# 由 1000m 半径与市级择优承接，不落在本门槛）。小学 45 = 1 个班（班额 45 人）。
+NEWFAC_MIN_DEMAND = {
+    "幼儿园": 0.0, "小学": float(_get("SYNPLAN_NEWFAC_MIN_DEMAND_EDU", "45")),
+    "初中": 0.0, "高中": 0.0,
+    "基层医疗卫生机构": float(_get("SYNPLAN_NEWFAC_MIN_DEMAND_MED", "200")),
+}
 CANDIDATE_POOL_SIZE = 30                  # 每街道候选池规模（benchmark candidate_count=30）
 RULE_HARD_MARGIN = 0.95                   # 规则软约束松弛转硬：下界型 ×0.95
 RULE_HARD_MARGIN_GINI = 1.05              # 上界型 ×1.05
@@ -364,5 +387,13 @@ LOOP_N_NEW_CAP_R2 = 10                    # R2 n_new 上调（benchmark cap8 →
 # 医疗单设施服务容量（规则锚点：rules_constraints hard「社区卫生服务中心服务人口>10万
 # 应增设」→ 单设施承载上限 10 万人；千人床位规则属区级以上医院，不适用于基层）
 MEDICAL_SERVICE_POP_PER_FACILITY = 100_000
+# policy 模式医疗分型容量假设（方法学设定，报告披露；fixed8 模式不消费、旧口径不变）
+MEDICAL_SUBTYPE_CAPACITY = {
+    "center": 100_000,          # 社区卫生服务中心：服务人口上限（规则锚点 10 万）
+    "township_center": 30_000,  # 乡镇卫生院：3万-10万承载带下限
+    "station": 8_000,           # 社区卫生服务站：常见服务规模假设
+    "village_clinic": 1_000,    # 村卫生室：行政村人口带下限
+    "unverified": 10_000,       # 待核验：沿用中心上限（保守）
+}
 # 韧性指标（方法学扩展，无规则锚点，报告标注）
 RESILIENCE_MIN_FACS = 2                   # 多源可达：15min 内 ≥2 同类设施人口占比

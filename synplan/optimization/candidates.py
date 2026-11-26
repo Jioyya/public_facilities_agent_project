@@ -246,10 +246,13 @@ def synthesize_candidates(
     poi_lon: np.ndarray | None = None,
     poi_lat: np.ndarray | None = None,
     dist_to_existing: np.ndarray | None = None,
+    min_demand: float = 0.0,
 ) -> tuple[list[Candidate], list[str]]:
     """三源合成 + 过滤 → (候选池[≤30], excluded 审计标签列表)。
 
     dist_to_existing 透传 blind_zone_candidates（路网盲区口径；缺省直线）。
+    min_demand>0 时剔除需求人口低于阈值的候选（policy 模式防微格网锚点；
+    poi_anchor 的 weight 为 POI 计数非需求人口，不受此门槛约束）。
     """
     cands: list[Candidate] = []
     cands += blind_zone_candidates(cell_lon, cell_lat, cell_pop, existing_lon, existing_lat,
@@ -257,12 +260,22 @@ def synthesize_candidates(
     cands += kmedoids_candidates(cell_lon, cell_lat, cell_pop, k=min(n_target, 8))
     if poi_lon is not None and poi_lat is not None and poi_lon.size:
         cands += poi_anchor_candidates(poi_lon, poi_lat)
+    excluded_min_demand: list[str] = []
+    if min_demand > 0:
+        kept_demand = []
+        for c in cands:
+            if c.source != "poi_anchor" and c.weight < min_demand:
+                excluded_min_demand.append(c.source)
+                continue
+            kept_demand.append(c)
+        cands = kept_demand
 
     # 候选 ID
     for i, c in enumerate(cands):
         c.cand_id = f"c{i:03d}_{c.source}"
     kept, excluded = _apply_filters(cands, existing_lon, existing_lat, boundary_geom,
                                     config.CANDIDATE_POOL_SIZE)
+    excluded.extend(excluded_min_demand)
     for i, c in enumerate(kept):
         c.cand_id = f"c{i:03d}_{c.source}"
     return kept, excluded

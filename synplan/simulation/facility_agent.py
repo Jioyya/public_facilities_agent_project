@@ -12,17 +12,26 @@ import numpy as np
 from .. import config
 
 
-def resolve_capacity_per_facility(facility_type: str) -> float:
-    """按设施类型返回单设施容量（人数）。"""
+def resolve_capacity_per_facility(facility_type: str, subtype: str | None = None) -> float:
+    """按设施类型返回单设施容量（人数）。
+
+    医疗在 policy 模式下按分型容量假设（center 10万 / 卫生院 3万 / 站 8000 /
+    村室 1000）；fixed8 模式与既有口径一致（统一 10 万）。
+    """
     if facility_type in config.EDU_SEATS_PER_FACILITY:
         return float(config.EDU_SEATS_PER_FACILITY[facility_type])
     if facility_type in config.MEDICAL_TYPES:
+        if config.N_NEW_CAP_MODE == "policy" and subtype:
+            return float(config.MEDICAL_SUBTYPE_CAPACITY.get(subtype, 10_000))
         return float(config.MEDICAL_SERVICE_POP_PER_FACILITY)
     raise ValueError(f"未知设施类型：{facility_type}")
 
 
 def resolve_existing_capacity(facility_type: str, facility: dict) -> tuple[float, str]:
-    """优先用库内教育学位容量；缺失时返回可追溯的方法学默认值。"""
+    """优先用库内教育学位容量；缺失时返回可追溯的方法学默认值。
+
+    医疗 policy 模式按 subtype 分型容量假设（来源逐条登记 method_default:subtype_*）。
+    """
     if facility_type in config.EDU_TYPES:
         if facility.get("type_level3") in {"九年一贯制", "完全中学"}:
             return (resolve_capacity_per_facility(facility_type),
@@ -34,6 +43,10 @@ def resolve_existing_capacity(facility_type: str, facility: dict) -> tuple[float
         if np.isfinite(seats) and seats > 0:
             return seats, "data_facilities_edu.capacity_seats"
         return resolve_capacity_per_facility(facility_type), "method_default:EDU_SEATS_PER_FACILITY"
+    subtype = facility.get("subtype")
+    if config.N_NEW_CAP_MODE == "policy" and subtype:
+        return (resolve_capacity_per_facility(facility_type, str(subtype)),
+                f"method_default:subtype_{subtype}")
     return resolve_capacity_per_facility(facility_type), "rule_or_method_capacity_default"
 
 

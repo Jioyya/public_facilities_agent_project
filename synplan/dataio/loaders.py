@@ -129,11 +129,23 @@ def load_street_cells(
 def load_supply_medical(
     client: PostGISClient, street: str, buffer_m: float = 1250
 ) -> list[dict]:
-    """基层医疗供给：边界+缓冲内 data_facilities_health（五列类型匹配，冻结包口径）。"""
+    """基层医疗供给：边界+缓冲内 data_facilities_health（五列类型匹配，冻结包口径）。
+
+    2026-11-26 增加 subtype 名称规则分型（库内 type_level3 不全，仅 52 中心）：
+    center=社区卫生服务中心 / station=社区卫生服务站 / village_clinic=村卫生室 /
+    township_center=卫生院（乡镇）/ unverified=待核验。
+    """
     return client.query(
         f"""
         SELECT f.facility_id, f.name, ST_X(f.geom) AS lon, ST_Y(f.geom) AS lat,
-               f.bed_count, f.staff_count
+               f.bed_count, f.staff_count,
+               CASE
+                   WHEN f.name LIKE '%%社区卫生服务中心%%' THEN 'center'
+                   WHEN f.name LIKE '%%社区卫生服务站%%' THEN 'station'
+                   WHEN f.name LIKE '%%卫生室%%' THEN 'village_clinic'
+                   WHEN f.name LIKE '%%卫生院%%' THEN 'township_center'
+                   ELSE 'unverified'
+               END AS subtype
         FROM data.data_facilities_health f, data.data_boundaries b
         WHERE b.district_name = %s
           AND f.is_active

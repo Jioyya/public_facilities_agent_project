@@ -104,6 +104,36 @@ def street_boundary_geom(client: PostGISClient, street: str):
     return shapely.from_wkb(raw) if isinstance(raw, (str, bytes)) else raw
 
 
+def _selection_increment(ctx: EvalContext, sel: list[int], cand: list,
+                         cells: dict, demand_col: str, catchment_m: float) -> list[dict] | None:
+    """policy 模式：每选中候选相对现状供给的增量覆盖格网（市级择优的数据基础）。
+
+    返回 [{cand_id, lon, lat, source, increment_pop, cells:[[lon,lat,pop],...]}]；
+    格网键为全局经纬度（跨街道可比），cells 只含未被现状覆盖的格网——
+    市级择优按 covered_mask 并集去重后取人口边际收益。
+    """
+    if ctx.dist is None or not sel:
+        return None
+    dist = ctx.dist
+    pop = np.asarray(cells[demand_col], dtype=float)
+    lon_all = np.asarray(cells["lon"], dtype=float)
+    lat_all = np.asarray(cells["lat"], dtype=float)
+    covered_existing = ((dist[:, :ctx.n_exist] <= catchment_m).any(axis=1)
+                        if ctx.n_exist else np.zeros(dist.shape[0], dtype=bool))
+    out: list[dict] = []
+    for j in sel:
+        cov = (dist[:, ctx.n_exist + j] <= catchment_m) & ~covered_existing
+        idx = np.where(cov)[0]
+        c = cand[j]
+        out.append({
+            "cand_id": c.cand_id, "lon": c.lon, "lat": c.lat, "source": c.source,
+            "increment_pop": round(float(pop[idx].sum()), 1),
+            "cells": [[round(float(lon_all[i]), 6), round(float(lat_all[i]), 6),
+                       round(float(pop[i]), 1)] for i in idx],
+        })
+    return out
+
+
 def optimize_street(
     client: PostGISClient,
     street: str,
@@ -129,6 +159,20 @@ def optimize_street(
         return []
     meta = loaders.street_meta(client, street)
     boundary_geom = street_boundary_geom(client, street)
+
+    # -- policy 模式：千人指标合格街道池门控（fixed8 模式跳过，旧口径不变） ------
+    cap_s = config.N_NEW_CAP
+    policy_audit = None
+    if config.N_NEW_CAP_MODE == "policy":
+        from .policy_caps import street_policy_cap
+
+        diag_for_gate = diagnosis if diagnosis is not None else _load_diag(client, street, facility_type)
+        pol = street_policy_cap(std, diag_for_gate, facility_type)
+        cap_s = min(pol["cap"], config.N_NEW_CAP)
+        policy_audit = pol["audit"]
+        if cap_s <= 0:
+            # 规模达标·本期不建：返回空（runner 层先查池状态并写 pool_out，不会走到这里）
+            return []
 
     demand_col = config.demand_col_for(facility_type)
     vulnerable_col = config.vulnerable_col_for(facility_type)
@@ -160,6 +204,8 @@ def optimize_street(
         ex_lon, ex_lat, catchment_m,
         n_target=config.N_NEW_CAP, boundary_geom=boundary_geom,
         dist_to_existing=dist_exist,
+        min_demand=(config.NEWFAC_MIN_DEMAND.get(facility_type, 0.0)
+                    if config.N_NEW_CAP_MODE == "policy" else 0.0),
     )
     from .spatial_constraints import screen_candidates
     cand, spatial_audit = screen_candidates(
@@ -201,7 +247,7 @@ def optimize_street(
         vulnerable_metric=vul_metric,
     )
 
-    n_cap = config.N_NEW_CAP
+    n_cap = cap_s
     # -- 四维价值智能体多轮协商（SYNPLAN_NEGOTIATION_ROUNDS>0 时启用；0=与 W3 同解）--
     neg_log: list[dict] = []
     llm_audit: dict | None = None
@@ -306,6 +352,8 @@ def optimize_street(
             after.unmet_radius, after.avg_travel_time_min)
         if method == "rules_nsga2" and rule_violation > 1e-9:
             stop = f"nonfeasible_pareto_fallback(violation={rule_violation:.6f})"
+        selection_increment = (_selection_increment(ctx, sel, cand, cells, demand_col, catchment_m)
+                               if config.N_NEW_CAP_MODE == "policy" else None)
         row = {
             "street_name": street,
             "facility_type": facility_type,
@@ -360,6 +408,9 @@ def optimize_street(
                 "common_rule_violation": rule_violation,
                 "common_rule_feasible": rule_violation <= 1e-9,
                 "radius_anchor": radius_ctx,
+                **({"policy_gate": policy_audit, "street_cap": cap_s,
+                    "selection_increment": selection_increment}
+                   if config.N_NEW_CAP_MODE == "policy" else {}),
             }, ensure_ascii=False),
         }
         if llm_audit is not None:

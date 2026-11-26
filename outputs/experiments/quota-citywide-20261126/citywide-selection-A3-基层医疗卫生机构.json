@@ -1,0 +1,3746 @@
+{
+  "quota": 372,
+  "selected": [
+    {
+      "street_name": "常青街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.25416705253497,
+      "lat": 30.61616304636093,
+      "source": "blind_zone_grid",
+      "marginal_pop": 32778.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "五里墩街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x003_rebound",
+      "lon": 114.24540397069077,
+      "lat": 30.54788162923111,
+      "source": "r2_rebound",
+      "marginal_pop": 30444.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "金银湖街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c025_blind_zone_grid",
+      "lon": 114.19773885713722,
+      "lat": 30.634658954217965,
+      "source": "blind_zone_grid",
+      "marginal_pop": 29788.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "二七街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x002_rebound",
+      "lon": 114.30817442746192,
+      "lat": 30.61804843053363,
+      "source": "r2_rebound",
+      "marginal_pop": 28196.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "关东街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x006_rebound",
+      "lon": 114.39682967375495,
+      "lat": 30.479025736240565,
+      "source": "r2_rebound",
+      "marginal_pop": 27794.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "东湖风景区街道(洪山)",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x000_rebound",
+      "lon": 114.43417758340209,
+      "lat": 30.595007514839917,
+      "source": "r2_rebound",
+      "marginal_pop": 25591.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "关东街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.39272449361157,
+      "lat": 30.45039129020844,
+      "source": "blind_zone_grid",
+      "marginal_pop": 24092.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "汉兴街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x003_rebound",
+      "lon": 114.24410913443921,
+      "lat": 30.625321917777356,
+      "source": "r2_rebound",
+      "marginal_pop": 23709.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "洲头街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.2483840836005,
+      "lat": 30.52254388115168,
+      "source": "blind_zone_grid",
+      "marginal_pop": 23135.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "唐家墩街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.26027643653147,
+      "lat": 30.61657743969298,
+      "source": "blind_zone_grid",
+      "marginal_pop": 22893.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "后湖街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c016_blind_zone_grid",
+      "lon": 114.27117053855257,
+      "lat": 30.64389365849482,
+      "source": "blind_zone_grid",
+      "marginal_pop": 22728.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "张家湾街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x001_rebound",
+      "lon": 114.29041548950501,
+      "lat": 30.507083547305008,
+      "source": "r2_rebound",
+      "marginal_pop": 22646.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "佛祖岭街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.42503842526939,
+      "lat": 30.455766188231067,
+      "source": "blind_zone_grid",
+      "marginal_pop": 22636.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "沌口街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x003_rebound",
+      "lon": 114.17256870659632,
+      "lat": 30.49862880192797,
+      "source": "r2_rebound",
+      "marginal_pop": 22155.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "汉兴街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.22832531106266,
+      "lat": 30.62548588869132,
+      "source": "blind_zone_grid",
+      "marginal_pop": 21977.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "中南路街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.33022120617214,
+      "lat": 30.539679585670665,
+      "source": "blind_zone_grid",
+      "marginal_pop": 21567.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "建桥街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.257711137117,
+      "lat": 30.552992978415585,
+      "source": "blind_zone_grid",
+      "marginal_pop": 20960.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "积玉桥街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.30676981627259,
+      "lat": 30.571562280251655,
+      "source": "blind_zone_grid",
+      "marginal_pop": 20462.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江夏区经济开发区庙山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x000_rebound",
+      "lon": 114.36869961880222,
+      "lat": 30.417423271207145,
+      "source": "r2_rebound",
+      "marginal_pop": 19066.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "韩家墩街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x003_rebound",
+      "lon": 114.20776941803106,
+      "lat": 30.58958830113666,
+      "source": "r2_rebound",
+      "marginal_pop": 18989.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "百步亭花园",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x000_rebound",
+      "lon": 114.30792585319655,
+      "lat": 30.660838892090744,
+      "source": "r2_rebound",
+      "marginal_pop": 18931.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "长丰街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c008_blind_zone_grid",
+      "lon": 114.19842073149125,
+      "lat": 30.608221469576073,
+      "source": "blind_zone_grid",
+      "marginal_pop": 18921.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "常青街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.2528813412144,
+      "lat": 30.60476130653888,
+      "source": "blind_zone_grid",
+      "marginal_pop": 18056.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "沌口街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.12723813664579,
+      "lat": 30.468365563016274,
+      "source": "blind_zone_grid",
+      "marginal_pop": 17956.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "佛祖岭街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x006_rebound",
+      "lon": 114.44427151226098,
+      "lat": 30.463256119585875,
+      "source": "r2_rebound",
+      "marginal_pop": 17921.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "永丰街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x002_rebound",
+      "lon": 114.16579726624447,
+      "lat": 30.567947206201218,
+      "source": "r2_rebound",
+      "marginal_pop": 16994.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "佛祖岭街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x013_rebound",
+      "lon": 114.45052775929702,
+      "lat": 30.441763497532996,
+      "source": "r2_rebound",
+      "marginal_pop": 16907.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "丹水池街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 114.3290578513894,
+      "lat": 30.657696195705288,
+      "source": "blind_zone_grid",
+      "marginal_pop": 16628.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "沌口街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 114.15855151488519,
+      "lat": 30.481692552621166,
+      "source": "blind_zone_grid",
+      "marginal_pop": 16562.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "梨园街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.35342318339536,
+      "lat": 30.585414204330494,
+      "source": "blind_zone_grid",
+      "marginal_pop": 16553.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "和平街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.3849872537034,
+      "lat": 30.6077731671409,
+      "source": "blind_zone_grid",
+      "marginal_pop": 16219.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "关东街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c010_blind_zone_grid",
+      "lon": 114.42435818857739,
+      "lat": 30.495065707509553,
+      "source": "blind_zone_grid",
+      "marginal_pop": 16074.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "永丰街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c008_blind_zone_grid",
+      "lon": 114.15556266314317,
+      "lat": 30.589507418057305,
+      "source": "blind_zone_grid",
+      "marginal_pop": 15734.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "水果湖街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.34423312112771,
+      "lat": 30.555230499301366,
+      "source": "blind_zone_grid",
+      "marginal_pop": 15661.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "豹澥街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x006_rebound",
+      "lon": 114.53696719029178,
+      "lat": 30.478636940061804,
+      "source": "r2_rebound",
+      "marginal_pop": 15453.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "常青花园新区街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.23764055234234,
+      "lat": 30.6465778370396,
+      "source": "blind_zone_grid",
+      "marginal_pop": 15432.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "珞南街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.34071241812231,
+      "lat": 30.53044443292419,
+      "source": "blind_zone_grid",
+      "marginal_pop": 15364.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江夏区经济开发区大桥新区街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x002_rebound",
+      "lon": 114.31390048344421,
+      "lat": 30.374712911663018,
+      "source": "r2_rebound",
+      "marginal_pop": 14525.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "永丰街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.20476543970408,
+      "lat": 30.548182503399754,
+      "source": "blind_zone_grid",
+      "marginal_pop": 14349.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "豹澥街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c015_blind_zone_grid",
+      "lon": 114.54941399088625,
+      "lat": 30.463553441581194,
+      "source": "blind_zone_grid",
+      "marginal_pop": 14132.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "盘龙城经济开发区",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.24038267214826,
+      "lat": 30.728561314229974,
+      "source": "blind_zone_grid",
+      "marginal_pop": 14067.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江汉二桥街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.21610548711745,
+      "lat": 30.571098888344178,
+      "source": "blind_zone_grid",
+      "marginal_pop": 13849.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "前川街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x000_rebound",
+      "lon": 114.38014553720707,
+      "lat": 30.877450133867818,
+      "source": "r2_rebound",
+      "marginal_pop": 13200.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "琴断口街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x001_rebound",
+      "lon": 114.20245543005244,
+      "lat": 30.553720732403562,
+      "source": "r2_rebound",
+      "marginal_pop": 13191.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "金银湖街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.16108873275715,
+      "lat": 30.64364807856133,
+      "source": "blind_zone_grid",
+      "marginal_pop": 13032.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "花山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x004_rebound",
+      "lon": 114.49830812390599,
+      "lat": 30.55341529931021,
+      "source": "r2_rebound",
+      "marginal_pop": 12988.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "武钢厂区",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x007_rebound",
+      "lon": 114.4423807074006,
+      "lat": 30.621115098862113,
+      "source": "r2_rebound",
+      "marginal_pop": 12935.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "武钢厂区",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x001_rebound",
+      "lon": 114.44763270909726,
+      "lat": 30.638746540285396,
+      "source": "r2_rebound",
+      "marginal_pop": 12899.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "纱帽街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.08101890472554,
+      "lat": 30.334860463043157,
+      "source": "blind_zone_grid",
+      "marginal_pop": 12873.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "洪山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.32752240905369,
+      "lat": 30.516250213935006,
+      "source": "blind_zone_grid",
+      "marginal_pop": 12767.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "东湖风景区街道(洪山)",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c017_blind_zone_grid",
+      "lon": 114.43959535783364,
+      "lat": 30.57535066414774,
+      "source": "blind_zone_grid",
+      "marginal_pop": 12662.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "金银湖街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c012_blind_zone_grid",
+      "lon": 114.21973633293567,
+      "lat": 30.657089641874247,
+      "source": "blind_zone_grid",
+      "marginal_pop": 12282.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "后湖街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c021_kmedoids_gravity",
+      "lon": 114.27291548957501,
+      "lat": 30.633750213465007,
+      "source": "kmedoids_gravity",
+      "marginal_pop": 12268.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "白沙洲街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.29441106967097,
+      "lat": 30.512825298365062,
+      "source": "blind_zone_grid",
+      "marginal_pop": 12149.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "将军路街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 114.27301205399581,
+      "lat": 30.671261073657362,
+      "source": "blind_zone_grid",
+      "marginal_pop": 11911.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "后湖街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 114.29790368987527,
+      "lat": 30.666125618642834,
+      "source": "blind_zone_grid",
+      "marginal_pop": 11859.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "青菱街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.2573654667553,
+      "lat": 30.467020024073932,
+      "source": "blind_zone_grid",
+      "marginal_pop": 11776.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "径河街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c012_blind_zone_grid",
+      "lon": 114.15297859842106,
+      "lat": 30.646655948911736,
+      "source": "blind_zone_grid",
+      "marginal_pop": 11414.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "将军路街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c010_blind_zone_grid",
+      "lon": 114.25467421001808,
+      "lat": 30.661143641627135,
+      "source": "blind_zone_grid",
+      "marginal_pop": 11388.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "盘龙城经济开发区",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.29216044708879,
+      "lat": 30.705902956566657,
+      "source": "blind_zone_grid",
+      "marginal_pop": 10967.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "水果湖街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.33376201390061,
+      "lat": 30.56320749883694,
+      "source": "blind_zone_grid",
+      "marginal_pop": 10936.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "径河街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c009_blind_zone_grid",
+      "lon": 114.13996876386206,
+      "lat": 30.65667733917356,
+      "source": "blind_zone_grid",
+      "marginal_pop": 10926.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "九峰街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c018_blind_zone_grid",
+      "lon": 114.47435040956022,
+      "lat": 30.489429137339187,
+      "source": "blind_zone_grid",
+      "marginal_pop": 10909.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "青菱街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x002_rebound",
+      "lon": 114.26703572142948,
+      "lat": 30.459519334061504,
+      "source": "r2_rebound",
+      "marginal_pop": 10714.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "纱帽街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c011_blind_zone_grid",
+      "lon": 114.08212377670515,
+      "lat": 30.31468492966111,
+      "source": "blind_zone_grid",
+      "marginal_pop": 10681.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "花桥街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.2874840516082,
+      "lat": 30.623750213505005,
+      "source": "blind_zone_grid",
+      "marginal_pop": 10163.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "关山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.37327044724425,
+      "lat": 30.525606900310684,
+      "source": "blind_zone_grid",
+      "marginal_pop": 10053.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "四新地区管委会",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.20678400107197,
+      "lat": 30.52198276484398,
+      "source": "blind_zone_grid",
+      "marginal_pop": 9938.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "蔡甸街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.01318309522313,
+      "lat": 30.580356340013942,
+      "source": "blind_zone_grid",
+      "marginal_pop": 9936.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "长青街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c008_blind_zone_grid",
+      "lon": 114.0572885540075,
+      "lat": 30.62152230669831,
+      "source": "blind_zone_grid",
+      "marginal_pop": 9711.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "常青街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.25889750256806,
+      "lat": 30.611583039761832,
+      "source": "blind_zone_grid",
+      "marginal_pop": 9711.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "吴家山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.11520607338056,
+      "lat": 30.62601325318881,
+      "source": "blind_zone_grid",
+      "marginal_pop": 9704.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "武湖街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c027_blind_zone_grid",
+      "lon": 114.3982969673317,
+      "lat": 30.69792300500031,
+      "source": "blind_zone_grid",
+      "marginal_pop": 9642.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江堤街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c008_blind_zone_grid",
+      "lon": 114.22056779376311,
+      "lat": 30.512386544549717,
+      "source": "blind_zone_grid",
+      "marginal_pop": 9575.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "丹水池街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.322014138443,
+      "lat": 30.67323389347949,
+      "source": "blind_zone_grid",
+      "marginal_pop": 9566.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "洪山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c019_blind_zone_grid",
+      "lon": 114.3067980127533,
+      "lat": 30.447331194925884,
+      "source": "blind_zone_grid",
+      "marginal_pop": 9515.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "珞南街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.36276512245554,
+      "lat": 30.522497466303044,
+      "source": "blind_zone_grid",
+      "marginal_pop": 9503.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江堤街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.24058227976947,
+      "lat": 30.5412469554271,
+      "source": "blind_zone_grid",
+      "marginal_pop": 9374.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "吴家山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x003_rebound",
+      "lon": 114.10254222909512,
+      "lat": 30.624763075648975,
+      "source": "r2_rebound",
+      "marginal_pop": 9326.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "郑店街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x004_rebound",
+      "lon": 114.2561869165647,
+      "lat": 30.378364148025874,
+      "source": "r2_rebound",
+      "marginal_pop": 9278.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "中南路街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.32186970956754,
+      "lat": 30.5405432323316,
+      "source": "blind_zone_grid",
+      "marginal_pop": 9206.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "珞南街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.34792298653585,
+      "lat": 30.53563598998822,
+      "source": "blind_zone_grid",
+      "marginal_pop": 9176.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "关山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c014_blind_zone_grid",
+      "lon": 114.40813174284644,
+      "lat": 30.485830762367723,
+      "source": "blind_zone_grid",
+      "marginal_pop": 8865.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "万松街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.25240041503486,
+      "lat": 30.592857957737664,
+      "source": "blind_zone_grid",
+      "marginal_pop": 8860.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "走马岭街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c016_blind_zone_grid",
+      "lon": 114.0300638421044,
+      "lat": 30.63914625507464,
+      "source": "blind_zone_grid",
+      "marginal_pop": 8808.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "武钢厂区",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c015_blind_zone_grid",
+      "lon": 114.4560736996824,
+      "lat": 30.624075002387716,
+      "source": "blind_zone_grid",
+      "marginal_pop": 8756.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "易家街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 114.18061108955791,
+      "lat": 30.606829914719732,
+      "source": "blind_zone_grid",
+      "marginal_pop": 8630.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "长青街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x006_rebound",
+      "lon": 114.14886740953472,
+      "lat": 30.616057574210647,
+      "source": "r2_rebound",
+      "marginal_pop": 8497.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "长青街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x003_rebound",
+      "lon": 114.1129698720706,
+      "lat": 30.616431354853802,
+      "source": "r2_rebound",
+      "marginal_pop": 8438.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "工人村街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.42298567897744,
+      "lat": 30.63956557858201,
+      "source": "blind_zone_grid",
+      "marginal_pop": 8116.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "白沙洲街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.26995975014276,
+      "lat": 30.504946729824724,
+      "source": "blind_zone_grid",
+      "marginal_pop": 7914.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "青菱街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c013_blind_zone_grid",
+      "lon": 114.2612980009906,
+      "lat": 30.43597390881834,
+      "source": "blind_zone_grid",
+      "marginal_pop": 7848.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "晴川街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.2604731075344,
+      "lat": 30.55892321613011,
+      "source": "blind_zone_grid",
+      "marginal_pop": 7791.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "洪山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c013_blind_zone_grid",
+      "lon": 114.3045476630493,
+      "lat": 30.45937640238821,
+      "source": "blind_zone_grid",
+      "marginal_pop": 7751.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江夏区经济开发区藏龙岛街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c010_blind_zone_grid",
+      "lon": 114.40529668078318,
+      "lat": 30.425354187519453,
+      "source": "blind_zone_grid",
+      "marginal_pop": 7598.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "晴川街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.23218093587555,
+      "lat": 30.57073880444954,
+      "source": "blind_zone_grid",
+      "marginal_pop": 7587.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "汉水桥街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.23324117110465,
+      "lat": 30.584963218611193,
+      "source": "blind_zone_grid",
+      "marginal_pop": 7375.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "武湖街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.38250065242731,
+      "lat": 30.724515856614243,
+      "source": "blind_zone_grid",
+      "marginal_pop": 7333.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "九峰街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x000_rebound",
+      "lon": 114.47936273231954,
+      "lat": 30.507274578295053,
+      "source": "r2_rebound",
+      "marginal_pop": 7312.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "万松街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.23297881748434,
+      "lat": 30.59845829278988,
+      "source": "blind_zone_grid",
+      "marginal_pop": 7089.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "粮道街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.31602142344754,
+      "lat": 30.557142086140352,
+      "source": "blind_zone_grid",
+      "marginal_pop": 7025.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江夏区经济开发区庙山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c011_blind_zone_grid",
+      "lon": 114.37533278550244,
+      "lat": 30.386863993300096,
+      "source": "blind_zone_grid",
+      "marginal_pop": 6882.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "长丰街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.19624184820744,
+      "lat": 30.624837691795282,
+      "source": "blind_zone_grid",
+      "marginal_pop": 6878.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "大集街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x001_rebound",
+      "lon": 114.1006023854036,
+      "lat": 30.516484728331978,
+      "source": "r2_rebound",
+      "marginal_pop": 6814.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "和平街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 114.42220771619299,
+      "lat": 30.60887524469674,
+      "source": "blind_zone_grid",
+      "marginal_pop": 6791.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "纸坊街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x002_rebound",
+      "lon": 114.32742541272732,
+      "lat": 30.36818971765434,
+      "source": "r2_rebound",
+      "marginal_pop": 6742.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "左岭街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c008_blind_zone_grid",
+      "lon": 114.60152498015812,
+      "lat": 30.535416303046876,
+      "source": "blind_zone_grid",
+      "marginal_pop": 6697.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "乌龙泉街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x005_rebound",
+      "lon": 114.32160093615548,
+      "lat": 30.26920736509737,
+      "source": "r2_rebound",
+      "marginal_pop": 6544.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江堤街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 114.19259572523724,
+      "lat": 30.516303343698123,
+      "source": "blind_zone_grid",
+      "marginal_pop": 6544.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "走马岭街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c012_blind_zone_grid",
+      "lon": 114.02109670537892,
+      "lat": 30.64897502204436,
+      "source": "blind_zone_grid",
+      "marginal_pop": 6486.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江夏区经济开发区大桥新区街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.29924890964908,
+      "lat": 30.427881994368427,
+      "source": "blind_zone_grid",
+      "marginal_pop": 6479.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江夏区经济开发区庙山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c012_blind_zone_grid",
+      "lon": 114.33443300848427,
+      "lat": 30.382785807260387,
+      "source": "blind_zone_grid",
+      "marginal_pop": 6376.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "径河街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.14627281066626,
+      "lat": 30.675560833094945,
+      "source": "blind_zone_grid",
+      "marginal_pop": 6367.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "丹水池街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.3387490069922,
+      "lat": 30.66573612852058,
+      "source": "blind_zone_grid",
+      "marginal_pop": 6331.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "谌家矶街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.36553245323611,
+      "lat": 30.684017861247202,
+      "source": "blind_zone_grid",
+      "marginal_pop": 6281.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "盘龙城经济开发区",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.26146956011964,
+      "lat": 30.719748656793364,
+      "source": "blind_zone_grid",
+      "marginal_pop": 6239.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "慈惠街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.12112209507815,
+      "lat": 30.610416880225003,
+      "source": "blind_zone_grid",
+      "marginal_pop": 6013.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "关山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.39021220396779,
+      "lat": 30.511672248132417,
+      "source": "blind_zone_grid",
+      "marginal_pop": 5747.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "九峰街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c021_blind_zone_grid",
+      "lon": 114.50741111699367,
+      "lat": 30.490750367759468,
+      "source": "blind_zone_grid",
+      "marginal_pop": 5740.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "将军路街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c012_blind_zone_grid",
+      "lon": 114.22964626532259,
+      "lat": 30.656581648085208,
+      "source": "blind_zone_grid",
+      "marginal_pop": 5445.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "慈惠街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.09782016368823,
+      "lat": 30.607526145613612,
+      "source": "blind_zone_grid",
+      "marginal_pop": 5415.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "蔡甸经济开发区",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c016_blind_zone_grid",
+      "lon": 114.11782288761594,
+      "lat": 30.55361729800682,
+      "source": "blind_zone_grid",
+      "marginal_pop": 5355.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "二七街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.31648459947903,
+      "lat": 30.62479919804436,
+      "source": "blind_zone_grid",
+      "marginal_pop": 5261.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "徐家棚街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.32286901824736,
+      "lat": 30.597598842163027,
+      "source": "blind_zone_grid",
+      "marginal_pop": 5248.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "晴川街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.27399271800327,
+      "lat": 30.561562135413215,
+      "source": "blind_zone_grid",
+      "marginal_pop": 5238.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "天河街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.20625210040562,
+      "lat": 30.773844117005083,
+      "source": "blind_zone_grid",
+      "marginal_pop": 5225.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "洲头街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x000_rebound",
+      "lon": 114.24329303042339,
+      "lat": 30.517889651202157,
+      "source": "r2_rebound",
+      "marginal_pop": 5188.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "工人村街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.42782852397222,
+      "lat": 30.648240281130214,
+      "source": "blind_zone_grid",
+      "marginal_pop": 5140.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "一元街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.29547867491057,
+      "lat": 30.585323323744273,
+      "source": "blind_zone_grid",
+      "marginal_pop": 5100.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "新沟镇街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x005_rebound",
+      "lon": 113.9800333607645,
+      "lat": 30.68505081639958,
+      "source": "r2_rebound",
+      "marginal_pop": 5091.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "阳逻街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c020_blind_zone_grid",
+      "lon": 114.552480109126,
+      "lat": 30.701630510921643,
+      "source": "blind_zone_grid",
+      "marginal_pop": 5036.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "宗关街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.22079765879425,
+      "lat": 30.60008744740592,
+      "source": "blind_zone_grid",
+      "marginal_pop": 5018.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "紫阳街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.28590164047327,
+      "lat": 30.536559202095873,
+      "source": "blind_zone_grid",
+      "marginal_pop": 4972.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "横店街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.29612369394125,
+      "lat": 30.800594406714936,
+      "source": "blind_zone_grid",
+      "marginal_pop": 4958.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "军山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.0719797698933,
+      "lat": 30.404359266965844,
+      "source": "blind_zone_grid",
+      "marginal_pop": 4911.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "新村街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.31787195624598,
+      "lat": 30.63968173019815,
+      "source": "blind_zone_grid",
+      "marginal_pop": 4880.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "白玉山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c016_blind_zone_grid",
+      "lon": 114.46271404886247,
+      "lat": 30.598540238141112,
+      "source": "blind_zone_grid",
+      "marginal_pop": 4839.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江夏区经济开发区大桥新区街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c009_blind_zone_grid",
+      "lon": 114.2527542534874,
+      "lat": 30.3876593726278,
+      "source": "blind_zone_grid",
+      "marginal_pop": 4714.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江夏区经济开发区藏龙岛街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.41406079301723,
+      "lat": 30.441471440536233,
+      "source": "blind_zone_grid",
+      "marginal_pop": 4705.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "花山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x001_rebound",
+      "lon": 114.48812668358325,
+      "lat": 30.55794373829114,
+      "source": "r2_rebound",
+      "marginal_pop": 4641.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "白玉山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.46254944411322,
+      "lat": 30.63804422786745,
+      "source": "blind_zone_grid",
+      "marginal_pop": 4631.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "奓山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c014_blind_zone_grid",
+      "lon": 114.03280032538909,
+      "lat": 30.45484261500608,
+      "source": "blind_zone_grid",
+      "marginal_pop": 4603.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "中南路街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.3202370089652,
+      "lat": 30.521666072106616,
+      "source": "blind_zone_grid",
+      "marginal_pop": 4582.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "五里墩街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x002_rebound",
+      "lon": 114.23935148318597,
+      "lat": 30.549527908356428,
+      "source": "r2_rebound",
+      "marginal_pop": 4450.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "白玉山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.468839496974,
+      "lat": 30.621104882087703,
+      "source": "blind_zone_grid",
+      "marginal_pop": 4447.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "和平街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.38011039796882,
+      "lat": 30.6073689601512,
+      "source": "blind_zone_grid",
+      "marginal_pop": 4396.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "韩家墩街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x004_rebound",
+      "lon": 114.21443952561764,
+      "lat": 30.583750213665006,
+      "source": "r2_rebound",
+      "marginal_pop": 4334.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "左岭街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c021_blind_zone_grid",
+      "lon": 114.61700546103299,
+      "lat": 30.49457198684185,
+      "source": "blind_zone_grid",
+      "marginal_pop": 4289.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "张家湾街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.28190135586568,
+      "lat": 30.48599328156286,
+      "source": "blind_zone_grid",
+      "marginal_pop": 4116.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "五里墩街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.23101987648045,
+      "lat": 30.56155938038924,
+      "source": "blind_zone_grid",
+      "marginal_pop": 4066.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "张家湾街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.28130767285866,
+      "lat": 30.50454336464926,
+      "source": "blind_zone_grid",
+      "marginal_pop": 4029.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "青山镇街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.41732040951246,
+      "lat": 30.65702014035812,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3978.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "青山镇街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.4387642072905,
+      "lat": 30.65698476516642,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3948.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "阳逻街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.57504254114647,
+      "lat": 30.715231426916453,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3936.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "豹澥街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x004_rebound",
+      "lon": 114.54075647943301,
+      "lat": 30.487146080870573,
+      "source": "r2_rebound",
+      "marginal_pop": 3919.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "易家街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c010_blind_zone_grid",
+      "lon": 114.19111195701795,
+      "lat": 30.58896425208378,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3893.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "阳逻街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c018_blind_zone_grid",
+      "lon": 114.54736812041277,
+      "lat": 30.692701070194943,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3873.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "横店街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.27350857050084,
+      "lat": 30.78715530923772,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3848.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "宗关街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.22822763262363,
+      "lat": 30.59443545155119,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3825.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "常青花园新区街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.23266412753503,
+      "lat": 30.650954939918645,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3816.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "新沟桥街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.38065557982229,
+      "lat": 30.643139385530514,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3768.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "厂前街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.42643891609245,
+      "lat": 30.62526320171737,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3757.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "纱帽街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.08431234393652,
+      "lat": 30.325070202274325,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3750.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "蔡甸经济开发区",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 114.05728940808041,
+      "lat": 30.57246064370053,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3678.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江夏区经济开发区藏龙岛街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.43198328439382,
+      "lat": 30.43613767839717,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3634.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "积玉桥街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.31263878202371,
+      "lat": 30.56569755174422,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3525.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "东湖风景区街道(洪山)",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.43752916697787,
+      "lat": 30.585603283513688,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3470.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "滠口街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c018_blind_zone_grid",
+      "lon": 114.34047592672432,
+      "lat": 30.728593963367622,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3466.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "徐家棚街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.31548905826905,
+      "lat": 30.570814061120338,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3395.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "横店街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x004_rebound",
+      "lon": 114.26560772988314,
+      "lat": 30.774794509607034,
+      "source": "r2_rebound",
+      "marginal_pop": 3379.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "大集街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c017_blind_zone_grid",
+      "lon": 114.05418169607441,
+      "lat": 30.50425674235051,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3334.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "首义路街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.30745787608589,
+      "lat": 30.53038958275559,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3331.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "纸坊街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.30143121093262,
+      "lat": 30.36210150382091,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3329.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "大集街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.12878638272142,
+      "lat": 30.522224335544426,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3323.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "前川街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.35954558218876,
+      "lat": 30.899251925320716,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3105.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "汉兴街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.2490693874061,
+      "lat": 30.62540916381734,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3087.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "白沙洲街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.28415660586447,
+      "lat": 30.508931011188512,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3081.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "左岭街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c016_blind_zone_grid",
+      "lon": 114.59739325297049,
+      "lat": 30.51356704055912,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3063.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "花桥街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.28024402045203,
+      "lat": 30.610914840737053,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3036.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "北湖街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.25994966394512,
+      "lat": 30.604111970283242,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3030.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "吴家山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.12409685470465,
+      "lat": 30.63420373322444,
+      "source": "blind_zone_grid",
+      "marginal_pop": 3002.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "柏泉街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.13162926916266,
+      "lat": 30.70669747713371,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2981.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "杨园街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.34748909568937,
+      "lat": 30.620643249308795,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2931.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "蔡甸经济开发区",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c011_blind_zone_grid",
+      "lon": 114.08063465566775,
+      "lat": 30.562306494744963,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2912.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "四新地区管委会",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.21586207010512,
+      "lat": 30.530603900214,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2906.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "积玉桥街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x000_rebound",
+      "lon": 114.30809639579176,
+      "lat": 30.576498021310787,
+      "source": "r2_rebound",
+      "marginal_pop": 2886.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "武湖街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c026_blind_zone_grid",
+      "lon": 114.39251460277987,
+      "lat": 30.701992533837483,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2826.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "谌家矶街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 114.38226557457706,
+      "lat": 30.68951042255589,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2821.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "慈惠街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c014_blind_zone_grid",
+      "lon": 114.1494058533786,
+      "lat": 30.603085567129714,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2817.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "狮子山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.30263502223325,
+      "lat": 30.47599840302022,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2817.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "长丰街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.20605825846977,
+      "lat": 30.610903580438983,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2797.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "滠口街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.34099434238355,
+      "lat": 30.746898116045777,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2776.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "青山镇街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c008_blind_zone_grid",
+      "lon": 114.4389368680549,
+      "lat": 30.64439084311743,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2775.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "前川街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c014_blind_zone_grid",
+      "lon": 114.3545888423923,
+      "lat": 30.876379593260623,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2743.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "徐家棚街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.34845101312928,
+      "lat": 30.580024170556783,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2711.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "双柳街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x001_rebound",
+      "lon": 114.67539147976974,
+      "lat": 30.592918210037066,
+      "source": "r2_rebound",
+      "marginal_pop": 2682.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "滠口街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.35518214971887,
+      "lat": 30.719476516114078,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2636.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "郑店街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.25203900438794,
+      "lat": 30.37010208082385,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2635.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "黄鹤楼街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.2890492455557,
+      "lat": 30.547635837067332,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2633.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "四新地区管委会",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.19903167876596,
+      "lat": 30.520932092466936,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2628.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "杨园街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.33007076669051,
+      "lat": 30.604073861167848,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2616.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "辛安渡街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 113.93220159348726,
+      "lat": 30.742242196519545,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2588.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "奓山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x000_rebound",
+      "lon": 114.01769769324093,
+      "lat": 30.46331208009259,
+      "source": "r2_rebound",
+      "marginal_pop": 2567.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "劳动街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.28666165330104,
+      "lat": 30.615416880205004,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2558.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "珞珈山街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.36582711229289,
+      "lat": 30.54360624525641,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2548.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "新沟镇街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x000_rebound",
+      "lon": 113.98158006804977,
+      "lat": 30.69571193609289,
+      "source": "r2_rebound",
+      "marginal_pop": 2537.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "五里界街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x001_rebound",
+      "lon": 114.44414756341162,
+      "lat": 30.39208384396186,
+      "source": "r2_rebound",
+      "marginal_pop": 2515.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "水果湖街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.35335019377868,
+      "lat": 30.566250213735007,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2471.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "易家街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x001_rebound",
+      "lon": 114.19180220211734,
+      "lat": 30.603251934622566,
+      "source": "r2_rebound",
+      "marginal_pop": 2457.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "东湖风景区街道(武昌)",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.35596556413479,
+      "lat": 30.5599390695022,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2354.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "狮子山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.35687088877982,
+      "lat": 30.469117752699727,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2347.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "郑店街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 114.27173033746088,
+      "lat": 30.342582888468627,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2323.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "走马岭街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c017_blind_zone_grid",
+      "lon": 114.04450602285198,
+      "lat": 30.63796048773031,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2319.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "龙泉街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.53664280976844,
+      "lat": 30.382780510332317,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2312.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "谌家矶街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.36161278026023,
+      "lat": 30.693146704421853,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2234.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "乌龙泉街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x000_rebound",
+      "lon": 114.32773023900694,
+      "lat": 30.274375705830376,
+      "source": "r2_rebound",
+      "marginal_pop": 2069.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "东湖风景区街道(武昌)",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.36891022331966,
+      "lat": 30.575667020545882,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2052.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "鹦鹉街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.25955182895731,
+      "lat": 30.530783671360798,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2043.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "汉水桥街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.24158563427028,
+      "lat": 30.588381490001748,
+      "source": "blind_zone_grid",
+      "marginal_pop": 2025.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "乌龙泉街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x003_rebound",
+      "lon": 114.31256354494715,
+      "lat": 30.2663805625895,
+      "source": "r2_rebound",
+      "marginal_pop": 2004.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "金口街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c013_blind_zone_grid",
+      "lon": 114.17900648409417,
+      "lat": 30.378964158009534,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1990.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "三店街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x001_rebound",
+      "lon": 114.77720882664542,
+      "lat": 30.96730853994744,
+      "source": "r2_rebound",
+      "marginal_pop": 1981.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "新华街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.26912941132811,
+      "lat": 30.588397373180705,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1967.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "三里桥街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.42543964604099,
+      "lat": 30.774194299261737,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1964.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "侏儒街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 113.84065705754027,
+      "lat": 30.44127507382717,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1962.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "花山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c015_blind_zone_grid",
+      "lon": 114.50379243248162,
+      "lat": 30.52219750774432,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1910.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "天河街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x000_rebound",
+      "lon": 114.21854752164185,
+      "lat": 30.787698421177733,
+      "source": "r2_rebound",
+      "marginal_pop": 1888.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "建桥街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.24965663795646,
+      "lat": 30.554349588982106,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1878.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "三里桥街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x002_rebound",
+      "lon": 114.37161418113547,
+      "lat": 30.7284231191034,
+      "source": "r2_rebound",
+      "marginal_pop": 1846.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "邾城街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c014_blind_zone_grid",
+      "lon": 114.8088149424948,
+      "lat": 30.863529854323318,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1824.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "李集街道(新)",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x001_rebound",
+      "lon": 114.68137982436978,
+      "lat": 30.84450078523769,
+      "source": "r2_rebound",
+      "marginal_pop": 1824.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "柏泉街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c009_blind_zone_grid",
+      "lon": 114.14190433843447,
+      "lat": 30.69782905071762,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1783.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "辛冲镇",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x000_rebound",
+      "lon": 114.81206901481326,
+      "lat": 30.826685372643038,
+      "source": "r2_rebound",
+      "marginal_pop": 1783.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "蔡甸街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.01785577465996,
+      "lat": 30.571570778937573,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1754.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "军山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x000_rebound",
+      "lon": 114.07886907792887,
+      "lat": 30.426934373420647,
+      "source": "r2_rebound",
+      "marginal_pop": 1747.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "鹦鹉街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_kmedoids_gravity",
+      "lon": 114.25791548963501,
+      "lat": 30.541250213835006,
+      "source": "kmedoids_gravity",
+      "marginal_pop": 1743.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "武东街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.44825728665354,
+      "lat": 30.59362306013952,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1741.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江汉二桥街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.19818351209406,
+      "lat": 30.58135722602747,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1662.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "琴断口街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.20253291010991,
+      "lat": 30.557916880435002,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1622.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "新沟镇街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 113.95847715971168,
+      "lat": 30.693094249176124,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1587.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "东山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x001_rebound",
+      "lon": 113.98539315335212,
+      "lat": 30.764413678908106,
+      "source": "r2_rebound",
+      "marginal_pop": 1581.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "新村街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.28960745137707,
+      "lat": 30.629658104028106,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1565.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "六指店街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x001_rebound",
+      "lon": 114.54277057557259,
+      "lat": 30.89021382719533,
+      "source": "r2_rebound",
+      "marginal_pop": 1560.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "仓埠街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x000_rebound",
+      "lon": 114.60189785583636,
+      "lat": 30.75575070722923,
+      "source": "r2_rebound",
+      "marginal_pop": 1545.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "东荆街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.0417306691725,
+      "lat": 30.323784318730393,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1542.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "汪集街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.69801834035057,
+      "lat": 30.78291376972167,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1540.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "常青花园新区街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.24207943869055,
+      "lat": 30.642212523262337,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1527.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "劳动街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.30023927007427,
+      "lat": 30.616404101010392,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1521.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "工人村街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.41135071967787,
+      "lat": 30.65102636404531,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1519.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "军山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x003_rebound",
+      "lon": 114.0704283488182,
+      "lat": 30.41039402153328,
+      "source": "r2_rebound",
+      "marginal_pop": 1508.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "侏儒街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 113.82552857524863,
+      "lat": 30.44638127200487,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1503.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "厂前街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.44007447602085,
+      "lat": 30.602000640981718,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1500.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "清谭湖街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.54097701755661,
+      "lat": 30.57624071215508,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1471.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "龙泉街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.53771311707519,
+      "lat": 30.39673930811982,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1470.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "张湾街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c008_blind_zone_grid",
+      "lon": 113.99471993901349,
+      "lat": 30.58592448002773,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1465.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "三里桥街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.37698629467614,
+      "lat": 30.737903691318742,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1447.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "罗汉寺街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c010_blind_zone_grid",
+      "lon": 114.28696417024771,
+      "lat": 30.925908192973466,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1430.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "二七街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.30731823692767,
+      "lat": 30.62137252028336,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1412.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "罗汉寺街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.3413880723839,
+      "lat": 30.949065662374135,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1408.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "张湾街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 113.96374504330547,
+      "lat": 30.652813351990876,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1404.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "新村街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.32331948261826,
+      "lat": 30.63893626668495,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1403.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "五里界街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.40180316019621,
+      "lat": 30.342482641904137,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1402.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "金口街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c010_blind_zone_grid",
+      "lon": 114.1835462989397,
+      "lat": 30.391833395176658,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1360.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "洲头街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.25745465024353,
+      "lat": 30.526208846264886,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1335.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "唐家墩街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.25538877976138,
+      "lat": 30.6211779849488,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1330.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "辛安渡街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 113.9854621394064,
+      "lat": 30.737751001856637,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1324.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "辛冲镇",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x001_rebound",
+      "lon": 114.86508771031863,
+      "lat": 30.79608638290142,
+      "source": "r2_rebound",
+      "marginal_pop": 1319.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "凤凰镇",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.75927769376494,
+      "lat": 30.939560797110037,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1316.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "金口街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c017_blind_zone_grid",
+      "lon": 114.13670541973443,
+      "lat": 30.293402259235155,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1287.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "祁家湾街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x000_rebound",
+      "lon": 114.23304065460844,
+      "lat": 30.845515486300506,
+      "source": "r2_rebound",
+      "marginal_pop": 1285.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "玉贤镇",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 113.98807061741459,
+      "lat": 30.549973938300905,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1272.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "纸坊街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x001_rebound",
+      "lon": 114.31955760913237,
+      "lat": 30.368985499210694,
+      "source": "r2_rebound",
+      "marginal_pop": 1270.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "狮子山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.33400954662173,
+      "lat": 30.476158705430347,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1253.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "双柳街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x004_rebound",
+      "lon": 114.66581214011762,
+      "lat": 30.585474387382295,
+      "source": "r2_rebound",
+      "marginal_pop": 1246.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "双柳街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 114.59370701030531,
+      "lat": 30.616260945444466,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1233.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "邓南街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 113.97421498702201,
+      "lat": 30.306688395370177,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1225.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "辛冲镇",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.80250402602978,
+      "lat": 30.809549228978774,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1207.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "紫阳街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.30611345646568,
+      "lat": 30.524134838082833,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1177.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "三店街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c008_blind_zone_grid",
+      "lon": 114.77859524997078,
+      "lat": 30.925423388409715,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1174.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "奓山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x002_rebound",
+      "lon": 114.03674178603214,
+      "lat": 30.454025428801508,
+      "source": "r2_rebound",
+      "marginal_pop": 1163.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "凤凰镇",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.7454577755723,
+      "lat": 30.971486424818742,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1161.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "六指店街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.47058987618507,
+      "lat": 30.891142834172186,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1152.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "旧街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 114.9074696096247,
+      "lat": 30.836342572470446,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1149.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "凤凰镇",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c009_blind_zone_grid",
+      "lon": 114.71692404766166,
+      "lat": 30.90455759540228,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1131.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "王家河街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.4579227924955,
+      "lat": 30.998527524202633,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1122.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "东荆街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.05792489813558,
+      "lat": 30.338061616032448,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1115.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "旧街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x001_rebound",
+      "lon": 114.95686473427689,
+      "lat": 30.854921342357116,
+      "source": "r2_rebound",
+      "marginal_pop": 1115.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "玉贤镇",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 113.97666722310237,
+      "lat": 30.50877174772304,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1109.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "八吉府街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c015_blind_zone_grid",
+      "lon": 114.40244245481857,
+      "lat": 30.69288948075313,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1089.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "罗汉寺街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.30999709469275,
+      "lat": 30.957626385238733,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1079.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "旧街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x000_rebound",
+      "lon": 114.93166316268339,
+      "lat": 30.891007864545326,
+      "source": "r2_rebound",
+      "marginal_pop": 1044.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "红钢城街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.40201009544027,
+      "lat": 30.643738374012745,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1042.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "东山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.00820286481688,
+      "lat": 30.76984058677519,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1031.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "祁家湾街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.17316746822304,
+      "lat": 30.89159884679542,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1026.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "张湾街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 113.95093260704196,
+      "lat": 30.571398198882942,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1013.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "武东街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.47224523690574,
+      "lat": 30.593109232717325,
+      "source": "blind_zone_grid",
+      "marginal_pop": 1011.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "王家河街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.42550980765893,
+      "lat": 30.95846233568267,
+      "source": "blind_zone_grid",
+      "marginal_pop": 996.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "侏儒街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 113.89194283084828,
+      "lat": 30.454443546365244,
+      "source": "blind_zone_grid",
+      "marginal_pop": 976.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "仓埠街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.61136353851167,
+      "lat": 30.859252217043633,
+      "source": "blind_zone_grid",
+      "marginal_pop": 964.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "永安街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 113.94516721324189,
+      "lat": 30.455101913791506,
+      "source": "blind_zone_grid",
+      "marginal_pop": 960.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "粮道街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_kmedoids_gravity",
+      "lon": 114.31124882275502,
+      "lat": 30.547083547145007,
+      "source": "kmedoids_gravity",
+      "marginal_pop": 941.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "花桥街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x001_rebound",
+      "lon": 114.27924018940497,
+      "lat": 30.627544792738792,
+      "source": "r2_rebound",
+      "marginal_pop": 926.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "邓南街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 113.87050413581673,
+      "lat": 30.24810934775483,
+      "source": "blind_zone_grid",
+      "marginal_pop": 905.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "李集街道(新)",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c010_blind_zone_grid",
+      "lon": 114.72464858553273,
+      "lat": 30.8231563794056,
+      "source": "blind_zone_grid",
+      "marginal_pop": 902.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "安山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.26178730012116,
+      "lat": 30.15478136598647,
+      "source": "blind_zone_grid",
+      "marginal_pop": 894.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "三店街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.79628714914847,
+      "lat": 30.966149408387217,
+      "source": "blind_zone_grid",
+      "marginal_pop": 865.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "辛安渡街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 113.98106358473017,
+      "lat": 30.760874005639177,
+      "source": "blind_zone_grid",
+      "marginal_pop": 864.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "索河镇",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 113.88745877192247,
+      "lat": 30.553350140652483,
+      "source": "blind_zone_grid",
+      "marginal_pop": 862.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "仓埠街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c008_blind_zone_grid",
+      "lon": 114.60958165747304,
+      "lat": 30.818837633739466,
+      "source": "blind_zone_grid",
+      "marginal_pop": 850.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "柏泉街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.12215946683858,
+      "lat": 30.716012647475917,
+      "source": "blind_zone_grid",
+      "marginal_pop": 847.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "李集街道(新)",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x002_rebound",
+      "lon": 114.6876859434615,
+      "lat": 30.831845114596806,
+      "source": "r2_rebound",
+      "marginal_pop": 838.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "东荆街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.0878375367853,
+      "lat": 30.364387891226226,
+      "source": "blind_zone_grid",
+      "marginal_pop": 821.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "天河街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x004_rebound",
+      "lon": 114.21582571267662,
+      "lat": 30.77407742367732,
+      "source": "r2_rebound",
+      "marginal_pop": 813.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "东山街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c007_blind_zone_grid",
+      "lon": 114.04324348923025,
+      "lat": 30.707048722326036,
+      "source": "blind_zone_grid",
+      "marginal_pop": 807.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "木兰乡",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.36981609020752,
+      "lat": 31.02988262952699,
+      "source": "blind_zone_grid",
+      "marginal_pop": 804.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "厂前街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.4191185331703,
+      "lat": 30.62660053706228,
+      "source": "blind_zone_grid",
+      "marginal_pop": 802.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "李集街道(黄)",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.24842192381018,
+      "lat": 30.99852872071998,
+      "source": "blind_zone_grid",
+      "marginal_pop": 779.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "蔡榨街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.5398038363134,
+      "lat": 30.922385994485065,
+      "source": "blind_zone_grid",
+      "marginal_pop": 778.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "蔡甸街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x001_rebound",
+      "lon": 114.0103652216475,
+      "lat": 30.581439513757374,
+      "source": "r2_rebound",
+      "marginal_pop": 761.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "六指店街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.49637543860553,
+      "lat": 30.877136358660827,
+      "source": "blind_zone_grid",
+      "marginal_pop": 756.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "龙泉街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.47626240820996,
+      "lat": 30.392246697749485,
+      "source": "blind_zone_grid",
+      "marginal_pop": 745.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "木兰乡",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.4981647562191,
+      "lat": 31.10130768154422,
+      "source": "blind_zone_grid",
+      "marginal_pop": 722.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "索河镇",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 113.84621825718816,
+      "lat": 30.495443798843915,
+      "source": "blind_zone_grid",
+      "marginal_pop": 722.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "木兰乡",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.42792781531077,
+      "lat": 31.14766516842928,
+      "source": "blind_zone_grid",
+      "marginal_pop": 713.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "五里界街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "x000_rebound",
+      "lon": 114.45620263894915,
+      "lat": 30.39694198002935,
+      "source": "r2_rebound",
+      "marginal_pop": 703.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "蔡榨街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.57263840636448,
+      "lat": 30.95006860447425,
+      "source": "blind_zone_grid",
+      "marginal_pop": 689.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "祁家湾街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.22476136528536,
+      "lat": 30.86903369420788,
+      "source": "blind_zone_grid",
+      "marginal_pop": 682.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "汪集街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.69863782467722,
+      "lat": 30.8011990678987,
+      "source": "blind_zone_grid",
+      "marginal_pop": 678.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "永安街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 113.93413756076995,
+      "lat": 30.432524647456585,
+      "source": "blind_zone_grid",
+      "marginal_pop": 676.7,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "玉贤镇",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 113.9665340492696,
+      "lat": 30.504607469811702,
+      "source": "blind_zone_grid",
+      "marginal_pop": 672.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "韩家墩街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.20613335375813,
+      "lat": 30.593584930401573,
+      "source": "blind_zone_grid",
+      "marginal_pop": 670.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "李集街道(黄)",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.19031454994754,
+      "lat": 31.09343319549161,
+      "source": "blind_zone_grid",
+      "marginal_pop": 663.4,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "索河镇",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 113.88822783729569,
+      "lat": 30.51362557753443,
+      "source": "blind_zone_grid",
+      "marginal_pop": 655.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "山坡街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.31256492207314,
+      "lat": 30.091404301964044,
+      "source": "blind_zone_grid",
+      "marginal_pop": 648.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "武东街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.4443825201102,
+      "lat": 30.586127055989042,
+      "source": "blind_zone_grid",
+      "marginal_pop": 632.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "唐家墩街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.26412723473554,
+      "lat": 30.609583546895006,
+      "source": "blind_zone_grid",
+      "marginal_pop": 626.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "汪集街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.7030450071271,
+      "lat": 30.787700093456753,
+      "source": "blind_zone_grid",
+      "marginal_pop": 603.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "蔡榨街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c006_blind_zone_grid",
+      "lon": 114.55002151971793,
+      "lat": 30.922010496960187,
+      "source": "blind_zone_grid",
+      "marginal_pop": 571.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "冶金街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.4123345978065,
+      "lat": 30.630648029793846,
+      "source": "blind_zone_grid",
+      "marginal_pop": 555.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "清谭湖街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c005_blind_zone_grid",
+      "lon": 114.5251603072297,
+      "lat": 30.567596756925848,
+      "source": "blind_zone_grid",
+      "marginal_pop": 554.9,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "邓南街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 113.95988486794926,
+      "lat": 30.311396057709104,
+      "source": "blind_zone_grid",
+      "marginal_pop": 546.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "清谭湖街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c004_blind_zone_grid",
+      "lon": 114.53653258183168,
+      "lat": 30.57265929974578,
+      "source": "blind_zone_grid",
+      "marginal_pop": 504.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "宗关街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.21815023540488,
+      "lat": 30.57730393625693,
+      "source": "blind_zone_grid",
+      "marginal_pop": 493.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "百步亭花园",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.31309562982193,
+      "lat": 30.664840809066686,
+      "source": "blind_zone_grid",
+      "marginal_pop": 490.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "徐古镇",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.97875721116726,
+      "lat": 30.90396531320819,
+      "source": "blind_zone_grid",
+      "marginal_pop": 482.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "法泗街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.18257456354783,
+      "lat": 30.15889028528763,
+      "source": "blind_zone_grid",
+      "marginal_pop": 480.6,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "湘口街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 113.839387451984,
+      "lat": 30.2709281805609,
+      "source": "blind_zone_grid",
+      "marginal_pop": 459.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "王家河街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c003_blind_zone_grid",
+      "lon": 114.4877569684811,
+      "lat": 30.948809935839765,
+      "source": "blind_zone_grid",
+      "marginal_pop": 373.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "百步亭花园",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.30566947115554,
+      "lat": 30.658436869106495,
+      "source": "blind_zone_grid",
+      "marginal_pop": 355.1,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "长轩岭街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.34673648762681,
+      "lat": 31.110901061284117,
+      "source": "blind_zone_grid",
+      "marginal_pop": 279.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "紫阳街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.30189402834219,
+      "lat": 30.529897537637144,
+      "source": "blind_zone_grid",
+      "marginal_pop": 271.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "东湖风景区街道(武昌)",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.36404529215574,
+      "lat": 30.56735292004845,
+      "source": "blind_zone_grid",
+      "marginal_pop": 258.2,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "梨园街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.38413743456314,
+      "lat": 30.598171777512402,
+      "source": "blind_zone_grid",
+      "marginal_pop": 243.8,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "邾城街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c008_blind_zone_grid",
+      "lon": 114.78356961864516,
+      "lat": 30.823715869332528,
+      "source": "blind_zone_grid",
+      "marginal_pop": 220.5,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "大潭原种场",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.38408041338761,
+      "lat": 30.80082782292397,
+      "source": "blind_zone_grid",
+      "marginal_pop": 159.0,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "江汉二桥街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.2101284109932,
+      "lat": 30.57503319060129,
+      "source": "blind_zone_grid",
+      "marginal_pop": 156.3,
+      "basis": "greedy_marginal_rank"
+    },
+    {
+      "street_name": "花楼街街道",
+      "facility_type": "基层医疗卫生机构",
+      "cand_id": "c000_kmedoids_gravity",
+      "lon": 114.28874882284502,
+      "lat": 30.577916880355005,
+      "source": "kmedoids_gravity",
+      "marginal_pop": 48.1,
+      "basis": "greedy_marginal_rank"
+    }
+  ],
+  "rejected": [
+    {
+      "street_name": "万松街街道",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.25188538445786,
+      "lat": 30.606579513571724,
+      "reason": "min_separation_conflict_with_常青街街道"
+    },
+    {
+      "street_name": "琴断口街街道",
+      "cand_id": "x000_rebound",
+      "lon": 114.2188690795994,
+      "lat": 30.567522376017052,
+      "reason": "min_separation_conflict_with_江汉二桥街道"
+    },
+    {
+      "street_name": "邾城街道",
+      "cand_id": "c020_blind_zone_grid",
+      "lon": 114.81557251723733,
+      "lat": 30.828875927468168,
+      "reason": "min_separation_conflict_with_辛冲镇"
+    },
+    {
+      "street_name": "珞珈山街街道",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.34310824627246,
+      "lat": 30.53615881193036,
+      "reason": "min_separation_conflict_with_珞南街道"
+    },
+    {
+      "street_name": "冶金街道",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.419054773425,
+      "lat": 30.62902382659527,
+      "reason": "min_separation_conflict_with_厂前街道"
+    },
+    {
+      "street_name": "红钢城街道",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.41184437783859,
+      "lat": 30.652233691319616,
+      "reason": "min_separation_conflict_with_工人村街道"
+    },
+    {
+      "street_name": "中华路街街道",
+      "cand_id": "c000_kmedoids_gravity",
+      "lon": 114.29041548950502,
+      "lat": 30.549583547135008,
+      "reason": "min_separation_conflict_with_黄鹤楼街街道"
+    },
+    {
+      "street_name": "八吉府街街道",
+      "cand_id": "c013_blind_zone_grid",
+      "lon": 114.54030599353177,
+      "lat": 30.638120684955403,
+      "reason": "zero_marginal"
+    },
+    {
+      "street_name": "建桥街街道",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.26324049185973,
+      "lat": 30.55324935128599,
+      "reason": "zero_marginal"
+    },
+    {
+      "street_name": "梨园街道",
+      "cand_id": "x000_rebound",
+      "lon": 114.3535388863971,
+      "lat": 30.58544615889202,
+      "reason": "zero_marginal"
+    },
+    {
+      "street_name": "粮道街街道",
+      "cand_id": "x000_rebound",
+      "lon": 114.30783138316616,
+      "lat": 30.553989777767402,
+      "reason": "zero_marginal"
+    },
+    {
+      "street_name": "山坡街道",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.29657559298907,
+      "lat": 30.055342468394024,
+      "reason": "zero_marginal"
+    },
+    {
+      "street_name": "天兴乡",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.3923967510952,
+      "lat": 30.666545435892004,
+      "reason": "zero_marginal"
+    },
+    {
+      "street_name": "一元街街道",
+      "cand_id": "c001_kmedoids_gravity",
+      "lon": 114.28958215617502,
+      "lat": 30.585416880325006,
+      "reason": "zero_marginal"
+    },
+    {
+      "street_name": "涨渡湖街道",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.6760425366304,
+      "lat": 30.59800054351969,
+      "reason": "zero_marginal"
+    },
+    {
+      "street_name": "八吉府街街道",
+      "cand_id": "c013_blind_zone_grid",
+      "lon": 114.54030599353177,
+      "lat": 30.638120684955403,
+      "reason": "quota_exhausted"
+    },
+    {
+      "street_name": "建桥街街道",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.26324049185973,
+      "lat": 30.55324935128599,
+      "reason": "quota_exhausted"
+    },
+    {
+      "street_name": "梨园街道",
+      "cand_id": "x000_rebound",
+      "lon": 114.3535388863971,
+      "lat": 30.58544615889202,
+      "reason": "quota_exhausted"
+    },
+    {
+      "street_name": "粮道街街道",
+      "cand_id": "x000_rebound",
+      "lon": 114.30783138316616,
+      "lat": 30.553989777767402,
+      "reason": "quota_exhausted"
+    },
+    {
+      "street_name": "山坡街道",
+      "cand_id": "c001_blind_zone_grid",
+      "lon": 114.29657559298907,
+      "lat": 30.055342468394024,
+      "reason": "quota_exhausted"
+    },
+    {
+      "street_name": "天兴乡",
+      "cand_id": "c002_blind_zone_grid",
+      "lon": 114.3923967510952,
+      "lat": 30.666545435892004,
+      "reason": "quota_exhausted"
+    },
+    {
+      "street_name": "一元街街道",
+      "cand_id": "c001_kmedoids_gravity",
+      "lon": 114.28958215617502,
+      "lat": 30.585416880325006,
+      "reason": "quota_exhausted"
+    },
+    {
+      "street_name": "涨渡湖街道",
+      "cand_id": "c000_blind_zone_grid",
+      "lon": 114.6760425366304,
+      "lat": 30.59800054351969,
+      "reason": "quota_exhausted"
+    }
+  ],
+  "n_candidates_input": 372,
+  "total_marginal_pop": 2054501.1,
+  "streets_used": 135,
+  "note": "街道≤1 由上游街道上限保证；格网去重经 covered_mask；落选原因逐条登记",
+  "arm": "A3",
+  "facility_type": "基层医疗卫生机构",
+  "quota_basis": "no_rule_anchor(医疗盲区+间距自然收敛)",
+  "run_dir": "outputs\\experiments\\quota-citywide-20261126"
+}

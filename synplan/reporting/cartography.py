@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 from matplotlib.offsetbox import AnnotationBbox, DrawingArea
 from matplotlib.patches import Polygon, Rectangle
 from matplotlib.font_manager import FontProperties
+from matplotlib import patheffects
 from matplotlib.text import Text
 
 MAP_CRS = "EPSG:32650"  # Wuhan UTM zone 50N, metres
@@ -80,6 +81,54 @@ def plot_outer_exteriors(ax, geometry, *, color: str = BOUNDARY,
         x, y = polygon.exterior.xy
         ax.plot(x, y, color=color, linewidth=linewidth, zorder=zorder)
     return len(polygons)
+
+def label_named_points(ax, points, *, fontsize: float = 8.5,
+                       color: str = INK, zorder: int = 10,
+                       connectors: bool = True,
+                       max_distance: int = 60) -> int:
+    """Place facility names near points with a small collision search."""
+    items = [(float(x), float(y), str(name)) for x, y, name in points if name]
+    if not items:
+        return 0
+    ax.figure.canvas.draw()
+    dpi = ax.figure.dpi
+    px_per_pt = dpi / 72
+    axes = ax.get_window_extent()
+    placed = []
+    offsets = tuple((sx * distance, sy * distance)
+                    for distance in tuple(d for d in (7, 17, 29, 43, 60)
+                                          if d <= max_distance)
+                    for sx, sy in ((1, 1), (-1, 1), (1, -1), (-1, -1)))
+    for x, y, name in sorted(items, key=lambda row: -len(row[2])):
+        px, py = ax.transData.transform((x, y))
+        chars = sum(1 if ord(ch) > 127 else .55 for ch in name)
+        width = chars * fontsize * px_per_pt * 1.05
+        height = fontsize * px_per_pt * 1.35
+        best = None
+        for dx, dy in offsets:
+            left = px + dx * px_per_pt if dx >= 0 else px + dx * px_per_pt - width
+            bottom = py + dy * px_per_pt if dy >= 0 else py + dy * px_per_pt - height
+            box = (left, bottom, left + width, bottom + height)
+            overlap = sum(max(0, min(box[2], b[2]) - max(box[0], b[0])) *
+                          max(0, min(box[3], b[3]) - max(box[1], b[1])) for b in placed)
+            outside = (max(0, axes.x0 + 3 - box[0]) + max(0, box[2] - axes.x1 + 3) +
+                       max(0, axes.y0 + 3 - box[1]) + max(0, box[3] - axes.y1 + 3))
+            score = overlap * 5 + outside * height * 12 + (abs(dx) + abs(dy)) * .8
+            if best is None or score < best[0]:
+                best = (score, dx, dy, box)
+        _, dx, dy, box = best
+        connector = ({"arrowstyle": "-", "color": "#59616a", "lw": .55,
+                      "shrinkA": 2, "shrinkB": 3, "alpha": .7}
+                     if connectors and max(abs(dx), abs(dy)) >= 29 else None)
+        ax.annotate(name, (x, y), xytext=(dx, dy), textcoords="offset points",
+                    ha="left" if dx >= 0 else "right",
+                    va="bottom" if dy >= 0 else "top",
+                    fontproperties=cn_font(fontsize), color=color, zorder=zorder,
+                    arrowprops=connector,
+                    path_effects=[patheffects.withStroke(linewidth=2.5,
+                                                          foreground="white")])
+        placed.append(box)
+    return len(items)
 
 def map_extent(ax, bounds, *, side_pad: float = .04, bottom_pad: float = .07,
                top_pad: float = .04) -> None:

@@ -197,6 +197,39 @@ def run_loop(
     cells = loaders.load_street_cells(client, street, use_cache=use_cell_cache)
     if cells["pop"].size == 0:
         return None
+
+    # -- policy 模式：千人指标池门控；K_s=0 输出"规模达标·本期不建" stub --------
+    cap_s = config.N_NEW_CAP
+    policy_audit = None
+    diag0 = diagnosis
+    if config.N_NEW_CAP_MODE == "policy":
+        from ..optimization.policy_caps import street_policy_cap
+
+        if diag0 is None:
+            row0 = client.query_one(
+                "SELECT * FROM diagnostic.street_diagnostics_v2 "
+                "WHERE street_name=%s AND facility_type=%s", [street, facility_type])
+            diag0 = dict(row0) if row0 else {}
+        pol = street_policy_cap(std, diag0 or {}, facility_type)
+        cap_s = pol["cap"]
+        policy_audit = pol["audit"]
+        if cap_s <= 0:
+            stub = LoopRound(
+                round_id="R0", method="scale_sufficient_no_build", selected=[], n_new=0,
+                final_selection=True, note=(
+                    "规模达标·本期不建：千人指标合格池外（K_s=0），覆盖空白转入"
+                    "迁建/办学点/共享需求清单，不进入新增选址搜索"))
+            demand_col0 = config.demand_col_for(facility_type)
+            return {
+                "street_name": street, "facility_type": facility_type,
+                "scenario_type": (diag0 or {}).get("scenario_type"),
+                "rounds": [stub], "constraints": None,
+                "demand_total": float(np.asarray(cells[demand_col0], dtype=float).sum()),
+                "audit": {"policy_gate": policy_audit, "no_build": True,
+                          "demand_pop": float(np.asarray(cells[demand_col0], dtype=float).sum()),
+                          "metric_basis": "network"},
+            }
+
     meta = loaders.street_meta(client, street)
     boundary_geom = street_boundary_geom(client, street)
     supply = loaders.load_supply(
@@ -225,6 +258,8 @@ def run_loop(
         cells["lon"], cells["lat"], demand, ex_lon, ex_lat, catchment_m,
         n_target=config.N_NEW_CAP, boundary_geom=boundary_geom,
         dist_to_existing=dist_exist,
+        min_demand=(config.NEWFAC_MIN_DEMAND.get(facility_type, 0.0)
+                    if config.N_NEW_CAP_MODE == "policy" else 0.0),
     )
     from ..optimization.spatial_constraints import screen_candidates
     cand, spatial_audit = screen_candidates(
@@ -279,7 +314,7 @@ def run_loop(
         from ..optimization.greedy import greedy_select
         from .after_action_review import memories_for_negotiation
 
-        probe_sel, _tr, _st = greedy_select(ctx, config.N_NEW_CAP, None)
+        probe_sel, _tr, _st = greedy_select(ctx, cap_s, None)
         probe = ctx.evaluate(probe_sel)
         external_proposals = None
         if config.LLM_IN_LOOP:
@@ -336,12 +371,17 @@ def run_loop(
         constraints = neg.constraints
         neg_log = neg.rounds
 
-    cap = resolve_capacity_per_facility(facility_type)
     from ..simulation.facility_agent import resolve_existing_capacity
     existing_capacity_records = [resolve_existing_capacity(facility_type, f) for f in supply]
     existing_capacities = np.asarray([x[0] for x in existing_capacity_records], dtype=float)
     capacity_sources = [x[1] for x in existing_capacity_records]
     scenario = diag.get("scenario_type") or classify_morphology(meta.get("isf"))
+    # policy 模式：新增医疗点分型容量（农村=村卫生室 1000 / 城镇=站 8000；方法学假设）
+    new_subtype = None
+    if facility_type in config.MEDICAL_TYPES and config.N_NEW_CAP_MODE == "policy":
+        new_subtype = ("village_clinic" if scenario in ("rural", "low_built", "far_built")
+                       else "station")
+    cap = resolve_capacity_per_facility(facility_type, new_subtype)
     rounds: list[LoopRound] = []
     round_inputs = {}
     cand_all: list[Candidate] = list(cand)      # 逐步累积（R2 追加 rebound 点）
@@ -394,17 +434,19 @@ def run_loop(
         round_inputs[rid] = (ctx_cur, list(sel), list(cand_cur))
         return rnd
 
-    # -- R0：规则基线（与 W3 rules_nsga2 同口径同解） ------------------------
-    sel0, _res0, _f0 = nsga2_select(ctx, config.N_NEW_CAP, constraints)
+    # -- R0：规则基线（policy 模式街道上限 cap_s；fixed8 模式与 W3 同解） -------
+    sel0, _res0, _f0 = nsga2_select(ctx, cap_s, constraints)
     r0 = _record("R0", "rules_nsga2", sel0, ctx, cand, "规则基线（与 W3 结果同口径）")
 
     # -- R1：仿真修正适应度（有效覆盖目标 + λ·溢出惩罚） ---------------------
-    sel1, note1 = _nsga2_with_sim(ctx, config.N_NEW_CAP, constraints, cap, "sim_nsga2",
+    sel1, note1 = _nsga2_with_sim(ctx, cap_s, constraints, cap, "sim_nsga2",
                                   existing_capacities)
     r1 = _record("R1", "sim_nsga2", sel1, ctx, cand, note1)
 
     subject_audit: list[dict] = []
-    subject_action = {"expand": False, "n_cap": config.LOOP_N_NEW_CAP_R2,
+    subject_action = {"expand": False,
+                      "n_cap": (cap_s if config.N_NEW_CAP_MODE == "policy"
+                                else config.LOOP_N_NEW_CAP_R2),
                       "priority_cells": [], "priority_facilities": []}
     if config.LLM_IN_LOOP and config.AGENT_REASONING:
         from ..simulation.reasoning import run_subject_council
@@ -443,6 +485,8 @@ def run_loop(
                 cells["lon"][cell_idx], cells["lat"][cell_idx], demand[cell_idx],
                 ex_lon, ex_lat, catchment_m, n_target=2, boundary_geom=boundary_geom,
                 dist_to_existing=dist_exist[cell_idx] if dist_exist is not None else None,
+                min_demand=(config.NEWFAC_MIN_DEMAND.get(facility_type, 0.0)
+                            if config.N_NEW_CAP_MODE == "policy" else 0.0),
             )
             for p in rebound_pts:
                 key = (round(p.lon, 6), round(p.lat, 6))
@@ -457,7 +501,9 @@ def run_loop(
                 demand[priority_cells], ex_lon, ex_lat, catchment_m,
                 n_target=2, boundary_geom=boundary_geom,
                 dist_to_existing=dist_exist[priority_cells]
-                if dist_exist is not None else None)
+                if dist_exist is not None else None,
+                min_demand=(config.NEWFAC_MIN_DEMAND.get(facility_type, 0.0)
+                            if config.N_NEW_CAP_MODE == "policy" else 0.0))
             for p in rebound_pts:
                 key = (round(p.lon, 6), round(p.lat, 6))
                 if key not in seen:
@@ -488,12 +534,16 @@ def run_loop(
                 )
                 ctx2.dist = dist2
                 ctx2.basis = basis
-            r2_cap = subject_action["n_cap"]
+            r2_cap = (cap_s if config.N_NEW_CAP_MODE == "policy"
+                      else subject_action["n_cap"])
             sel2, note2 = _nsga2_with_sim(ctx2, r2_cap, constraints,
                                           cap, "sim_nsga2_expanded", existing_capacities)
-            _record("R2", "sim_nsga2_expanded", sel2, ctx2, cand2,
-                    f"{note2}；超载设施 {len(sat_local)} 个，盲区补候选 {len(extra)} 个，"
-                    f"n_cap 上调至 {r2_cap}")
+            r2_note = (f"{note2}；超载设施 {len(sat_local)} 个，盲区补候选 {len(extra)} 个，"
+                       f"换点制数量守恒 n_cap={r2_cap}"
+                       if config.N_NEW_CAP_MODE == "policy"
+                       else f"{note2}；超载设施 {len(sat_local)} 个，盲区补候选 {len(extra)} 个，"
+                            f"n_cap 上调至 {r2_cap}")
+            _record("R2", "sim_nsga2_expanded", sel2, ctx2, cand2, r2_note)
             cand_all = cand2
             spatial_audit.extend(spatial_audit_r2)
         else:
@@ -531,6 +581,13 @@ def run_loop(
             final_metrics.avg_travel_time_min),
         "spatial_screen": final_screen,
     }
+    # policy 模式：终选点位的增量覆盖格网（市级整理的数据基础，与 optimizer 同构）
+    selection_increment_final = None
+    if config.N_NEW_CAP_MODE == "policy" and final_indices:
+        from ..optimization.optimizer import _selection_increment
+
+        selection_increment_final = _selection_increment(
+            final_ctx, final_indices, final_candidates, cells, demand_col, catchment_m)
 
     result = {
         "street_name": street,
@@ -546,6 +603,7 @@ def run_loop(
             "candidate_excluded": excluded,
             "spatial_screen": spatial_audit,
             "capacity_per_facility": cap,
+            "new_facility_subtype": new_subtype,
             "existing_capacity_sources": capacity_sources,
             "existing_capacity_from_data": sum(
                 source == "data_facilities_edu.capacity_seats" for source in capacity_sources),
@@ -566,6 +624,9 @@ def run_loop(
             "final_selection_rule_violation": final_round.rule_violation,
             "final_independent_review": independent_review,
             "common_rule_violations": {r.round_id: r.common_rule_violation for r in rounds},
+            **({"policy_gate": policy_audit, "street_cap": cap_s,
+                "selection_increment_final": selection_increment_final}
+               if config.N_NEW_CAP_MODE == "policy" else {}),
         },
     }
 

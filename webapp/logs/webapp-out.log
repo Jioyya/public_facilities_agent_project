@@ -1202,3 +1202,22 @@ INFO:     85.149.211.107:0 - "GET /api/health HTTP/1.1" 200 OK
 INFO:     85.149.211.107:0 - "GET /api/diagnosis/counties HTTP/1.1" 200 OK
 INFO:     85.149.211.107:0 - "GET /api/jobs HTTP/1.1" 200 OK
 INFO:     85.149.211.107:0 - "GET /data/facilities_edu_%E5%B0%8F%E5%AD%A6.geojson HTTP/1.1" 200 OK
+INFO:     85.149.211.107:0 - "GET / HTTP/1.1" 200 OK
+INFO:     85.149.211.107:0 - "GET /assets/index-B00nsXUt.css HTTP/1.1" 304 Not Modified
+INFO:     85.149.211.107:0 - "GET /assets/index-B9kIyOUl.js HTTP/1.1" 304 Not Modified
+INFO:     85.149.211.107:0 - "GET /api/assistant/history HTTP/1.1" 422 Unprocessable Content
+INFO:     85.149.211.107:0 - "GET /api/config HTTP/1.1" 200 OK
+INFO:     85.149.211.107:0 - "GET /data/kpis.json HTTP/1.1" 200 OK
+INFO:     85.149.211.107:0 - "GET /data/top_problems.json HTTP/1.1" 200 OK
+INFO:     85.149.211.107:0 - "GET /data/diagnosis.json HTTP/1.1" 200 OK
+INFO:     85.149.211.107:0 - "GET /favicon.ico HTTP/1.1" 200 OK
+INFO:     85.149.211.107:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     85.149.211.107:0 - "GET /api/meta HTTP/1.1" 200 OK
+INFO:     85.149.211.107:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     85.149.211.107:0 - "GET /api/diagnosis/counties HTTP/1.1" 200 OK
+INFO:     85.149.211.107:0 - "GET /maplibre-gl-worker.js HTTP/1.1" 200 OK
+INFO:     85.149.211.107:0 - "GET /api/jobs HTTP/1.1" 200 OK
+INFO:     85.149.211.107:0 - "GET /geo/streets_172.geojson HTTP/1.1" 200 OK
+INFO:     85.149.211.107:0 - "GET /data/new_sites.json HTTP/1.1" 200 OK
+INFO:     85.149.211.107:0 - "GET /data/facilities_edu_%E5%B0%8F%E5%AD%A6.geojson HTTP/1.1" 200 OK
+INFO:     216.25.124.24:0 - "GET / HTTP/1.1" 200 OK

@@ -1,0 +1,30 @@
+{
+  "run_id": "quota-smoke-a-20261126",
+  "phase": "A",
+  "types": [
+    "小学",
+    "基层医疗卫生机构"
+  ],
+  "streets": 2,
+  "planned_combos": 4,
+  "street_names": [
+    "安山街道",
+    "慈惠街道"
+  ],
+  "seed": 42,
+  "accessibility_mode": "network",
+  "negotiation_rounds": 3,
+  "llm_required": false,
+  "llm_provider": "GLM",
+  "llm_model": "glm-5.3-flash",
+  "agent_max_turns": 8,
+  "agent_max_tool_calls": 12,
+  "smoke_parameters": true,
+  "nsga2_population": 8,
+  "nsga2_generations": 2,
+  "n_new_cap_mode": "policy",
+  "citywide_quota": 20,
+  "network_pbf_exists": true,
+  "started_at": "2026-11-26T18:51:37+0800",
+  "finished_at": "2026-11-26T18:51:43+0800"
+}

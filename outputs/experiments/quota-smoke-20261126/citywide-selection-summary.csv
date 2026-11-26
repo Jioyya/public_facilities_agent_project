@@ -1,0 +1,10 @@
+﻿arm,facility_type,street_name,cand_id,lon,lat,source,marginal_pop,status
+A0,基层医疗卫生机构,慈惠街道,c003_blind_zone_grid,114.12112209507815,30.610416880225003,blind_zone_grid,6013.3,selected
+A0,基层医疗卫生机构,安山街道,c000_blind_zone_grid,114.26178730012116,30.15478136598647,blind_zone_grid,894.5,selected
+A0,小学,慈惠街道,c005_blind_zone_grid,114.133751320524,30.602890719960914,blind_zone_grid,672.7,selected
+A1,基层医疗卫生机构,慈惠街道,c018_blind_zone_grid,114.13643402081698,30.598819838691824,blind_zone_grid,2730.3,selected
+A1,基层医疗卫生机构,安山街道,c000_blind_zone_grid,114.26178730012116,30.15478136598647,blind_zone_grid,894.5,selected
+A1,小学,慈惠街道,c007_blind_zone_grid,114.14487934661817,30.603217602548273,blind_zone_grid,314.1,selected
+A2,基层医疗卫生机构,慈惠街道,c003_blind_zone_grid,114.12112209507815,30.610416880225003,blind_zone_grid,6013.3,selected
+A2,基层医疗卫生机构,安山街道,c000_blind_zone_grid,114.26178730012116,30.15478136598647,blind_zone_grid,894.5,selected
+A2,小学,慈惠街道,c005_blind_zone_grid,114.133751320524,30.602890719960914,blind_zone_grid,672.7,selected

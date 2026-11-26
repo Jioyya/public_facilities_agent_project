@@ -147,19 +147,81 @@ def review_type(client, engine, facility_type, streets, points):
     }
 
 
+def _run_selection_mode(args, folder: Path, manifest: dict, types: list[str]) -> None:
+    """市级限额复评：points=择优终选清单，streets=全市（需求分母不变）。"""
+    client = PostGISClient()
+    try:
+        city = set(loaders.all_street_names(client))
+        engine = NetworkAccessibilityEngine()
+        reviewed = []
+        for facility_type in types:
+            sel_path = args.run_dir / f"citywide-selection-{args.arm}-{facility_type}.json"
+            if not sel_path.exists():
+                print(f"skip {facility_type}（无 {sel_path.name}）")
+                continue
+            sel = json.loads(sel_path.read_text(encoding="utf-8"))
+            points = [{"lon": p["lon"], "lat": p["lat"]} for p in sel["selected"]]
+            sel_streets = sorted({p["street_name"] for p in sel["selected"]})
+            missing = [s for s in sel_streets if s not in city]
+            if missing:
+                raise SystemExit(f"终选清单含库外街道：{'、'.join(missing)}")
+            entry = review_type(client, engine, facility_type, sorted(city), points)
+            entry["selection_mode"] = {
+                "quota": sel.get("quota"),
+                "selected_points": len(points),
+                "streets_used": sel.get("streets_used"),
+                "total_marginal_pop": sel.get("total_marginal_pop"),
+                "denominator_streets": len(city),
+            }
+            reviewed.append(entry)
+            print(f"复评完成 {facility_type}：拟建 {len(points)}（限额 {sel.get('quota')}）")
+        suffix = f"-{args.facility_type}" if args.facility_type else ""
+        target = args.output or args.run_dir / f"merged-review-{args.arm}{suffix}.json"
+        temp = target.with_suffix(".json.tmp")
+        temp.write_text(json.dumps(
+            {"arm": args.arm, "selection_mode": True, "full_city": True,
+             "street_count": len(city), "smoke_parameters": manifest.get("smoke_parameters", False),
+             "facility_types": [r["facility_type"] for r in reviewed],
+             "source_run": manifest["run_id"], "results": reviewed},
+            ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
+        temp.replace(target)
+        print(target)
+    finally:
+        client.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_dir", type=Path)
     parser.add_argument("--arm", choices=("A0", "A1", "A2", "A3"), required=True)
     parser.add_argument("--allow-subset", action="store_true", help="允许小面板复评并标记范围")
+    parser.add_argument("--facility-type", help="仅复评指定设施类型")
+    parser.add_argument("--output", type=Path, help="独立报告输出文件")
+    parser.add_argument("--selection-mode", action="store_true",
+                        help="市级限额口径：点位读 citywide-selection-<arm>-<type>.json 终选清单，"
+                             "分母仍为全市街道（跳过逐街道状态检查）")
     args = parser.parse_args()
     folder = args.run_dir / ("PassA" if args.arm == "A3" else "PassB")
     manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
-    status = {(r["street_name"], r["facility_type"]): r for r in read_rows(folder / "status.jsonl")}
-    if len(status) != manifest["planned_combos"] or not all(r["completed"] for r in status.values()):
+    types = [args.facility_type] if args.facility_type else manifest["types"]
+    if not set(types) <= set(manifest["types"]):
+        parser.error("批次不包含指定设施类型")
+
+    if args.selection_mode:
+        _run_selection_mode(args, folder, manifest, types)
+        return
+
+    status = {(r["street_name"], r["facility_type"]): r for r in read_rows(folder / "status.jsonl")
+              if r["facility_type"] in types}
+    status = {(r["street_name"], r["facility_type"]): r for r in read_rows(folder / "status.jsonl")
+              if r["facility_type"] in types}
+    if ((not args.facility_type and len(status) != manifest["planned_combos"])
+            or not status or not all(r["completed"] for r in status.values())):
         parser.error("批次仍有缺失或失败组合，请先完成续跑")
     selected = {}
     for row in read_rows(folder / "results.jsonl"):
+        if row["facility_type"] not in types:
+            continue
         if not (row.get("final_selection") if args.arm == "A3" else row["arm"] == args.arm):
             continue
         key = (row["street_name"], row["facility_type"])
@@ -175,20 +237,24 @@ def main():
     client = PostGISClient()
     try:
         city = set(loaders.all_street_names(client))
-        full = set(status) == {(s, t) for s in city for t in config.EXPERIMENT_TYPES}
+        expected_types = types if args.facility_type else config.EXPERIMENT_TYPES
+        full = set(status) == {(s, t) for s in city for t in expected_types}
         if (not full or manifest["smoke_parameters"]) and not args.allow_subset:
             parser.error("当前批次范围或参数仅供预演，请使用 --allow-subset")
         engine = NetworkAccessibilityEngine()
         reviewed = []
-        for facility_type in manifest["types"]:
+        for facility_type in types:
             streets = sorted(s for s, t in status if t == facility_type)
             points = [p for s in streets for p in selected.get((s, facility_type), [])]
             reviewed.append(review_type(client, engine, facility_type, streets, points))
-        target = args.run_dir / f"merged-review-{args.arm}.json"
+        suffix = f"-{args.facility_type}" if args.facility_type else ""
+        target = args.output or args.run_dir / f"merged-review-{args.arm}{suffix}.json"
+        target.parent.mkdir(parents=True, exist_ok=True)
         temp = target.with_suffix(".json.tmp")
         temp.write_text(json.dumps({"arm": args.arm, "full_city": full,
                                     "street_count": len({s for s, _ in status}),
                                     "smoke_parameters": manifest["smoke_parameters"],
+                                    "facility_types": types, "source_run": manifest["run_id"],
                                     "results": reviewed}, ensure_ascii=False, indent=2,
                                    allow_nan=False), encoding="utf-8")
         temp.replace(target)

@@ -141,6 +141,8 @@ class StreetTypeDiagnosis:
             "street_name": self.street_name,
             "facility_type": self.facility_type,
             "scenario_type": self.scenario_type,
+            "total_pop": self.total_pop,
+            "facility_count": self.facility_count,
             "coverage_rate": self.coverage_rate,
             "accessibility_gini": self.accessibility_gini,
             "vulnerable_coverage": self.vulnerable_coverage,
@@ -354,7 +356,9 @@ def diagnose_street_type(
         ratio_per_1000 = std.capacity_per_1000.value if std.capacity_per_1000 else 0.0
         # 适龄人口口径（2026-11-11）：幼 1-5 岁/小 5-10 岁/中 10-15 岁，不再用全儿童组
         demand_group = demand_pop
-        required_seats = demand_group * ratio_per_1000 / 1000.0
+        # 2026-11-26 基数修复：规则 NRM-CPR-* 声明 denominator=service_population，
+        # 65座/千人应乘以街道服务人口；旧公式误乘适龄人口（压低需求约一个数量级）。
+        required_seats = total_pop * ratio_per_1000 / 1000.0
         actual_seats = len(local) * seats_per
         scale_gap = max(0.0, (required_seats - actual_seats) / required_seats) if required_seats > 0 else 0.0
         out.scale = DimensionDiagnosis(
@@ -367,13 +371,17 @@ def diagnose_street_type(
             provenance=std.capacity_per_1000.provenance() if std.capacity_per_1000 else "无锚点",
             detail={
                 "required_seats": required_seats,
+                "required_seats_old_aged_base": demand_group * ratio_per_1000 / 1000.0,
                 "actual_seats_assumed": actual_seats,
                 "seats_per_facility_assumed": seats_per,
                 "capacity_per_1000": ratio_per_1000,
+                "denominator_base": "service_population（与规则声明一致）",
+                "service_population": total_pop,
                 "demand_col": demand_col,
                 "demand_group_pop": demand_group,
                 "note": "容量为方法学假设（班额×班数），用户实测班级数据到位后替换；"
-                        "需求 = 分学段适龄人口（半开区间整组归口）",
+                        "需求基数=街道服务人口（2026-11-26 修复，旧值另存 "
+                        "required_seats_old_aged_base 供过渡对照）",
             },
         )
 

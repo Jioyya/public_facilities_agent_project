@@ -1,5 +1,5 @@
 """案例轨迹图：读 PassA/results.jsonl → R0/R1/R2 点位与终选叠加图。
-用法：python scripts/plot_case_trajectories.py --run-id <id> [--street 蔡店街道 --facility_type 中学]
+用法：python scripts/plot_case_trajectories.py --run-id <id> --street 蔡店街道 --facility_type 中学 [--basemap tianditu]
 输出：outputs/experiments/<run-id>/figures/case_<街道>_<类型>_trajectory.png
 """
 import argparse, json, sys
@@ -11,7 +11,8 @@ from pyproj import Transformer
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from synplan.reporting.cartography import (MAP_CRS, INK, BOUNDARY, LAND,
-    add_north_arrow, add_scale_bar, cn_font, map_extent, set_map_fonts)
+    add_north_arrow, add_scale_bar, cn_font, label_named_points, map_extent,
+    set_map_fonts)
 ROUND_C = {"R0": "#8e9699", "R1": "#2a78d6", "R2": "#1baf7a", "final": "#d66b47"}
 
 
@@ -20,6 +21,8 @@ def main():
     ap.add_argument("--run-id", required=True)
     ap.add_argument("--street", required=True)
     ap.add_argument("--facility_type", required=True)
+    ap.add_argument("--basemap", choices=("none", "tianditu"), default="none")
+    ap.add_argument("--population-heatmap", action="store_true")
     args = ap.parse_args()
     run_dir = Path("outputs/experiments") / args.run_id
     fig_dir = run_dir / "figures"
@@ -36,10 +39,16 @@ def main():
             recs.append(r)
     if not recs:
         print("no audit records for", args.street, args.facility_type); return 1
+    from synplan import config
+    from synplan.dataio import loaders
     from synplan.db.postgis_client import PostGISClient
     c = PostGISClient()
     try:
         gdf = c.gdf("SELECT geom FROM data.data_boundaries WHERE district_name=%s", [args.street])
+        supply = loaders.load_supply(c, args.street, args.facility_type, buffer_m=1250) \
+            if args.basemap == "tianditu" else []
+        cells = loaders.load_street_cells(c, args.street, use_cache=True) \
+            if args.population_heatmap else None
     finally:
         c.close()
     set_map_fonts()
@@ -48,9 +57,39 @@ def main():
     legend_ax = fig.add_axes([.68,.15,.30,.20])
     legend_ax.set_axis_off()
     transformer = Transformer.from_crs("EPSG:4326", MAP_CRS, always_xy=True)
-    if not gdf.empty:
-        gdf = gdf.to_crs(MAP_CRS)
-        gdf.plot(ax=ax, color=LAND, edgecolor=BOUNDARY, linewidth=.9)
+    if gdf.empty:
+        raise ValueError(f"街道边界不存在：{args.street}")
+    gdf = gdf.to_crs(MAP_CRS)
+    area_km2 = float(gdf.geometry.area.sum()) / 1e6
+    marker_factor = min(1.5, max(1.0, (area_km2 / 50) ** .2))
+    map_extent(ax, gdf.total_bounds, bottom_pad=.08)
+    if args.basemap == "tianditu":
+        from synplan.reporting.tianditu_basemap import fill_axes_extent, street_basemap
+        bounds = fill_axes_extent(ax)
+        raster, zoom = street_basemap(bounds, key=config.TIANDITU_SERVER_KEY,
+                                       cache_dir=config.CACHE_DIR / "tianditu")
+        ax.imshow(raster, extent=(bounds[0], bounds[2], bounds[1], bounds[3]),
+                  origin="upper", zorder=0)
+        gdf.plot(ax=ax, facecolor=(1, 1, 1, .12), edgecolor=BOUNDARY,
+                 linewidth=1.15, zorder=1)
+        print(f"Tianditu basemap zoom {zoom}")
+    else:
+        gdf.plot(ax=ax, color=LAND, edgecolor=BOUNDARY, linewidth=.9, zorder=1)
+    if args.population_heatmap:
+        from synplan.reporting.population_heatmap import add_population_heatmap
+        demand_col = config.demand_col_for(args.facility_type)
+        heat_drawn = add_population_heatmap(ax, cells, gdf.geometry.union_all(),
+                                            demand_col=demand_col)
+    else:
+        demand_col, heat_drawn = None, False
+    supply_labels = []
+    if supply:
+        sx, sy = transformer.transform([float(f["lon"]) for f in supply],
+                                       [float(f["lat"]) for f in supply])
+        ax.scatter(sx, sy, s=38 * marker_factor, marker="s", c="#30343a",
+                   edgecolors="white", linewidths=.9, zorder=2.5,
+                   label=f"现状设施（{len(supply)} 处）")
+        supply_labels = list(zip(sx, sy, [f.get("name") for f in supply]))
     rounds = [r for r in recs if r.get("status") == "ok"]
     def keyed(row):
         return {q.get("cand_id") or (q.get("lon"),q.get("lat")): q
@@ -60,7 +99,7 @@ def main():
             return
         px,py = transformer.transform([float(q["lon"]) for q in pts],
                                       [float(q["lat"]) for q in pts])
-        ax.scatter(px,py,s=size,marker=marker,
+        ax.scatter(px,py,s=size*marker_factor,marker=marker,
                    facecolors=color if face else "none",edgecolors=color,
                    linewidths=1.2,label=label,zorder=zorder)
     if rounds:
@@ -82,19 +121,40 @@ def main():
              label=f"终选保留（{len(kept)} 点）",zorder=5)
         draw(added,marker="*",color=ROUND_C["final"],size=145,
              label=f"终选新增（{len(added)} 点）",zorder=6)
-    if gdf.empty:
-        raise ValueError(f"街道边界不存在：{args.street}")
-    map_extent(ax, gdf.total_bounds, bottom_pad=.08)
+    if args.basemap == "none":
+        map_extent(ax, gdf.total_bounds, bottom_pad=.08)
+    else:
+        ax.set_xlim(bounds[0], bounds[2])
+        ax.set_ylim(bounds[1], bounds[3])
+    if supply_labels:
+        label_named_points(ax, supply_labels, fontsize=8.2)
     fig.text(.5,.96,f"{args.street} · {args.facility_type}点位轨迹（A3）",
              ha="center",fontproperties=cn_font(15,True),color=INK)
     add_north_arrow(ax,x=.89,y=.90,size=.12)
     handles, labels = ax.get_legend_handles_labels()
+    if heat_drawn:
+        from matplotlib.patches import Patch
+        heat_label = "人口热度" if demand_col == "pop" else "适龄人口热度"
+        handles.insert(0, Patch(facecolor="#ed8a38", alpha=.5))
+        labels.insert(0, f"{heat_label}（相对）")
     if handles:
-        legend_ax.legend(handles,labels,frameon=False,prop=cn_font(11),
-                         loc="upper left",bbox_to_anchor=(0,1),borderaxespad=0,
-                         labelspacing=.85,handlelength=1.6)
+        legend = legend_ax.legend(handles,labels,frameon=False,prop=cn_font(10.5),
+                                  loc="upper left",bbox_to_anchor=(0,1),
+                                  borderaxespad=0,labelspacing=.7,handlelength=1.6)
+        from matplotlib import patheffects
+        for label in legend.get_texts():
+            label.set_path_effects([patheffects.withStroke(linewidth=2.5,
+                                                            foreground="white")])
+    if args.basemap == "tianditu":
+        source = legend_ax.text(0,.02,"底图：天地图",fontproperties=cn_font(8),
+                                color=INK,transform=legend_ax.transAxes)
+        source.set_path_effects([patheffects.withStroke(linewidth=2.5,
+                                                        foreground="white")])
     add_scale_bar(ax,x=.09,y=.055,target_fraction=.24)
-    out = fig_dir / f"case_{args.street}_{args.facility_type}_trajectory.png"
+    suffix = "_tdt" if args.basemap == "tianditu" else ""
+    if args.population_heatmap:
+        suffix += "_pop"
+    out = fig_dir / f"case_{args.street}_{args.facility_type}_trajectory{suffix}.png"
     fig.savefig(out, dpi=300, facecolor="white")
     fig.savefig(out.with_suffix(".pdf"), facecolor="white")
     plt.close(fig)

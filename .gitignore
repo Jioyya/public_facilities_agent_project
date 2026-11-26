@@ -1,5 +1,6 @@
 # secrets — never commit
 .env
+cache/tianditu/
 
 # GitHub hard limit: files >100MB are rejected by remote (kept on disk)
 data/dem/湖北省_全国高程数据30.tif

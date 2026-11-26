@@ -1,0 +1,34 @@
+{
+  "run_id": "quota-stage1-20261126",
+  "phase": "B",
+  "types": [
+    "小学",
+    "基层医疗卫生机构"
+  ],
+  "streets": 6,
+  "planned_combos": 12,
+  "street_names": [
+    "安山街道",
+    "慈惠街道",
+    "沌口街道",
+    "关东街道",
+    "武东街道",
+    "新洲原种场"
+  ],
+  "seed": 42,
+  "accessibility_mode": "network",
+  "negotiation_rounds": 0,
+  "llm_required": false,
+  "llm_provider": null,
+  "llm_model": null,
+  "agent_max_turns": null,
+  "agent_max_tool_calls": null,
+  "smoke_parameters": false,
+  "nsga2_population": 40,
+  "nsga2_generations": 60,
+  "n_new_cap_mode": "policy",
+  "citywide_quota": 20,
+  "network_pbf_exists": true,
+  "started_at": "2026-11-26T19:12:22+0800",
+  "finished_at": "2026-11-26T19:15:01+0800"
+}

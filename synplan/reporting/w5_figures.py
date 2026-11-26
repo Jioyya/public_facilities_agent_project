@@ -21,10 +21,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import Normalize
 from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 
 from .. import config
 from .cartography import (MAP_CRS, BOUNDARY, LAND, add_north_arrow, cn_font,
-                          add_scale_bar, map_extent, set_map_fonts)
+                          add_scale_bar, label_named_points, map_extent,
+                          set_map_fonts)
 from .thematic_maps import (
     BASELINE,
     BLUE_SEQ,
@@ -90,7 +92,8 @@ def _read_csv(path: Path):
 # ---------------------------------------------------------------------------
 
 def site_selection_map(client, street: str, ftype: str,
-                       method: str = "rules_nsga2", out_name: str = "") -> Path:
+                       method: str = "rules_nsga2", out_name: str = "",
+                       basemap: str = "none", population_heatmap: bool = False) -> Path:
     """选址图：街道边界 + 人口需求单元（浅灰）+ 现状设施（深灰圆）+ 规则方案选中新址。"""
     import shapely
     from pyproj import Transformer
@@ -124,29 +127,54 @@ def site_selection_map(client, street: str, ftype: str,
 
     fig = plt.figure(figsize=(8.0, 8.5))
     ax = fig.add_axes([.03, .05, .94, .89])
+    marker_factor = min(1.5, max(1.0, (boundary.area / 1e6 / 50) ** .2))
+    if basemap not in ("none", "tianditu"):
+        raise ValueError(f"unsupported basemap: {basemap}")
+    if basemap == "tianditu":
+        from .tianditu_basemap import fill_axes_extent, street_basemap
+        map_extent(ax, boundary.bounds, bottom_pad=.10)
+        map_bounds = fill_axes_extent(ax)
+        raster, _ = street_basemap(map_bounds, key=config.TIANDITU_SERVER_KEY,
+                                   cache_dir=config.CACHE_DIR / "tianditu")
+        ax.imshow(raster, extent=(map_bounds[0], map_bounds[2],
+                                  map_bounds[1], map_bounds[3]),
+                  origin="upper", zorder=-1)
+    elif population_heatmap:
+        map_extent(ax, boundary.bounds, bottom_pad=.10)
+    if population_heatmap:
+        from .population_heatmap import add_population_heatmap
+        demand_col = config.demand_col_for(ftype)
+        heat_drawn = add_population_heatmap(ax, cells, boundary,
+                                            demand_col=demand_col)
+    else:
+        demand_col, heat_drawn = None, False
+    face = LAND if basemap == "none" else (1, 1, 1, .12)
     # 边界底图
     gx, gy = boundary.exterior.xy if boundary.geom_type == "Polygon" else ([], [])
     if gx:
-        ax.fill(gx, gy, color=LAND, zorder=0)
+        ax.fill(gx, gy, color=face, zorder=0)
         ax.plot(gx, gy, color=BOUNDARY, linewidth=1.0, zorder=1)
     else:
         for g in boundary.geoms:
-            ax.fill(*g.exterior.xy, color=LAND, zorder=0)
+            ax.fill(*g.exterior.xy, color=face, zorder=0)
             ax.plot(*g.exterior.xy, color=BOUNDARY, linewidth=1.0, zorder=1)
 
     # 需求单元（点大小 ∝ 人口，浅灰，仅示意分布）
     if cells and cells["pop"].size:
         pop = cells["pop"]
         size = 1.0 + 6.0 * np.sqrt(pop / max(pop.max(), 1e-9))
+        if basemap == "tianditu":
+            size *= .55
         cx, cy = xy_tf.transform(cells["lon"], cells["lat"])
-        ax.scatter(cx, cy, s=size, c=BASELINE, alpha=0.45,
+        ax.scatter(cx, cy, s=size, c=BASELINE,
+                   alpha=.20 if basemap == "tianditu" else .45,
                    linewidths=0, zorder=2)
 
     # 现状设施
     if supply:
         sx, sy = xy_tf.transform([f["lon"] for f in supply], [f["lat"] for f in supply])
         ax.scatter(sx, sy,
-                   s=52, c=INK_2, marker="o", edgecolor=SURFACE, linewidth=0.9,
+                   s=52 * marker_factor, c=INK_2, marker="o", edgecolor=SURFACE, linewidth=0.9,
                    zorder=4, label=f"街道及邻近现状设施（{len(supply)}）")
 
     # 选中新址（按源着色+形）
@@ -155,16 +183,40 @@ def site_selection_map(client, street: str, ftype: str,
         if pts:
             px, py = xy_tf.transform([p["lon"] for p in pts], [p["lat"] for p in pts])
             ax.scatter(px, py,
-                       s=150, c=color, marker=marker, edgecolor=SURFACE,
+                       s=150 * marker_factor, c=color, marker=marker, edgecolor=SURFACE,
                        linewidth=1.0, zorder=5, label=f"新增-{label}（{len(pts)}）")
 
     fig.text(.5, .965, f"{street} {ftype}选址方案", ha="center",
              fontproperties=cn_font(15, True), color=INK)
-    map_extent(ax, boundary.bounds, bottom_pad=.10)
+    if basemap == "none":
+        map_extent(ax, boundary.bounds, bottom_pad=.10)
+    else:
+        ax.set_xlim(map_bounds[0], map_bounds[2])
+        ax.set_ylim(map_bounds[1], map_bounds[3])
+    if basemap == "tianditu" and supply:
+        label_named_points(ax, zip(sx, sy, [f.get("name") for f in supply]),
+                           fontsize=8.2)
     add_north_arrow(ax, x=.89, y=.90, size=.12)
     add_scale_bar(ax, x=.09, y=.06, target_fraction=.24)
-    ax.legend(frameon=False, fontsize=10.5, loc="lower right", labelspacing=.8)
-    out = config.OUTPUT_DIR / "figures" / (out_name or f"fig12_site_{street}_{ftype}.png")
+    handles, labels = ax.get_legend_handles_labels()
+    if heat_drawn:
+        heat_label = "人口热度" if demand_col == "pop" else "适龄人口热度"
+        handles.insert(0, Patch(facecolor="#ed8a38", alpha=.5))
+        labels.insert(0, f"{heat_label}（街道内相对）")
+    if basemap == "tianditu":
+        handles.append(Line2D([], [], linewidth=0, label="底图：天地图"))
+        labels.append("底图：天地图")
+    legend = ax.legend(handles, labels, frameon=False, fontsize=10.5,
+                       loc="lower right", labelspacing=.8)
+    if basemap == "tianditu":
+        from matplotlib import patheffects
+        for label in legend.get_texts():
+            label.set_path_effects([patheffects.withStroke(linewidth=2.5,
+                                                            foreground="white")])
+    suffix = "_tdt" if basemap == "tianditu" else ""
+    if population_heatmap:
+        suffix += "_pop"
+    out = config.OUTPUT_DIR / "figures" / (out_name or f"fig12_site_{street}_{ftype}{suffix}.png")
     return _finish(fig, out)
 
 
