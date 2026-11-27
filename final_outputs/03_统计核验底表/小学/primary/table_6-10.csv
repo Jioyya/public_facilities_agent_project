@@ -1,0 +1,65 @@
+﻿street_name,street_code,join_key,facility_type,comparison,previous,next,added,removed,retained,action_expand,method,note,terminal_round,accepted
+万松街街道,,name:万松街街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,2,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+万松街街道,,name:万松街街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,2,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+东湖风景区街道(洪山),,name:东湖风景区街道(洪山),小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,3,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+东湖风景区街道(洪山),,name:东湖风景区街道(洪山),小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,3,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+丹水池街街道,,name:丹水池街街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,2,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+丹水池街街道,,name:丹水池街街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,2,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+五里墩街街道,,name:五里墩街街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,3,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+五里墩街街道,,name:五里墩街街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,3,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+佛祖岭街道,,name:佛祖岭街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,2,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+佛祖岭街道,,name:佛祖岭街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,2,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+八吉府街街道,,name:八吉府街街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,1,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+八吉府街街道,,name:八吉府街街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,1,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+关东街道,,name:关东街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,3,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+关东街道,,name:关东街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,3,True,sim_nsga2_expanded,超载设施 1 个但盲区无可补候选，维持 R1 解,R0,False
+关山街道,,name:关山街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,3,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+关山街道,,name:关山街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,3,False,sim_nsga2_expanded,超载设施 1 个但盲区无可补候选，维持 R1 解,R0,False
+厂前街道,,name:厂前街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,1,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+厂前街道,,name:厂前街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,1,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+后湖街街道,,name:后湖街街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,3,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+后湖街街道,,name:后湖街街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,3,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+和平街道,,name:和平街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,2,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+和平街道,,name:和平街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,2,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+工人村街道,,name:工人村街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,1,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+工人村街道,,name:工人村街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,1,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+常青街街道,,name:常青街街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,2,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+常青街街道,,name:常青街街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,2,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+徐家棚街街道,,name:徐家棚街街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,2,,sim_nsga2,sim_nsga2(|F0|=40),R2,False
+徐家棚街街道,,name:徐家棚街街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,1,1,1,False,sim_nsga2_expanded,sim_nsga2_expanded(|F0|=40)；超载设施 1 个，盲区补候选 2 个，换点制数量守恒 n_cap=2,R2,True
+慈惠街道,,name:慈惠街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,3,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+慈惠街道,,name:慈惠街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,3,True,sim_nsga2_expanded,超载设施 0 个但盲区无可补候选，维持 R1 解,R0,False
+新村街街道,,name:新村街街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,1,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+新村街街道,,name:新村街街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,1,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+晴川街街道,,name:晴川街街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,1,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+晴川街街道,,name:晴川街街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,1,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+柏泉街道,,name:柏泉街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,1,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+柏泉街道,,name:柏泉街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,1,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+梨园街道,,name:梨园街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,2,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+梨园街道,,name:梨园街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,2,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+武东街道,,name:武东街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,1,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+武东街道,,name:武东街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,1,True,sim_nsga2_expanded,超载设施 0 个但盲区无可补候选，维持 R1 解,R0,False
+武钢厂区,,name:武钢厂区,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,3,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+武钢厂区,,name:武钢厂区,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,3,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+水果湖街街道,,name:水果湖街街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,3,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+水果湖街街道,,name:水果湖街街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,3,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+汉兴街街道,,name:汉兴街街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,1,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+汉兴街街道,,name:汉兴街街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,1,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+江夏区经济开发区庙山街道,,name:江夏区经济开发区庙山街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,3,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+江夏区经济开发区庙山街道,,name:江夏区经济开发区庙山街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,3,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+江夏区经济开发区藏龙岛街道,,name:江夏区经济开发区藏龙岛街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,3,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+江夏区经济开发区藏龙岛街道,,name:江夏区经济开发区藏龙岛街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,3,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+沌口街道,,name:沌口街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,3,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+沌口街道,,name:沌口街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,3,True,sim_nsga2_expanded,超载设施 1 个但盲区无可补候选，维持 R1 解,R0,False
+洪山街道,,name:洪山街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,3,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+洪山街道,,name:洪山街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,3,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+狮子山街道,,name:狮子山街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,3,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+狮子山街道,,name:狮子山街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,3,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+珞南街道,,name:珞南街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,3,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+珞南街道,,name:珞南街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,3,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+青山镇街道,,name:青山镇街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,1,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+青山镇街道,,name:青山镇街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,1,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+青菱街道,,name:青菱街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,1,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+青菱街道,,name:青菱街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,1,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
+鹦鹉街街道,,name:鹦鹉街街道,小学,R1−R0,A3·R0 协商后初始优化,A3·R1 主体仿真修正,0,0,2,,sim_nsga2,sim_nsga2(|F0|=40),R0,False
+鹦鹉街街道,,name:鹦鹉街街道,小学,R2−R1,A3·R1 主体仿真修正,A3·R2 反馈后再优化或沿用,0,0,2,False,converged,R1 overflow 0.0000 ≤ 触发阈值 0.01，闭环收敛,R0,False
