@@ -7,10 +7,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'outputs' / 'chapter6_freeze'
-RUNS = [('小学A', 'outputs/experiments/wuhan-formal-a-pilot/PassA', '小学'),
-        ('医疗A', 'outputs/experiments/wuhan-formal-a-med/PassA', '基层医疗卫生机构'),
-        ('小学B', 'outputs/experiments/wuhan-formal-v1/PassB', '小学'),
-        ('医疗B', 'outputs/experiments/wuhan-formal-v1/PassB', '基层医疗卫生机构')]
+RUNS = [(f'{label}{phase}', f'outputs/experiments/quota-citywide-20261126/Pass{phase}', facility)
+        for phase in ('A', 'B')
+        for label, facility in (('小学', '小学'), ('医疗', '基层医疗卫生机构'))]
 
 def read_jsonl(path):
     with path.open(encoding='utf-8-sig') as f:
@@ -25,6 +24,9 @@ def main():
         files = {}
         for filename in ('manifest.json', 'status.jsonl', 'results.jsonl', 'audit.jsonl'):
             path = base / filename
+            if not path.exists():
+                files[filename] = {'available': False}
+                continue
             files[filename] = {'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'bytes': path.stat().st_size, 'mtime': datetime.fromtimestamp(path.stat().st_mtime).astimezone().isoformat()}
         statuses = [x for x in read_jsonl(base / 'status.jsonl') if x.get('facility_type') == facility]
         results = [x for x in read_jsonl(base / 'results.jsonl') if x.get('facility_type') == facility]

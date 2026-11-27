@@ -127,6 +127,17 @@ def street_basemap(bounds_utm: tuple[float, float, float, float], *, key: str,
     bounds_web = Transformer.from_crs(MAP_CRS, "EPSG:3857", always_xy=True).transform_bounds(
         x0, y0, x1, y1, densify_pts=21)
     zoom = choose_zoom(bounds_web, max_tiles=max_tiles)
+    # Prefer a complete cached level when the ideal level is only partly cached.
+    # This keeps a genuine Tianditu basemap available during network outages.
+    def cached_level(z):
+        a, b, c, d = tile_range(bounds_web, z)
+        return all((cache_dir / f'{layer}_w' / str(z) / str(x) / f'{y}.png').is_file()
+                   for layer in ('vec', 'cva') for x in range(a, c + 1)
+                   for y in range(b, d + 1))
+    if not cached_level(zoom):
+        fallback = next((z for z in range(zoom - 1, 8, -1) if cached_level(z)), None)
+        if fallback is not None:
+            zoom = fallback
     col0, row0, col1, row1 = tile_range(bounds_web, zoom)
     cols, rows = col1 - col0 + 1, row1 - row0 + 1
     base = Image.new("RGBA", (cols * _TILE_SIZE, rows * _TILE_SIZE), "white")

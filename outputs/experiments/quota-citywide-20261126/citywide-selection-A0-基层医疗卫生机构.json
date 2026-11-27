@@ -3664,48 +3664,6 @@
       "lon": 114.6760425366304,
       "lat": 30.59800054351969,
       "reason": "zero_marginal"
-    },
-    {
-      "street_name": "八吉府街街道",
-      "cand_id": "c000_blind_zone_grid",
-      "lon": 114.45817559490942,
-      "lat": 30.634984619790952,
-      "reason": "quota_exhausted"
-    },
-    {
-      "street_name": "山坡街道",
-      "cand_id": "c001_blind_zone_grid",
-      "lon": 114.29657559298907,
-      "lat": 30.055342468394024,
-      "reason": "quota_exhausted"
-    },
-    {
-      "street_name": "天兴乡",
-      "cand_id": "c000_blind_zone_grid",
-      "lon": 114.40808816657157,
-      "lat": 30.675513599002894,
-      "reason": "quota_exhausted"
-    },
-    {
-      "street_name": "天兴乡",
-      "cand_id": "c001_blind_zone_grid",
-      "lon": 114.41273958156027,
-      "lat": 30.67579025546535,
-      "reason": "quota_exhausted"
-    },
-    {
-      "street_name": "一元街街道",
-      "cand_id": "c001_kmedoids_gravity",
-      "lon": 114.28958215617502,
-      "lat": 30.585416880325006,
-      "reason": "quota_exhausted"
-    },
-    {
-      "street_name": "涨渡湖街道",
-      "cand_id": "c000_blind_zone_grid",
-      "lon": 114.6760425366304,
-      "lat": 30.59800054351969,
-      "reason": "quota_exhausted"
     }
   ],
   "n_candidates_input": 371,

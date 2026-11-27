@@ -673,13 +673,6 @@
       "lon": 114.45900678937656,
       "lat": 30.66569588714093,
       "reason": "zero_marginal"
-    },
-    {
-      "street_name": "八吉府街街道",
-      "cand_id": "c000_blind_zone_grid",
-      "lon": 114.45900678937656,
-      "lat": 30.66569588714093,
-      "reason": "quota_exhausted"
     }
   ],
   "n_candidates_input": 68,

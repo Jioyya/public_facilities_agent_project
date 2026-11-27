@@ -52,9 +52,16 @@ def main():
     finally:
         c.close()
     set_map_fonts()
-    fig = plt.figure(figsize=(6.8, 8.1))
-    ax = fig.add_axes([.04,.06,.92,.86])
-    legend_ax = fig.add_axes([.68,.15,.30,.20])
+    # 画布比例随街道形态自适应（狭长街道避免大片空白）
+    _b = gdf.total_bounds
+    _w = max(_b[2] - _b[0], 1.0)
+    _h = max(_b[3] - _b[1], 1.0)
+    if _w >= _h:
+        fig = plt.figure(figsize=(9.6, max(4.6, min(7.0, 9.6 * _h / _w))))
+    else:
+        fig = plt.figure(figsize=(max(4.6, min(7.0, 9.6 * _w / _h * 1.2)), 8.2))
+    ax = fig.add_axes([.05,.07,.90,.84])
+    legend_ax = fig.add_axes([.70,.14,.28,.22])
     legend_ax.set_axis_off()
     transformer = Transformer.from_crs("EPSG:4326", MAP_CRS, always_xy=True)
     if gdf.empty:
@@ -91,6 +98,32 @@ def main():
                    label=f"现状设施（{len(supply)} 处）")
         supply_labels = list(zip(sx, sy, [f.get("name") for f in supply]))
     rounds = [r for r in recs if r.get("status") == "ok"]
+    # A2 静态规则组对照点位（协商换点的可视化对照）
+    a2_pts = []
+    b_file = run_dir / "PassB" / "results.jsonl"
+    if b_file.exists():
+        for line in b_file.open(encoding="utf-8"):
+            try:
+                r = json.loads(line)
+            except Exception:
+                continue
+            if (r.get("street_name") == args.street and r.get("facility_type") == args.facility_type
+                    and r.get("arm") == "A2" and r.get("status") == "ok"):
+                sel = r.get("selected")
+                if not isinstance(sel, list):
+                    try:
+                        sel = json.loads(r.get("selected_json") or "[]")
+                    except Exception:
+                        sel = []
+                a2_pts = sel or []
+                break
+    if a2_pts:
+        ax_, ay_ = transformer.transform([float(q["lon"]) for q in a2_pts],
+                                         [float(q["lat"]) for q in a2_pts])
+        ax.scatter(ax_, ay_, marker="D", s=64 * marker_factor, facecolors="none",
+                   edgecolors="#7a5230", linewidths=1.6, zorder=3.6,
+                   label=f"A2 静态规则组点位（{len(a2_pts)} 处）")
+
     def keyed(row):
         return {q.get("cand_id") or (q.get("lon"),q.get("lat")): q
                 for q in row.get("selected") or [] if isinstance(q,dict)}
@@ -110,17 +143,31 @@ def main():
         for rd in rounds[1:-1]:
             current = keyed(rd)
             added = [current[k] for k in current.keys()-previous.keys()]
+            removed = [previous[k] for k in previous.keys()-current.keys()]
             draw(added,marker="^",color=ROUND_C["R1"],size=62,
                  label=f"{rd.get('round_id','R1')} 新增（{len(added)} 点）",zorder=4)
+            if removed:
+                rx,ry = transformer.transform([float(q["lon"]) for q in removed],
+                                              [float(q["lat"]) for q in removed])
+                ax.scatter(rx,ry,marker="x",s=95*marker_factor,c="#c25b4e",
+                           linewidths=2.0,zorder=4.5,
+                           label=f"{rd.get('round_id','R1')} 取消（{len(removed)} 点）")
             previous = current
         final_row = next((r for r in reversed(rounds) if r.get("final_selection")),rounds[-1])
         final = keyed(final_row)
         added = [final[k] for k in final.keys()-previous.keys()]
+        removed = [previous[k] for k in previous.keys()-final.keys()]
         kept = [final[k] for k in final.keys()&previous.keys()]
         draw(kept,marker="o",color=ROUND_C["R2"],size=48,
              label=f"终选保留（{len(kept)} 点）",zorder=5)
         draw(added,marker="*",color=ROUND_C["final"],size=145,
              label=f"终选新增（{len(added)} 点）",zorder=6)
+        if removed:
+            rx,ry = transformer.transform([float(q["lon"]) for q in removed],
+                                          [float(q["lat"]) for q in removed])
+            ax.scatter(rx,ry,marker="x",s=110*marker_factor,c="#c25b4e",
+                       linewidths=2.2,zorder=6.5,
+                       label=f"终选取消（{len(removed)} 点）")
     if args.basemap == "none":
         map_extent(ax, gdf.total_bounds, bottom_pad=.08)
     else:

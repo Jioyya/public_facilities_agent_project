@@ -1,43 +1,100 @@
 {
-  "extracted_at": "2026-11-25T16:39:46.658201+08:00",
+  "extracted_at": "2026-11-27T02:48:07.099701+08:00",
   "runs": {
     "小学A": {
-      "path": "outputs/experiments/wuhan-formal-a-pilot/PassA",
+      "path": "outputs/experiments/quota-citywide-20261126/PassA",
       "facility": "小学",
-      "run_id": "wuhan-formal-a-pilot",
-      "manifest_planned_combos_all_types": 172,
+      "run_id": "quota-citywide-20261126",
+      "manifest_planned_combos_all_types": 344,
       "planned_streets": 172,
-      "status_records": 177,
+      "status_records": 172,
       "status_unique_streets": 172,
-      "duplicate_status_streets": {
-        "厂前街道": 2,
-        "丹水池街街道": 2,
-        "二七街街道": 2,
-        "桐湖街道": 2,
-        "侏儒街道": 2
-      },
+      "duplicate_status_streets": {},
       "planned_without_status": [],
       "completed_records": 172,
       "diagnosis_status": {
-        "ok": 177
+        "ok": 172
       },
       "result_status_by_arm": {
         "A3_R0": {
-          "ok": 139
+          "ok": 159
         },
         "A3_R1": {
-          "ok": 139
+          "ok": 32
         },
         "A3_R2": {
-          "ok": 139
+          "ok": 32
         }
       },
-      "final_records": 139,
-      "final_unique_streets": 139,
+      "final_records": 159,
+      "final_unique_streets": 159,
       "duplicate_final_streets": {},
       "final_rounds": {
-        "R2": 88,
-        "R0": 50,
+        "R0": 158,
+        "R2": 1
+      },
+      "parameters": {
+        "seed": 42,
+        "accessibility_mode": "network",
+        "nsga2_population": 40,
+        "nsga2_generations": 60,
+        "started_at": "2026-11-26T21:21:46+0800",
+        "finished_at": "2026-11-26T22:49:17+0800"
+      },
+      "files": {
+        "manifest.json": {
+          "sha256": "9e62b0a89b2d784e044906a295fd1867e723c552f40ca5be94c180d66031a6c3",
+          "bytes": 5034,
+          "mtime": "2026-11-26T22:49:17.993457+08:00"
+        },
+        "status.jsonl": {
+          "sha256": "bf471e21462129e4356a7553e50d323bbe0ce4c86f8efe2c78716a8b8b5d65c3",
+          "bytes": 80795,
+          "mtime": "2026-11-26T22:49:17.993457+08:00"
+        },
+        "results.jsonl": {
+          "sha256": "93ea70543f6f0800a1c9ed97ff03bcab190bf68a841b52bedfae8f1904dbf2ea",
+          "bytes": 2835736,
+          "mtime": "2026-11-26T22:49:17.993457+08:00"
+        },
+        "audit.jsonl": {
+          "sha256": "c42cc94279515d1800ddb9f04f9a8cf3d953ddb54a0a5276dc32434886ccb714",
+          "bytes": 8625136,
+          "mtime": "2026-11-26T22:49:17.991468+08:00"
+        }
+      }
+    },
+    "医疗A": {
+      "path": "outputs/experiments/quota-citywide-20261126/PassA",
+      "facility": "基层医疗卫生机构",
+      "run_id": "quota-citywide-20261126",
+      "manifest_planned_combos_all_types": 344,
+      "planned_streets": 172,
+      "status_records": 172,
+      "status_unique_streets": 172,
+      "duplicate_status_streets": {},
+      "planned_without_status": [],
+      "completed_records": 172,
+      "diagnosis_status": {
+        "ok": 172
+      },
+      "result_status_by_arm": {
+        "A3_R0": {
+          "ok": 149
+        },
+        "A3_R1": {
+          "ok": 138
+        },
+        "A3_R2": {
+          "ok": 138
+        }
+      },
+      "final_records": 149,
+      "final_unique_streets": 149,
+      "duplicate_final_streets": {},
+      "final_rounds": {
+        "R0": 99,
+        "R2": 49,
         "R1": 1
       },
       "parameters": {
@@ -45,169 +102,37 @@
         "accessibility_mode": "network",
         "nsga2_population": 40,
         "nsga2_generations": 60,
-        "started_at": "2026-11-25T03:41:22+0800",
-        "finished_at": "2026-11-25T03:56:30+0800"
+        "started_at": "2026-11-26T21:21:46+0800",
+        "finished_at": "2026-11-26T22:49:17+0800"
       },
       "files": {
         "manifest.json": {
-          "sha256": "73cf738de6d6ea1dd3ced2758ec1c3c4ffd31810f6a07c22c5172ed121cd1e41",
-          "bytes": 4682,
-          "mtime": "2026-11-25T03:56:30.234745+08:00"
+          "sha256": "9e62b0a89b2d784e044906a295fd1867e723c552f40ca5be94c180d66031a6c3",
+          "bytes": 5034,
+          "mtime": "2026-11-26T22:49:17.993457+08:00"
         },
         "status.jsonl": {
-          "sha256": "eaa72e074464c9c91589ee3b0ba23b03f7dea464dceb4ba2d5a1598a377a6d59",
-          "bytes": 39957,
-          "mtime": "2026-11-25T03:56:30.234230+08:00"
+          "sha256": "bf471e21462129e4356a7553e50d323bbe0ce4c86f8efe2c78716a8b8b5d65c3",
+          "bytes": 80795,
+          "mtime": "2026-11-26T22:49:17.993457+08:00"
         },
         "results.jsonl": {
-          "sha256": "261bb0a15496f8fcff4f29fed852769178eb5bacd59aa84cf74d2ad7ef1141dc",
-          "bytes": 608218,
-          "mtime": "2026-11-25T03:56:30.233648+08:00"
+          "sha256": "93ea70543f6f0800a1c9ed97ff03bcab190bf68a841b52bedfae8f1904dbf2ea",
+          "bytes": 2835736,
+          "mtime": "2026-11-26T22:49:17.993457+08:00"
         },
         "audit.jsonl": {
-          "sha256": "cfa955de7a06c8670a3c4d93f4029b5da38cfe37cfb508838534781838e23bde",
-          "bytes": 19068935,
-          "mtime": "2026-11-25T03:56:30.232651+08:00"
-        }
-      }
-    },
-    "医疗A": {
-      "path": "outputs/experiments/wuhan-formal-a-med/PassA",
-      "facility": "基层医疗卫生机构",
-      "run_id": "wuhan-formal-a-med",
-      "manifest_planned_combos_all_types": 172,
-      "planned_streets": 172,
-      "status_records": 174,
-      "status_unique_streets": 172,
-      "duplicate_status_streets": {
-        "蔡店街道": 2,
-        "积玉桥街街道": 2
-      },
-      "planned_without_status": [],
-      "completed_records": 172,
-      "diagnosis_status": {
-        "ok": 174
-      },
-      "result_status_by_arm": {
-        "A3_R0": {
-          "ok": 154
-        },
-        "A3_R1": {
-          "ok": 154
-        },
-        "A3_R2": {
-          "ok": 154
-        }
-      },
-      "final_records": 154,
-      "final_unique_streets": 154,
-      "duplicate_final_streets": {},
-      "final_rounds": {
-        "R2": 91,
-        "R0": 56,
-        "R1": 7
-      },
-      "parameters": {
-        "seed": 42,
-        "accessibility_mode": "network",
-        "nsga2_population": 40,
-        "nsga2_generations": 60,
-        "started_at": "2026-11-25T15:07:43+0800",
-        "finished_at": "2026-11-25T15:16:20+0800"
-      },
-      "files": {
-        "manifest.json": {
-          "sha256": "a3101d76d2ff25b2bef1f05ed4ed1f10b34f7628724b8167e9baaa7284ad93f7",
-          "bytes": 4698,
-          "mtime": "2026-11-25T15:16:20.686716+08:00"
-        },
-        "status.jsonl": {
-          "sha256": "186b993b1a7da6e78295cb1f960ca54f1f46f1c90ac5eb841cdb82d8c563b307",
-          "bytes": 41824,
-          "mtime": "2026-11-25T15:16:20.686716+08:00"
-        },
-        "results.jsonl": {
-          "sha256": "cff31fac9905f374dcbc16f5daa70853b2066cdf390f6cdab30f686f306665c9",
-          "bytes": 671176,
-          "mtime": "2026-11-25T15:16:20.686716+08:00"
-        },
-        "audit.jsonl": {
-          "sha256": "625f8b4b17da7de13e89d6243a94c723e028bcfbbb0a4814aecc9034aa754e5b",
-          "bytes": 19538437,
-          "mtime": "2026-11-25T15:16:20.685723+08:00"
+          "sha256": "c42cc94279515d1800ddb9f04f9a8cf3d953ddb54a0a5276dc32434886ccb714",
+          "bytes": 8625136,
+          "mtime": "2026-11-26T22:49:17.991468+08:00"
         }
       }
     },
     "小学B": {
-      "path": "outputs/experiments/wuhan-formal-v1/PassB",
+      "path": "outputs/experiments/quota-citywide-20261126/PassB",
       "facility": "小学",
-      "run_id": "wuhan-formal-v1",
-      "manifest_planned_combos_all_types": 860,
-      "planned_streets": 172,
-      "status_records": 174,
-      "status_unique_streets": 172,
-      "duplicate_status_streets": {
-        "桐湖街道": 3
-      },
-      "planned_without_status": [],
-      "completed_records": 172,
-      "diagnosis_status": {
-        "ok": 174
-      },
-      "result_status_by_arm": {
-        "A0": {
-          "ok": 139,
-          "empty": 33
-        },
-        "A1": {
-          "ok": 139,
-          "empty": 33
-        },
-        "A2": {
-          "ok": 139,
-          "empty": 33
-        }
-      },
-      "final_records": 0,
-      "final_unique_streets": 0,
-      "duplicate_final_streets": {},
-      "final_rounds": {},
-      "parameters": {
-        "seed": 42,
-        "accessibility_mode": "network",
-        "nsga2_population": 40,
-        "nsga2_generations": 60,
-        "started_at": "2026-11-24T22:18:49+0800",
-        "finished_at": "2026-11-24T22:20:32+0800"
-      },
-      "files": {
-        "manifest.json": {
-          "sha256": "cd1c451753772052f82083b8059cd783b4fcd1e0ef50f805f8e87869f4bb8883",
-          "bytes": 4752,
-          "mtime": "2026-11-24T22:20:32.056155+08:00"
-        },
-        "status.jsonl": {
-          "sha256": "4da33380d2641ce67fa6081b120c979e595cc685ab9fe2a64d1fb959e3ea1031",
-          "bytes": 241337,
-          "mtime": "2026-11-24T22:20:32.055161+08:00"
-        },
-        "results.jsonl": {
-          "sha256": "a0aa8b1419cbdfa5bcce964c472a44f41bee503d5a4c56b5caa818f9bde9881c",
-          "bytes": 74561069,
-          "mtime": "2026-11-24T22:20:32.053657+08:00"
-        },
-        "audit.jsonl": {
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "bytes": 0,
-          "mtime": "2026-11-24T22:18:50.056208+08:00"
-        }
-      }
-    },
-    "医疗B": {
-      "path": "outputs/experiments/wuhan-formal-v1/PassB",
-      "facility": "基层医疗卫生机构",
-      "run_id": "wuhan-formal-v1",
-      "manifest_planned_combos_all_types": 860,
+      "run_id": "quota-citywide-20261126",
+      "manifest_planned_combos_all_types": 344,
       "planned_streets": 172,
       "status_records": 172,
       "status_unique_streets": 172,
@@ -219,16 +144,19 @@
       },
       "result_status_by_arm": {
         "A0": {
-          "ok": 154,
-          "empty": 18
+          "pool_out_no_new": 127,
+          "ok": 32,
+          "empty": 13
         },
         "A1": {
-          "ok": 154,
-          "empty": 18
+          "pool_out_no_new": 127,
+          "ok": 32,
+          "empty": 13
         },
         "A2": {
-          "ok": 154,
-          "empty": 18
+          "pool_out_no_new": 127,
+          "ok": 32,
+          "empty": 13
         }
       },
       "final_records": 0,
@@ -240,29 +168,91 @@
         "accessibility_mode": "network",
         "nsga2_population": 40,
         "nsga2_generations": 60,
-        "started_at": "2026-11-24T22:18:49+0800",
-        "finished_at": "2026-11-24T22:20:32+0800"
+        "started_at": "2026-11-26T19:34:10+0800",
+        "finished_at": "2026-11-26T20:04:15+0800"
       },
       "files": {
         "manifest.json": {
-          "sha256": "cd1c451753772052f82083b8059cd783b4fcd1e0ef50f805f8e87869f4bb8883",
-          "bytes": 4752,
-          "mtime": "2026-11-24T22:20:32.056155+08:00"
+          "sha256": "cd05ad8003b8fd44f19754914adb55d5d36acd76373f7620066a7b9e872d4a71",
+          "bytes": 4819,
+          "mtime": "2026-11-26T20:04:15.677994+08:00"
         },
         "status.jsonl": {
-          "sha256": "4da33380d2641ce67fa6081b120c979e595cc685ab9fe2a64d1fb959e3ea1031",
-          "bytes": 241337,
-          "mtime": "2026-11-24T22:20:32.055161+08:00"
+          "sha256": "09c8febfe693c0202e05fb33b66468a8249ac6df5464975e593d15cd1f838b3b",
+          "bytes": 172312,
+          "mtime": "2026-11-26T20:04:15.676997+08:00"
         },
         "results.jsonl": {
-          "sha256": "a0aa8b1419cbdfa5bcce964c472a44f41bee503d5a4c56b5caa818f9bde9881c",
-          "bytes": 74561069,
-          "mtime": "2026-11-24T22:20:32.053657+08:00"
+          "sha256": "99b391bcc1e61fc623ecee66499957d89bf8aeae3c01a649edfbc7a680acbf3e",
+          "bytes": 16917002,
+          "mtime": "2026-11-26T20:04:15.674509+08:00"
         },
         "audit.jsonl": {
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "bytes": 0,
-          "mtime": "2026-11-24T22:18:50.056208+08:00"
+          "available": false
+        }
+      }
+    },
+    "医疗B": {
+      "path": "outputs/experiments/quota-citywide-20261126/PassB",
+      "facility": "基层医疗卫生机构",
+      "run_id": "quota-citywide-20261126",
+      "manifest_planned_combos_all_types": 344,
+      "planned_streets": 172,
+      "status_records": 172,
+      "status_unique_streets": 172,
+      "duplicate_status_streets": {},
+      "planned_without_status": [],
+      "completed_records": 172,
+      "diagnosis_status": {
+        "ok": 172
+      },
+      "result_status_by_arm": {
+        "A0": {
+          "ok": 138,
+          "empty": 23,
+          "pool_out_no_new": 11
+        },
+        "A1": {
+          "ok": 138,
+          "empty": 23,
+          "pool_out_no_new": 11
+        },
+        "A2": {
+          "ok": 138,
+          "empty": 23,
+          "pool_out_no_new": 11
+        }
+      },
+      "final_records": 0,
+      "final_unique_streets": 0,
+      "duplicate_final_streets": {},
+      "final_rounds": {},
+      "parameters": {
+        "seed": 42,
+        "accessibility_mode": "network",
+        "nsga2_population": 40,
+        "nsga2_generations": 60,
+        "started_at": "2026-11-26T19:34:10+0800",
+        "finished_at": "2026-11-26T20:04:15+0800"
+      },
+      "files": {
+        "manifest.json": {
+          "sha256": "cd05ad8003b8fd44f19754914adb55d5d36acd76373f7620066a7b9e872d4a71",
+          "bytes": 4819,
+          "mtime": "2026-11-26T20:04:15.677994+08:00"
+        },
+        "status.jsonl": {
+          "sha256": "09c8febfe693c0202e05fb33b66468a8249ac6df5464975e593d15cd1f838b3b",
+          "bytes": 172312,
+          "mtime": "2026-11-26T20:04:15.676997+08:00"
+        },
+        "results.jsonl": {
+          "sha256": "99b391bcc1e61fc623ecee66499957d89bf8aeae3c01a649edfbc7a680acbf3e",
+          "bytes": 16917002,
+          "mtime": "2026-11-26T20:04:15.674509+08:00"
+        },
+        "audit.jsonl": {
+          "available": false
         }
       }
     }

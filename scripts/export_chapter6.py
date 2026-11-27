@@ -35,7 +35,7 @@ from synplan.reporting.cartography import (
 )
 
 ARMS = {
-    "A0": "贪婪覆盖对照", "A1": "无规则多目标优化",
+    "A0": "贪心覆盖对照", "A1": "无规则多目标优化",
     "A2": "静态规则多目标优化", "A3": "完整协商与反馈方案",
 }
 ROUNDS = {"R0": "协商后初始优化", "R1": "主体仿真修正", "R2": "反馈后再优化或沿用"}
@@ -366,13 +366,22 @@ def paired_tables(out, values, diagnosis):
                              / 2 ** n_side)
             else:
                 p_sign = None
+            p_wilcoxon = None
+            if n_side >= 5:
+                try:
+                    from scipy.stats import wilcoxon
+
+                    stat = wilcoxon(deltas, zero_method="wilcox", alternative="two-sided")
+                    p_wilcoxon = float(stat.pvalue)
+                except Exception:
+                    p_wilcoxon = None
             summary.append(dict(comparison=f"{right}−{left}", previous=named(left),
                                 next=named(right), metric=code, label=label, n=len(deltas),
                                 q25=q[0], median=q[1], q75=q[2],
                                 improved=improved_n,
                                 tied=sum(abs(k) <= 1e-8 for k in deltas),
                                 worsened=worsened_n,
-                                p_sign=p_sign,
+                                p_sign=p_sign, p_wilcoxon=p_wilcoxon,
                                 high_n=len(high), high_improved=sum(k*direction > 1e-8 for k in high)))
     write_table(out, "6-9", summary)
     write_table(out, "paired_detail", detail)
@@ -603,7 +612,7 @@ def mechanism_outputs(out, case_doc):
         ("价值角色", "规模总量", "查数量和容量依据，给规模审查意见", "只读审查"),
         ("价值角色", "支撑能力", "查覆盖与可达证据，提交带规则编号的覆盖提案", "C 目标"),
         ("价值角色", "空间品质", "查均衡与重点人群证据，提交带规则编号的提案", "G、V 目标"),
-        ("协调求解", "提案校验与协调器", "核对条款、角色、可谈界和硬规则；比较贪婪探测方案、记录张力与软目标让步", "协商后约束 → R0"),
+        ("协调求解", "提案校验与协调器", "核对条款、角色、可谈界和硬规则；比较贪心探测方案、记录张力与软目标让步", "协商后约束 → R0"),
         ("仿真主体", "居民主体", "识别未满足需求及优先格网", "居民优先格网"),
         ("仿真主体", "设施主体", "识别容量压力及需优先关注的设施", "优先设施"),
         ("仿真主体", "规划主体", "检查方案效果与新增规模", "是否扩展、拟建数量上限"),
@@ -765,9 +774,10 @@ def main():
         args.pass_a, args.pass_b, facility)
     out.mkdir(parents=True, exist_ok=True)
     set_map_fonts()
-    plt.rcParams.update({"font.family": ["SimSun"], "mathtext.fontset": "custom",
-                         "mathtext.rm": "SimSun", "mathtext.it": "SimSun",
-                         "mathtext.bf": "SimSun", "mathtext.cal": "SimSun"})
+    plt.rcParams.update({"font.family": ["Times New Roman", "SimSun"],
+                         "mathtext.fontset": "custom",
+                         "mathtext.rm": "Times New Roman", "mathtext.it": "SimSun",
+                         "mathtext.bf": "Times New Roman", "mathtext.cal": "SimSun"})
     with PostGISClient() as client:
         boundaries = client.gdf("SELECT district_name AS street_name, district_code AS street_code, "
                                 "county_name AS county, geom FROM data.data_boundaries")
@@ -846,10 +856,11 @@ def main():
         city_figures(out, boundaries, diagnosis, final, tasks, methods, reviews, list(supply.values()), facility)
         paired_tables(out, values, diagnosis)
         street = args.case
+        round_streets = {k[0] for k in rounds}
         if street in no_build:
             raise ValueError(f"案例街道 {street} 为'本期不建'分支（无逐轮记录），"
                              "请改选池内有效方案街道（--case）")
-        if street not in final or street not in rounds:
+        if street not in final or street not in round_streets:
             raise ValueError(f"案例街道 {street} 缺少完整逐轮记录，请改选（--case）")
         case_rounds = {r: rounds[street, r] for r in ROUNDS}
         basemap = case_outputs(out, client, boundaries, facility, street, methods[street, "A2"],
@@ -863,4 +874,38 @@ def main():
     write_table(out, "6-2b", [dict(code=f"A3·{r}", name=named(r),
                                 final_count=sum(row["round_id"] == r for row in final.values()))
                               for r in ROUNDS])
-    write_table(out, "
+    write_table(out, "6-3", [dict(code=k.replace("UR", "Uᴿ"), name=label, field_pass_a=a,
+                               field_pass_b=b, field_city=city, definition=definition,
+                               direction="增加" if direction > 0 else "减少",
+                               delta_unit="百分点" if factor == 100 else "分钟" if k == "T"
+                               else "处" if k == "N" else "无量纲")
+                             for k, label, a, b, city, factor, direction, definition in METRICS])
+    write_table(out, "6-13", [
+        dict(issue="现状服务盲区", action="优先排查覆盖缺口高且适龄需求集中的地段",
+             evidence="图6-1、图6-3；核对实际步行入口与通行条件"),
+        dict(issue="候选点与提示图层重叠", action="核对法定边界和具体保护条款",
+             evidence="表6-8、表6-12；warning 命中交业务复核"),
+        dict(issue="容量多为方法学估计", action="补录学段实际学位、班额及跨界服务资料",
+             evidence="表6-5、表6-8；取得实测资料后再核验千人配置"),
+        dict(issue="完整方案增加设施投入", action="按覆盖、均衡和新增规模开展分期比选",
+             evidence="表6-8、表6-9；地块和实施成本需独立核验"),
+    ])
+    retention_base = [v for v in values.values() if v.get("A2", {}).get("F") == 1]
+    write_table(out, "compliance_retention", [{
+        "A2_feasible": len(retention_base),
+        "A3_retained": sum(v.get("A3", {}).get("F") == 1 for v in retention_base),
+        "A3_lost": sum(v.get("A3", {}).get("F") == 0 for v in retention_base),
+        "A3_unknown": sum(v.get("A3", {}).get("F") is None for v in retention_base),
+    }])
+    (out / "sources.json").write_text(json.dumps({
+        "pass_a": str(args.pass_a.resolve()), "pass_b": str(args.pass_b.resolve()),
+        "facility_type": facility, "case": street, "basemap": basemap, "streets": len(tasks),
+        "reviewed_arms": list(reviews), "figures": figure_captions(facility),
+        "missing_street_codes": int(boundaries.street_code.isna().sum()),
+        "diagnosis_snapshot_comparisons": len(audits),
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"{out}  街道 {len(tasks)}  A3终选 {len(final)}  市域复评 {list(reviews)}  案例底图 {basemap}")
+
+
+if __name__ == "__main__":
+    main()

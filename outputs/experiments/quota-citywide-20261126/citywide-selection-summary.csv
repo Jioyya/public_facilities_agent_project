@@ -371,14 +371,6 @@ A3,基层医疗卫生机构,山坡街道,c001_blind_zone_grid,114.29657559298907
 A3,基层医疗卫生机构,天兴乡,c002_blind_zone_grid,114.3923967510952,30.666545435892004,,,zero_marginal
 A3,基层医疗卫生机构,一元街街道,c001_kmedoids_gravity,114.28958215617502,30.585416880325006,,,zero_marginal
 A3,基层医疗卫生机构,涨渡湖街道,c000_blind_zone_grid,114.6760425366304,30.59800054351969,,,zero_marginal
-A3,基层医疗卫生机构,八吉府街街道,c013_blind_zone_grid,114.54030599353177,30.638120684955403,,,quota_exhausted
-A3,基层医疗卫生机构,建桥街街道,c002_blind_zone_grid,114.26324049185973,30.55324935128599,,,quota_exhausted
-A3,基层医疗卫生机构,梨园街道,x000_rebound,114.3535388863971,30.58544615889202,,,quota_exhausted
-A3,基层医疗卫生机构,粮道街街道,x000_rebound,114.30783138316616,30.553989777767402,,,quota_exhausted
-A3,基层医疗卫生机构,山坡街道,c001_blind_zone_grid,114.29657559298907,30.055342468394024,,,quota_exhausted
-A3,基层医疗卫生机构,天兴乡,c002_blind_zone_grid,114.3923967510952,30.666545435892004,,,quota_exhausted
-A3,基层医疗卫生机构,一元街街道,c001_kmedoids_gravity,114.28958215617502,30.585416880325006,,,quota_exhausted
-A3,基层医疗卫生机构,涨渡湖街道,c000_blind_zone_grid,114.6760425366304,30.59800054351969,,,quota_exhausted
 A3,小学,徐家棚街街道,x001_rebound,114.33936277965628,30.581683045463965,r2_rebound,1168.7,selected
 A3,小学,关山街道,c013_blind_zone_grid,114.36360563769105,30.50057093050646,blind_zone_grid,1042.7,selected
 A3,小学,江夏区经济开发区庙山街道,c004_blind_zone_grid,114.36570820580013,30.405268408518484,blind_zone_grid,935.7,selected
@@ -447,4 +439,3 @@ A3,小学,徐家棚街街道,c001_blind_zone_grid,114.33799464771596,30.58546941
 A3,小学,珞南街道,c004_blind_zone_grid,114.36005826648854,30.503205154538907,,,min_separation_conflict_with_关山街道
 A3,小学,新村街街道,c000_blind_zone_grid,114.3127317732767,30.639378963962795,,,min_separation_conflict_with_后湖街街道
 A3,小学,八吉府街街道,c006_blind_zone_grid,114.5324071717635,30.643884593961506,,,zero_marginal
-A3,小学,八吉府街街道,c006_blind_zone_grid,114.5324071717635,30.643884593961506,,,quota_exhausted

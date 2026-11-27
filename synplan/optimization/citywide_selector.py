@@ -67,6 +67,7 @@ def select_citywide(arm_rows: list[dict], quota: int,
                 rejected.append({**{k: c[k] for k in
                                     ("street_name", "cand_id", "lon", "lat")},
                                  "reason": "zero_marginal"})
+            pool = []          # 已全部记为零边际，防止循环后再记一次 quota_exhausted
             break
         conflict = None
         for p in picked:
