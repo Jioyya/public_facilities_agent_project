@@ -7,8 +7,8 @@ run_citywide 的显式步骤，AAR 记忆写入只在闭环发生，故各点共
 对照参考：gen-1 baseline 配置 36 组合的 rules_nsga2 解。咬合 = 解与基线参考存在差异。
 
 用法：
-  python scripts/pipeline/run_param_sweep.py            # 8 个扫描点
-  python scripts/pipeline/run_param_sweep.py --limit 2  # 冒烟
+  python scripts/runners/run_param_sweep.py            # 8 个扫描点
+  python scripts/runners/run_param_sweep.py --limit 2  # 冒烟
 """
 import argparse
 import csv

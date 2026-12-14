@@ -32,7 +32,7 @@
 均从**项目根目录**运行，例如：
 
 ```bash
-python scripts/pipeline/run_citywide.py
+python scripts/runners/run_citywide.py
 python scripts/chapter6/build_chapter6_quota_docx.py
 python scripts/data_import/import_edu_shp.py
 ```

@@ -9,7 +9,7 @@
 | 第3章 政策规则 | 数据库转储中的文档、原文、适用范围、规范规则与绑定结构；`project/synplan/knowledge`；原始抽取留档需另核 | 条款到结构化规则流程、规则库层级与证据链、分类覆盖矩阵 |
 | 第4章 四维诊断 | `project/synplan/diagnosis`、`metrics/kernels.py`、`knowledge/dimensions.py` | 四维指标框架、标准装配到问题识别流程 |
 | 第5章 协商、求解、仿真 | `project/synplan/agents4d`、`optimization`、`simulation`、`loop/closed_loop.py` | 两层架构、目标协商图、选址求解图、R0–R2条件反馈图 |
-| 第6章 武汉验证 | `project/scripts/pipeline/run_ablation_panel.py`、`review_merged_panel.py`、`plot_ablation_charts.py`；`project/outputs/experiments` 的 manifest、status、results、audit | 批次和分组矩阵、全市覆盖地图、配对差值图、教育与医疗典型任务对照图 |
+| 第6章 武汉验证 | `project/scripts/runners/run_ablation_panel.py`、`review_merged_panel.py`、`plot_ablation_charts.py`；`project/outputs/experiments` 的 manifest、status、results、audit | 批次和分组矩阵、全市覆盖地图、配对差值图、教育与医疗典型任务对照图 |
 | 第7章 结论与展望 | 前章已核实结果、考核清单、成果及受理证明 | 成果状态和引用索引表 |
 
 表中的短模块路径与同单元格首个 `project/synplan` 路径共用同一根。优先读取当前实现，对照正式批次配置。README、历史草稿、转储验收计数和图件是定位线索，需要回查对应版本。数据库里存在字段不代表程序已读取，存在规则不代表可以计算，运行状态可结束不代表返回方案。业务表和实验 JSONL/CSV 的职责以代码与结果结构为准。
