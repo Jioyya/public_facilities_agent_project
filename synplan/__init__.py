@@ -3,8 +3,8 @@
 五环技术体系：多源数据融合 → 指标规则构建 → 自动评估诊断 → 空间优化决策 → 自然语言交互。
 组织轴：底线管控—规模总量—支撑能力—空间品质 四维指标体系（评价与智能体价值统一）。
 
-与冻结包 trade_off.legacy_four_agent 的关系：只读参照（口径母本），不 import；
-缺失的外部依赖（PostGISClient / RuntimeRuleProvider）在本包内自建。
+自包含包，无外部包依赖：PostGISClient / RuntimeRuleProvider 均在本包内自建。
+（旧口径冻结包 legacy_trade_off 已于 2026-12-14 移除，如需追溯见 git 历史 bd6d003。）
 """
 
 __version__ = "0.1.0"
