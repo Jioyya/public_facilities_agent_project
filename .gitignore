@@ -34,3 +34,5 @@ webapp/runs/
 webapp/backend/tasks.db
 webapp/frontend/node_modules/
 webapp/frontend/dist/
+
+outputs/典型街道四联图_限额实验.zip
