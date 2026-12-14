@@ -8,7 +8,7 @@
 | 小学 PassA | `project/outputs/experiments/wuhan-formal-a-pilot/PassA/` | A3 终选、R0–R2、诊断快照、价值提案、主体反馈、空间点位及复算 |
 | 基层医疗 PassA | `project/outputs/experiments/wuhan-formal-a-med/PassA/` | 同上，单独冻结和核验 |
 | 小学修订包 | `project/outputs/第六章_小学应用验证_制图与机制修订版.zip` | 核对以前修正的成图、合并复评说明、安山街道与规则审计，按当前冻结批次重新校核 |
-| 技术与执行依据 | `project/report/正式实验技术改造、验收与执行手册.md`，`project/scripts/export_chapter6.py`、`review_merged_panel.py`、`run_ablation_panel.py`、`project/synplan/loop/closed_loop.py` | 核实实际实验开关、服务网络和指标实现。既有小学导出中的小学专用阈值、图题、需求字段与案例不得套入医疗 |
+| 技术与执行依据 | `project/report/正式实验技术改造、验收与执行手册.md`，`project/scripts/chapter6/export_chapter6.py`、`review_merged_panel.py`、`run_ablation_panel.py`、`project/synplan/loop/closed_loop.py` | 核实实际实验开关、服务网络和指标实现。既有小学导出中的小学专用阈值、图题、需求字段与案例不得套入医疗 |
 
 逐批清点 `manifest.json`、`status.jsonl`、`results.jsonl`、`audit.jsonl`。优先用能够保留原精度、点位与审计链的原始记录，CSV 仅用于对账。以清单的计划名单为起点，按设施类型、街道编码、方案组及轮次核对，保留运行 ID。缺街道编码时核验区与街道名称的唯一映射，输出原始键及匹配来源；同名且无法消歧的记录保留为缺配。按实际提交状态和有效记录去重，检查续跑中未提交记录、重复终选、失败、未产出、空方案、计划内无状态，以及本来没有需求、无需增设等确实有证据的情形。终选允许属于任意一轮，R2 未触发和没有 R2 记录分别解释。每张图表使用同一版本的底表。
 

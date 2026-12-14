@@ -9,7 +9,7 @@
 | 第3章 政策规则 | 数据库转储中的文档、原文、适用范围、规范规则与绑定结构；`project/synplan/knowledge`；原始抽取留档需另核 | 条款到结构化规则流程、规则库层级与证据链、分类覆盖矩阵 |
 | 第4章 四维诊断 | `project/synplan/diagnosis`、`metrics/kernels.py`、`knowledge/dimensions.py` | 四维指标框架、标准装配到问题识别流程 |
 | 第5章 协商、求解、仿真 | `project/synplan/agents4d`、`optimization`、`simulation`、`loop/closed_loop.py` | 两层架构、目标协商图、选址求解图、R0–R2条件反馈图 |
-| 第6章 武汉验证 | `project/scripts/run_ablation_panel.py`、`review_merged_panel.py`、`plot_ablation_charts.py`；`project/outputs/experiments` 的 manifest、status、results、audit | 批次和分组矩阵、全市覆盖地图、配对差值图、教育与医疗典型任务对照图 |
+| 第6章 武汉验证 | `project/scripts/pipeline/run_ablation_panel.py`、`review_merged_panel.py`、`plot_ablation_charts.py`；`project/outputs/experiments` 的 manifest、status、results、audit | 批次和分组矩阵、全市覆盖地图、配对差值图、教育与医疗典型任务对照图 |
 | 第7章 结论与展望 | 前章已核实结果、考核清单、成果及受理证明 | 成果状态和引用索引表 |
 
 表中的短模块路径与同单元格首个 `project/synplan` 路径共用同一根。优先读取当前实现，对照正式批次配置。README、历史草稿、转储验收计数和图件是定位线索，需要回查对应版本。数据库里存在字段不代表程序已读取，存在规则不代表可以计算，运行状态可结束不代表返回方案。业务表和实验 JSONL/CSV 的职责以代码与结果结构为准。
@@ -37,6 +37,6 @@
 ## 实验与图件
 
 - 先按运行标识、街道、设施类型、方法组及轮次建立明细。按运行脚本核实重试去重、失败、空候选、跳过和有效方案。分组比较使用可配对任务，列出各组有效数及缺失处理。阶段总体、分类型、配对组的分母应写清。
-- 源码绘图可优先复用 `project/scripts/draw_agent_architecture_figures.py`、`plot_case_trajectories.py` 等。流程图可用 Graphviz 或程序化矢量绘图。保留 SVG/PDF 源、可编辑脚本和便于 Word 兼容的 300 dpi PNG。图中文字、颜色、线宽和符号按正文阅读尺寸检查。
+- 源码绘图可优先复用 `project/scripts/ppt_briefing/draw_agent_architecture_figures.py`、`plot_case_trajectories.py` 等。流程图可用 Graphviz 或程序化矢量绘图。保留 SVG/PDF 源、可编辑脚本和便于 Word 兼容的 300 dpi PNG。图中文字、颜色、线宽和符号按正文阅读尺寸检查。
 - 技术图统一读取方向，明确输入、模块、输出及数据流方向。R0、R1、R2 图要画出未触发或无法补候选的去向。地图按数据补齐图例、比例尺和数据来源，同指标跨类型比较用一致口径，未运行和无方案用不同符号。
 - 典型案例要保留可回查的规则编号、诊断基线、候选和各轮方案。尽量让图件解释方案为何变化，涉及正式规划单元或实施可行性时补核边界、用地和依据。所有统计图保留源数据、生成代码和版本。
