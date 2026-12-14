@@ -1,0 +1,1 @@
+{"run_id": "preflightA-smoke-shortloop-20261124", "street_name": "安山街道", "facility_type": "幼儿园", "error": "RuntimeError: 空间品质 在 8 轮内未提交合格结论；工具=['inspect_probe', 'inspect_rules', 'inspect_rules']；结论拒绝=['proposal 必须是对象', '规则编号不在本次条款依据包中', '规则编号不在本次条款依据包中', '规则编号不在本次条款依据包中', '规则编号不在本次条款依据包中', '缺少可核验的数值区间或提案数值']；工具拒绝=[]"}

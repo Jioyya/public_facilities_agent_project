@@ -1,0 +1,107 @@
+[
+  {
+    "script": "select_citywide.py",
+    "source": "scripts\\runners\\select_citywide.py",
+    "sha256": "b24016fb0ba1e4caeda9ef5fb624b43ab75a34a52f0950e97068f53af9e98e1f"
+  },
+  {
+    "script": "review_merged_panel.py",
+    "source": "scripts\\chapter6\\review_merged_panel.py",
+    "sha256": "64402c9cbc89318e2ca481822fc251d35b648f178c0af8711f487493aae7884b"
+  },
+  {
+    "script": "export_chapter6.py",
+    "source": "scripts\\chapter6\\export_chapter6.py",
+    "sha256": "97e997988dcfde3b0d132a40e5111cf7f88ad1a1324622364b91994621840958"
+  },
+  {
+    "script": "audit_chapter6_streets.py",
+    "source": "scripts\\chapter6\\audit_chapter6_streets.py",
+    "sha256": "27329daa4ce6537dd2b855cfdf568a7ac79d33b68ad831ce1d340b7cbb2a51c8"
+  },
+  {
+    "script": "audit_chapter6_selection.py",
+    "source": "scripts\\chapter6\\audit_chapter6_selection.py",
+    "sha256": "cbb55e129976590d6f24475043809e5a3787cdb467fd1a37511ac9c2c0b25526"
+  },
+  {
+    "script": "audit_chapter6_pairs.py",
+    "source": "scripts\\chapter6\\audit_chapter6_pairs.py",
+    "sha256": "a22c87dad27da3afcec3a25739f0cd4ef695a5859b809f3290e1c040820490a3"
+  },
+  {
+    "script": "audit_chapter6_models.py",
+    "source": "scripts\\chapter6\\audit_chapter6_models.py",
+    "sha256": "e6f7b209f48b08d26469c30fb4a66b6cad007d1ce5b584eb505ea47fb774c5ae"
+  },
+  {
+    "script": "audit_chapter6_comparability.py",
+    "source": "scripts\\chapter6\\audit_chapter6_comparability.py",
+    "sha256": "192f9dfd447ef5e9fe72ee74a2c1ca23fbbdcf67a58953762a8eccfd0bed7d69"
+  },
+  {
+    "script": "freeze_chapter6_inputs.py",
+    "source": "scripts\\chapter6\\freeze_chapter6_inputs.py",
+    "sha256": "3074e135d433d54dbb67386eb6dd8f957a5bef85d327bace3d348494c2451186"
+  },
+  {
+    "script": "plot_summary_charts.py",
+    "source": "scripts\\chapter6\\plot_summary_charts.py",
+    "sha256": "8fef8e83e6ba7024f5ee340596324cb5aa554cdd9c231f507575d375759ab315"
+  },
+  {
+    "script": "plot_city_maps.py",
+    "source": "scripts\\chapter6\\plot_city_maps.py",
+    "sha256": "09c08da2273b534e518ee509e3b4ab6b1a5036ab7becb252ae9528071a07729a"
+  },
+  {
+    "script": "plot_selection_maps.py",
+    "source": "scripts\\chapter6\\plot_selection_maps.py",
+    "sha256": "81e464ac2c1918a83a2287a836e56e2e5de62bfbc3d006f644a1bbbe6cc1b365"
+  },
+  {
+    "script": "plot_case_trajectories.py",
+    "source": "scripts\\chapter6\\plot_case_trajectories.py",
+    "sha256": "cc3ab843e8961602d1e955570b4b9ead02fcbd498a40468ce3b557aa2e136b18"
+  },
+  {
+    "script": "plot_chapter6_verified.py",
+    "source": "scripts\\chapter6\\plot_chapter6_verified.py",
+    "sha256": "7cf3ad5b10f35d22ffac4e11d79531cba209bbff6eaa21ba05b7762bdb585b59"
+  },
+  {
+    "script": "redraw_chapter6_paired.py",
+    "source": "scripts\\chapter6\\redraw_chapter6_paired.py",
+    "sha256": "4058d2829f9664b526a20f0266f64ec2291f51b3360d246ea1863f493615e4b8"
+  },
+  {
+    "script": "compose_chapter6_map_pairs.py",
+    "source": "scripts\\chapter6\\compose_chapter6_map_pairs.py",
+    "sha256": "9863688acc0ab694ceb4f013ad7e965845e1e793b69c3428026dcb6b646e251e"
+  },
+  {
+    "script": "compose_chapter6_diagnosis.py",
+    "source": "scripts\\chapter6\\compose_chapter6_diagnosis.py",
+    "sha256": "8c84116ad6e26f9e8a6e15789db610289dc7658001616f960d414fb5e3178a55"
+  },
+  {
+    "script": "draw_quota_case_panels.py",
+    "source": "scripts\\chapter6\\draw_quota_case_panels.py",
+    "sha256": "a03fcfb7f68b8b4b6f15b5dc6cf806d6e9b1e175f2795f257fb50a7e1b6c59ea"
+  },
+  {
+    "script": "export_case_buffers.py",
+    "source": "scripts\\chapter6\\export_case_buffers.py",
+    "sha256": "7f4b5e261aac335b31ef83c15722f20954fafb6033808ba6412e1ede8d22a7fb"
+  },
+  {
+    "script": "draw_chapter6_mechanisms.py",
+    "source": "scripts\\chapter6\\draw_chapter6_mechanisms.py",
+    "sha256": "f68c09d0073ede31950c5fabde985a97dbb89ace2f559845f5cac48672b3f9e4"
+  },
+  {
+    "script": "verify_quota_case_panels.py",
+    "source": "scripts\\chapter6\\verify_quota_case_panels.py",
+    "sha256": "2b2076e744cfff2791b3907acb9a717119587563d36f17e4c57ca214e8588ffd"
+  }
+]

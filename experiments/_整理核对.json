@@ -1,0 +1,200 @@
+{
+  "正式脚本": 2,
+  "ego历史测试脚本": 18,
+  "原始输出文件复制校验": 83,
+  "批次脚本预览检查": "20/20通过",
+  "Python语法检查": 22,
+  "现有目录外核验文件数": 26576,
+  "现有目录外文件变化": 0,
+  "未启动实验": true,
+  "制图制表脚本": "未收录",
+  "公共引擎适配": "仅项目根定位与输出路径两处，其余与原runner一致",
+  "参数检查": [
+    {
+      "脚本": "ego\\acceptance-final-20261124_PassA_A3_R0-R1-R2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": [
+        "旧配置未记录数量约束模式，请提供--cap-mode fixed8或policy",
+        "旧配置未记录街道名单，请提供--streets准确名单"
+      ]
+    },
+    {
+      "脚本": "ego\\interrupt-check-20261124_PassB_A0-A1-A2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": [
+        "旧配置未记录数量约束模式，请提供--cap-mode fixed8或policy",
+        "旧配置未记录街道名单，请提供--streets准确名单"
+      ]
+    },
+    {
+      "脚本": "ego\\local-acceptance-20261124_PassB_A0-A1-A2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": [
+        "旧配置未记录数量约束模式，请提供--cap-mode fixed8或policy",
+        "旧配置未记录街道名单，请提供--streets准确名单"
+      ]
+    },
+    {
+      "脚本": "ego\\local-five-20261124_PassB_A0-A1-A2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": [
+        "旧配置未记录数量约束模式，请提供--cap-mode fixed8或policy",
+        "旧配置未记录街道名单，请提供--streets准确名单"
+      ]
+    },
+    {
+      "脚本": "ego\\merged-two-streets-20261124_PassB_A0-A1-A2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": [
+        "旧配置未记录数量约束模式，请提供--cap-mode fixed8或policy",
+        "旧配置未记录街道名单，请提供--streets准确名单"
+      ]
+    },
+    {
+      "脚本": "ego\\preflightA-smoke-20261124_PassA_A3_R0-R1-R2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": [
+        "旧配置未记录数量约束模式，请提供--cap-mode fixed8或policy",
+        "旧配置未记录街道名单，请提供--streets准确名单"
+      ]
+    },
+    {
+      "脚本": "ego\\preflightA-smoke-20calls-20261124_PassA_A3_R0-R1-R2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": [
+        "旧配置未记录数量约束模式，请提供--cap-mode fixed8或policy",
+        "旧配置未记录街道名单，请提供--streets准确名单"
+      ]
+    },
+    {
+      "脚本": "ego\\preflightA-smoke-fixedsat-20261124_PassA_A3_R0-R1-R2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": [
+        "旧配置未记录数量约束模式，请提供--cap-mode fixed8或policy",
+        "旧配置未记录街道名单，请提供--streets准确名单"
+      ]
+    },
+    {
+      "脚本": "ego\\preflightA-smoke-rulesafe-20261124_PassA_A3_R0-R1-R2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": [
+        "旧配置未记录数量约束模式，请提供--cap-mode fixed8或policy",
+        "旧配置未记录街道名单，请提供--streets准确名单"
+      ]
+    },
+    {
+      "脚本": "ego\\preflightA-smoke-shortloop-20261124_PassA_A3_R0-R1-R2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": [
+        "旧配置未记录数量约束模式，请提供--cap-mode fixed8或policy",
+        "旧配置未记录街道名单，请提供--streets准确名单"
+      ]
+    },
+    {
+      "脚本": "ego\\preflightB-smoke-20261124_PassB_A0-A1-A2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": [
+        "旧配置未记录数量约束模式，请提供--cap-mode fixed8或policy",
+        "旧配置未记录街道名单，请提供--streets准确名单"
+      ]
+    },
+    {
+      "脚本": "ego\\preflightB-smoke-final-20261124_PassB_A0-A1-A2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": [
+        "旧配置未记录数量约束模式，请提供--cap-mode fixed8或policy",
+        "旧配置未记录街道名单，请提供--streets准确名单"
+      ]
+    },
+    {
+      "脚本": "quota-citywide-20261126_PassA_A3_R0-R1-R2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": []
+    },
+    {
+      "脚本": "quota-citywide-20261126_PassB_A0-A1-A2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": []
+    },
+    {
+      "脚本": "ego\\recovery-process-20261124-v2_PassB_A0-A1-A2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": [
+        "旧配置未记录数量约束模式，请提供--cap-mode fixed8或policy",
+        "旧配置未记录街道名单，请提供--streets准确名单"
+      ]
+    },
+    {
+      "脚本": "ego\\recovery-process-20261124-v3_PassB_A0-A1-A2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": [
+        "旧配置未记录数量约束模式，请提供--cap-mode fixed8或policy"
+      ]
+    },
+    {
+      "脚本": "ego\\verify-final-review-20261124_PassA_A3_R0-R1-R2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": [
+        "旧配置未记录数量约束模式，请提供--cap-mode fixed8或policy",
+        "旧配置未记录街道名单，请提供--streets准确名单"
+      ]
+    },
+    {
+      "脚本": "ego\\wuhan-formal-a-med_PassA_A3_R0-R1-R2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": [
+        "旧配置未记录数量约束模式，请提供--cap-mode fixed8或policy"
+      ]
+    },
+    {
+      "脚本": "ego\\wuhan-formal-a-pilot_PassA_A3_R0-R1-R2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": [
+        "旧配置未记录数量约束模式，请提供--cap-mode fixed8或policy"
+      ]
+    },
+    {
+      "脚本": "ego\\wuhan-formal-v1_PassB_A0-A1-A2.py",
+      "输出路径检查": "通过",
+      "缺少历史配置": [
+        "旧配置未记录数量约束模式，请提供--cap-mode fixed8或policy"
+      ]
+    }
+  ],
+  "LLM实验设计补充": {
+    "正式白名单街道数": 5,
+    "正式白名单任务数": 6,
+    "其余配置任务数": 338,
+    "正式脚本配置未变": true,
+    "预览检查": [
+      {
+        "script": "quota-citywide-20261126_PassA_A3_R0-R1-R2.py",
+        "LLM设计": {
+          "模式": "llm_streets",
+          "白名单任务数": 6,
+          "白名单街道数": 5,
+          "白名单": [
+            "关东街道|小学",
+            "安山街道|基层医疗卫生机构",
+            "慈惠街道|基层医疗卫生机构",
+            "慈惠街道|小学",
+            "武东街道|小学",
+            "沌口街道|小学"
+          ],
+          "说明": "任务数按街道×设施计；配置不代表成功请求次数"
+        }
+      },
+      {
+        "script": "quota-citywide-20261126_PassB_A0-A1-A2.py",
+        "LLM设计": {
+          "模式": "disabled",
+          "白名单任务数": 0,
+          "白名单街道数": 0,
+          "白名单": [],
+          "说明": "任务数按街道×设施计；配置不代表成功请求次数"
+        }
+      }
+    ],
+    "更新内容": "正式README、历史README、正式脚本文档说明和预览显示；未重跑实验或改写结果"
+  }
+}

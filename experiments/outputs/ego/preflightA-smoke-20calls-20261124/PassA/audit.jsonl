@@ -1,0 +1,1 @@
+{"run_id": "preflightA-smoke-20calls-20261124", "street_name": "安山街道", "facility_type": "幼儿园", "error": "AttributeError: 'SimResult' object has no attribute 'saturated_facilities'"}

@@ -1,0 +1,26 @@
+[
+  {
+    "批次": "quota-citywide-20261126",
+    "阶段": "PassA",
+    "原始记录": "experiments\\outputs\\quota-citywide-20261126\\PassA",
+    "设施": [
+      "小学",
+      "基层医疗卫生机构"
+    ],
+    "街道数": 172,
+    "计划任务数": 344,
+    "manifest_SHA256": "9e62b0a89b2d784e044906a295fd1867e723c552f40ca5be94c180d66031a6c3"
+  },
+  {
+    "批次": "quota-citywide-20261126",
+    "阶段": "PassB",
+    "原始记录": "experiments\\outputs\\quota-citywide-20261126\\PassB",
+    "设施": [
+      "小学",
+      "基层医疗卫生机构"
+    ],
+    "街道数": 172,
+    "计划任务数": 344,
+    "manifest_SHA256": "cd05ad8003b8fd44f19754914adb55d5d36acd76373f7620066a7b9e872d4a71"
+  }
+]

@@ -1,0 +1,320 @@
+{
+  "01_市级筛选_A0-A1-A2": {
+    "source": "select_citywide.py",
+    "kind": "select",
+    "batch_inputs": [
+      "quota-citywide-20261126/PassB: A0,A1,A2"
+    ],
+    "inputs": [
+      "PassB/results.jsonl、manifest.json；规则规模及间距配置"
+    ],
+    "outputs": "data/_work/编号/outputs/experiments/编号/citywide-selection-A0/A1/A2-设施.json及选择器汇总CSV",
+    "database": false,
+    "phase": "B",
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "02_市级筛选_A3": {
+    "source": "select_citywide.py",
+    "kind": "select",
+    "batch_inputs": [
+      "quota-citywide-20261126/PassA: A3与适用轮次"
+    ],
+    "inputs": [
+      "PassA/results.jsonl中的final_selection记录、manifest.json"
+    ],
+    "outputs": "citywide-selection-A3-设施.json；市级入选、落选、边际覆盖和原因",
+    "database": false,
+    "phase": "A",
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "03_全市统一路网复评": {
+    "source": "review_merged_panel.py",
+    "kind": "review",
+    "batch_inputs": [
+      "quota-citywide-20261126/PassB: A0,A1,A2",
+      "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+    ],
+    "inputs": [
+      "01/02生成的八份市级selection JSON；两阶段manifest；数据库全市人口、现状供给、路网及容量配置"
+    ],
+    "outputs": "merged-review-A0/A1/A2/A3.json：全市现状与新增方案覆盖、基尼、有效覆盖和溢出等",
+    "database": true,
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "04_小学图表导出": {
+    "source": "export_chapter6.py",
+    "kind": "export",
+    "batch_inputs": [
+      "quota-citywide-20261126/PassB: A0,A1,A2",
+      "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+    ],
+    "inputs": [
+      "PassA/PassB的manifest、status、results及PassA审计；市级复评；诊断快照或数据库现算；边界、供给和人口"
+    ],
+    "outputs": "小学table_*.csv；fig_6-1至6-9及map_*：供需、任务状态、四维诊断、布局、配对差、单案例和机制图",
+    "database": true,
+    "facility": "小学",
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "05_基层医疗图表导出": {
+    "source": "export_chapter6.py",
+    "kind": "export",
+    "batch_inputs": [
+      "quota-citywide-20261126/PassB: A0,A1,A2",
+      "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+    ],
+    "inputs": [
+      "同04，设施切换基层医疗；默认案例粮道街街道"
+    ],
+    "outputs": "基层医疗table_*.csv及fig_*.png、map_*；机器内部编号不等于报告编号",
+    "database": true,
+    "facility": "基层医疗卫生机构",
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "06_街道任务与规模底表": {
+    "source": "audit_chapter6_streets.py",
+    "kind": "plain",
+    "batch_inputs": [
+      "quota-citywide-20261126/PassB: A0,A1,A2",
+      "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+    ],
+    "inputs": [
+      "PassB A2结果、PassA审计、两设施diagnosis_recomputed.json"
+    ],
+    "outputs": "street_reconciliation.csv：街道任务、规模上限与审计对账",
+    "database": false,
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "07_市级数量和点集对账": {
+    "source": "audit_chapter6_selection.py",
+    "kind": "plain",
+    "batch_inputs": [
+      "quota-citywide-20261126/PassB: A0,A1,A2",
+      "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+    ],
+    "inputs": [
+      "八份citywide-selection JSON与四份merged-review JSON"
+    ],
+    "outputs": "selection_reconciliation.csv：各组输入、入选、落选原因、复评点数、数量平衡及点集一致",
+    "database": false,
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "08_配对统计与点位流转底表": {
+    "source": "audit_chapter6_pairs.py",
+    "kind": "plain",
+    "batch_inputs": [
+      "quota-citywide-20261126/PassB: A0,A1,A2",
+      "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+    ],
+    "inputs": [
+      "两阶段results.jsonl；A2、A3_R0、A3终选和R1/R2点集"
+    ],
+    "outputs": "paired_recheck.csv、point_transitions.csv：配对检验及各街道保留/新增/移除点数",
+    "database": false,
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "09_LLM配置与提案审计表": {
+    "source": "audit_chapter6_models.py",
+    "kind": "plain",
+    "batch_inputs": [
+      "quota-citywide-20261126/PassA: A3与适用轮次"
+    ],
+    "inputs": [
+      "PassA的manifest、status、audit，六项LLM白名单"
+    ],
+    "outputs": "model_task_evidence.csv：五街道六任务的配置、过程记录及采纳标识，不等于成功请求日志",
+    "database": false,
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "10_对照可比性核验表": {
+    "source": "audit_chapter6_comparability.py",
+    "kind": "plain",
+    "batch_inputs": [
+      "quota-citywide-20261126/PassB: A0,A1,A2",
+      "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+    ],
+    "inputs": [
+      "PassB A2、PassA R0及审计"
+    ],
+    "outputs": "comparability.csv：候选池数量、上限、计算口径；不能由数量相同证明候选身份一致",
+    "database": false,
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "11_市级和轮次汇总图": {
+    "source": "plot_summary_charts.py",
+    "kind": "runid",
+    "batch_inputs": [
+      "quota-citywide-20261126/PassB: A0,A1,A2",
+      "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+    ],
+    "inputs": [
+      "PassB/status；PassA审计与results；四组merged-review与A3市级selection"
+    ],
+    "outputs": "summary_status、summary_arms、summary_ks、summary_sankey_设施、summary_reject_A3_设施.png",
+    "database": false,
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "12_全市拟建点位地图": {
+    "source": "plot_city_maps.py",
+    "kind": "runid",
+    "batch_inputs": [
+      "quota-citywide-20261126/PassB: A0,A1,A2",
+      "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+    ],
+    "inputs": [
+      "merged-review-A0至A3.json的new_points；数据库街道和现状设施"
+    ],
+    "outputs": "city_layout_A0至A3_设施.png：市级方案点位与现状设施分布",
+    "database": true,
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "13_市级入选落选地图": {
+    "source": "plot_selection_maps.py",
+    "kind": "runid",
+    "batch_inputs": [
+      "quota-citywide-20261126/PassB: A0,A1,A2",
+      "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+    ],
+    "inputs": [
+      "citywide-selection-A2/A3-设施.json；数据库街道边界"
+    ],
+    "outputs": "selection_map_A2/A3_设施.png：入选/落选点与边际人口",
+    "database": true,
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "14_典型街道四联图": {
+    "source": "draw_quota_case_panels.py",
+    "kind": "plain",
+    "batch_inputs": [
+      "quota-citywide-20261126/PassB: A0,A1,A2",
+      "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+    ],
+    "inputs": [
+      "PassA/PassB逐轮结果和审计；A3市级selection；数据库街道、人口、供给；可选天地图服务端密钥"
+    ],
+    "outputs": "关东/慈惠/沌口/武东/安山小学、安山/慈惠医疗共7项案例的A2/R0/R1/R2四联图，points.csv、supply.csv、map_config.json；原脚本任务列表不含粮道街",
+    "database": true,
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "15_单街道点位轨迹图": {
+    "source": "plot_case_trajectories.py",
+    "kind": "trajectory",
+    "batch_inputs": [
+      "quota-citywide-20261126/PassA: A3与适用轮次"
+    ],
+    "inputs": [
+      "PassA/results.jsonl按--case和--facility筛选；数据库边界/供给；可选天地图"
+    ],
+    "outputs": "case_街道_设施_trajectory*.png：R0/R1/R2和终选点位变化；可用于粮道街医疗",
+    "database": true,
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "16_配对差分布重绘": {
+    "source": "redraw_chapter6_paired.py",
+    "kind": "plain",
+    "batch_inputs": [
+      "quota-citywide-20261126/PassB: A0,A1,A2",
+      "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+    ],
+    "inputs": [
+      "两设施table_6-9.csv（配对指标汇总），不是原始results直接成图"
+    ],
+    "outputs": "两设施fig_6-5.png：覆盖、基尼、重点群体、出行、半径外占比、点数的中位差及四分位区间",
+    "database": false,
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "17_任务规模与轮次统计图": {
+    "source": "plot_chapter6_verified.py",
+    "kind": "plain",
+    "batch_inputs": [
+      "quota-citywide-20261126/PassB: A0,A1,A2",
+      "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+    ],
+    "inputs": [
+      "street_reconciliation.csv、point_transitions.csv；原脚本F09固定绘制7项间距冲突与8项零边际"
+    ],
+    "outputs": "F05_status、F06_ks、F12_rounds、F09_rejection.png；F09是固定正式批次数值，仅允许原正式编号",
+    "database": false,
+    "reference_only": true,
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "18_实验与规则路径示意图": {
+    "source": "draw_chapter6_mechanisms.py",
+    "kind": "plain",
+    "batch_inputs": [
+      "研究流程文字，无定量批次消费；统一入口仍准备正式两阶段"
+    ],
+    "inputs": [
+      "脚本中的研究流程文字，不读取实验指标"
+    ],
+    "outputs": "F01_experiment、F02_rules.png：总体流程、规则进入诊断与优化路径",
+    "database": false,
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "19_四维诊断组图": {
+    "source": "compose_chapter6_diagnosis.py",
+    "kind": "plain",
+    "batch_inputs": [
+      "quota-citywide-20261126派生图件或案例配置；详见inputs字段"
+    ],
+    "inputs": [
+      "两设施map_city_bottomline/scale/access/quality.png"
+    ],
+    "outputs": "F07_primary、F07_medical.png：已有四幅地图的拼接，不重新计算诊断",
+    "database": false,
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "20_全市地图对照组图": {
+    "source": "compose_chapter6_map_pairs.py",
+    "kind": "plain",
+    "batch_inputs": [
+      "quota-citywide-20261126派生图件或案例配置；详见inputs字段"
+    ],
+    "inputs": [
+      "两设施map_city_status；city_layout_A3；selection_map_A3"
+    ],
+    "outputs": "paired_status、paired_city_layout、paired_city_selection.png：小学/医疗左右对照",
+    "database": false,
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "21_案例缓冲区图层导出": {
+    "source": "export_case_buffers.py",
+    "kind": "plain",
+    "batch_inputs": [
+      "quota-citywide-20261126派生图件或案例配置；详见inputs字段"
+    ],
+    "inputs": [
+      "14生成的案例map_config.json；数据库街道边界"
+    ],
+    "outputs": "buffers.geojson：街道界、规则半径几何外扩、供给查询外扩；不是步行服务区",
+    "database": true,
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "22_输入文件指纹与清单": {
+    "source": "freeze_chapter6_inputs.py",
+    "kind": "plain",
+    "batch_inputs": [
+      "quota-citywide-20261126/PassB: A0,A1,A2",
+      "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+    ],
+    "inputs": [
+      "两阶段原始运行文件及其参数；只登记文件，不冻结数据库"
+    ],
+    "outputs": "input_inventory.json：参数、完成状态、任务数与文件指纹；不冻结数据库，保留data工作区，不属于论文图表",
+    "database": false,
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  },
+  "23_典型案例图核验": {
+    "source": "verify_quota_case_panels.py",
+    "kind": "plain",
+    "batch_inputs": [
+      "quota-citywide-20261126派生图件或案例配置；详见inputs字段"
+    ],
+    "inputs": [
+      "14的points.csv、map_config与原始轮次、市级selection"
+    ],
+    "outputs": "检查信息；核验输出以脚本实际记录为准，不生成新的地图",
+    "database": false,
+    "输出格式说明": "仅保留PNG等非PDF图件；原源脚本可能临时生成PDF，由统一入口在工作区清理"
+  }
+}

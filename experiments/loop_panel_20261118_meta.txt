@@ -1,3 +1,0 @@
-panel 36 combos
-per type: {'中学': 12, '基层医疗卫生机构': 6, '小学': 9, '幼儿园': 9}
-anchor caidian zhongxue in panel: True

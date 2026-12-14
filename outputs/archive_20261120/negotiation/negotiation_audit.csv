@@ -1,4 +1,0 @@
-﻿street_name,facility_type,round,action,converged,min_coverage,max_gini,min_vulnerable,tension_coverage,tension_gini,tension_vulnerable
-舒安街道,小学,1,concede,False,0.4275,0.4725,0.3515,0.188778,0.378553,0.112778
-舒安街道,小学,2,concede,False,0.419484,0.478406,0.344909,0.180762,0.372647,0.106187
-舒安街道,小学,3,concede,False,0.41247,0.483574,0.339142,0.173748,0.367479,0.10042

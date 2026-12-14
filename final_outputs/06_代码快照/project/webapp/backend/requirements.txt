@@ -1,0 +1,6 @@
+# webapp 后端依赖（复用项目主 Python 环境；synplan 自身依赖见根环境）
+fastapi>=0.110
+uvicorn[standard]>=0.29
+bcrypt>=4.1
+PyJWT>=2.8
+pydantic>=2.6

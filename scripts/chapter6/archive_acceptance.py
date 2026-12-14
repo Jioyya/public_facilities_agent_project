@@ -118,8 +118,8 @@ def main():
                 rid = blip.get('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed')
                 if rid:
                     pending_images.append((idx, rid))
-            fm = re.match(r'^图\s*6\s*[-－—]\s*(\d+)', t)
-            tm = re.match(r'^表\s*6\s*[-－—]\s*(\d+)', t)
+            fm = re.match(r'^图\s*6\s*[-－—]\s*(\d+)', t) if p.style.name == 'Caption' else None
+            tm = re.match(r'^表\s*6\s*[-－—]\s*(\d+)', t) if p.style.name == 'Caption' else None
             if fm:
                 number = int(fm.group(1))
                 for n, (image_idx, rid) in enumerate(pending_images, 1):
@@ -193,12 +193,12 @@ def main():
     for c in compile_checks:
         if c['语法检查'] != '通过':
             issues.append(c['脚本'] + c['语法检查'])
-    issues.append('scripts/README.md列出的report_builders和ppt_briefing目前不存在；pipeline/build_final_ablation_design.py仍引用ppt_briefing脚本。已按现状归档，不承诺这些入口可直接运行。')
+    issues.append('scripts/README.md的目录表尚未同步当前runners名称，且列出的report_builders和ppt_briefing目前不存在；runners/build_final_ablation_design.py仍引用ppt_briefing脚本。已按现状归档，不承诺这些入口可直接运行。')
     issues.append('当前代码为2026-12-14整理后快照，并非已证实的2026-11-26运行时版本；语法检查通过不等于环境、数据库与完整实验可复现。')
     issues.append('旧backup_chapter6_final_outputs.ps1仍使用重组前scripts平铺路径，不应作为本次归档入口；请使用scripts/chapter6/archive_acceptance.py。')
     issues.append('小学品质展示与原批诊断口径不同：最终报告图6-8展示均衡缺口，原批品质严重记录保留；本次仅归档，没有修改诊断或重跑求解。')
     try:
-        cmd = ['git', '-c', f'safe.directory={ROOT.as_posix()}', '-c', 'core.excludesFile=NUL', '-C', str(ROOT)]
+        cmd = ['git', '-c', f'safe.directory={ROOT.as_posix()}', '-C', str(ROOT)]
         for args, name in [(['rev-parse', 'HEAD'], 'Git_HEAD.txt'), (['status', '--short', '--untracked-files=normal'], 'Git_工作区状态.txt')]:
             run = subprocess.run(cmd + args, capture_output=True, encoding='utf-8', errors='replace')
             save('00_来源与版本/' + name, run.stdout + run.stderr)

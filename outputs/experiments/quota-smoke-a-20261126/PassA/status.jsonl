@@ -1,4 +1,0 @@
-{"run_id": "quota-smoke-a-20261126", "street_name": "安山街道", "facility_type": "小学", "completed": true, "stage_status": {"diagnosis": "ok", "optimization": "not_applicable", "loop": "ok"}, "elapsed_s": 2.8}
-{"run_id": "quota-smoke-a-20261126", "street_name": "安山街道", "facility_type": "基层医疗卫生机构", "completed": true, "stage_status": {"diagnosis": "ok", "optimization": "not_applicable", "loop": "ok"}, "elapsed_s": 4.73}
-{"run_id": "quota-smoke-a-20261126", "street_name": "慈惠街道", "facility_type": "小学", "completed": true, "stage_status": {"diagnosis": "ok", "optimization": "not_applicable", "loop": "ok"}, "elapsed_s": 5.6}
-{"run_id": "quota-smoke-a-20261126", "street_name": "慈惠街道", "facility_type": "基层医疗卫生机构", "completed": true, "stage_status": {"diagnosis": "ok", "optimization": "not_applicable", "loop": "ok"}, "elapsed_s": 6.35}
