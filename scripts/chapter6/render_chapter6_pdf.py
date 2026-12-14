@@ -3,7 +3,7 @@ from pathlib import Path
 import pymupdf
 from PIL import Image, ImageDraw
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 out=ROOT/'outputs/第六章_限额实验修订工作稿/render3'
 pdf=next(out.glob('*.pdf'))
 doc=pymupdf.open(pdf)

@@ -4,7 +4,7 @@ from pptx import Presentation
 from pptx.util import Inches
 from pptx.oxml.ns import qn
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 g=runpy.run_path(str(Path(__file__).with_name('build_project_briefing_7slides.py')))
 P=g['P']; base=g['base']; text=g['text']; table=g['table']; band=g['band']; rect=g['rect']; notes=g['notes']; line=g['line']
 N=g['N']; M=g['M']; PALE=g['PALE']

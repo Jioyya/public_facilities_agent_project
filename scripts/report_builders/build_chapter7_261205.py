@@ -4,7 +4,7 @@ from docx import Document
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[2]
 doc = Document(root / "261205【研究报告】修改（加附件）.docx")
 body = doc._element.body
 active = False

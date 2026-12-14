@@ -5,7 +5,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'outputs' / 'chapter6_freeze'
 RUNS = [(f'{label}{phase}', f'outputs/experiments/quota-citywide-20261126/Pass{phase}', facility)
         for phase in ('A', 'B')

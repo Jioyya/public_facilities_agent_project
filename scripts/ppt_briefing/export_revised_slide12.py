@@ -2,7 +2,7 @@ from pathlib import Path
 from pptx import Presentation
 from pptx.util import Inches,Pt
 from pptx.dml.color import RGBColor
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 src=ROOT/'report'/'项目技术与实验_内容核对修订版'/'政策规则与多智能体空间优化_内容核对修订版.pptx'
 p=Presentation(src)
 keep=p.slides._sldIdLst[11]

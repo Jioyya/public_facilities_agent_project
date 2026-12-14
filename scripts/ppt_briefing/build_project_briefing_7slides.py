@@ -6,7 +6,7 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
 from PIL import Image
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'report'/'多智能体技术与实验_七页学术汇报'
 OUT.mkdir(exist_ok=True)
 REF=Path(r'E:\py_dataprocess\medical\trade_off\patent_application\output\20261120_专利五页汇报\政策规则提取专利_五页学术汇报.pptx')

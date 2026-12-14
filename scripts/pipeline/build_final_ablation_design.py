@@ -2,9 +2,9 @@ from pathlib import Path
 from pptx.util import Inches,Pt
 from pptx.enum.text import PP_ALIGN
 
-ROOT=Path(__file__).resolve().parents[1]
-helper=Path(__file__).with_name('build_project_briefing_7slides.py').read_text(encoding='utf-8').split('\ns=base(1,',1)[0]
-g={'__file__':str(Path(__file__).with_name('build_project_briefing_7slides.py'))}
+ROOT=Path(__file__).resolve().parents[2]
+helper=Path(__file__).with_name('ppt_briefing/build_project_briefing_7slides.py').read_text(encoding='utf-8').split('\ns=base(1,',1)[0]
+g={'__file__':str(Path(__file__).with_name('ppt_briefing/build_project_briefing_7slides.py'))}
 exec(compile(helper,'presentation_helpers','exec'),g)
 P=g['P'];base,text,table,band,rect,line,notes=[g[k] for k in ['base','text','table','band','rect','line','notes']]
 N,M,BLUE=g['N'],g['M'],g['BLUE']

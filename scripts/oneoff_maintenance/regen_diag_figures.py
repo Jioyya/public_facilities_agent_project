@@ -1,6 +1,6 @@
 """重出诊断类图件（fig01×4 / fig05 / fig09 / fig10 / fig11）——正式跑批数据。
 
-用法：python scripts/regen_diag_figures.py [--diag-dir <run>/diagnosis] [--out <dir>]
+用法：python scripts/oneoff_maintenance/regen_diag_figures.py [--diag-dir <run>/diagnosis] [--out <dir>]
 产物默认写入 config.OUTPUT_DIR/figures，随后复制到成果包 03 分册。
 只读 DB 边界 + 只读 CSV，不写任何库表。
 """
@@ -11,7 +11,7 @@ import shutil
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 TYPES = ["幼儿园", "小学", "中学", "基层医疗卫生机构"]
 

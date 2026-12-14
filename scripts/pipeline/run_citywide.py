@@ -20,10 +20,10 @@
 全市首跑（172×4 诊断 + 172×4 优化）约 8-12 h，缓存命中后复跑 <1 h。
 
 用法：
-  python scripts/run_citywide.py --dry-run
-  python scripts/run_citywide.py --limit 3 --types 幼儿园,小学,中学,基层医疗卫生机构
-  python scripts/run_citywide.py --stages diagnose,optimize
-  python scripts/run_citywide.py --require-network --stages diagnose,optimize,simulate
+  python scripts/pipeline/run_citywide.py --dry-run
+  python scripts/pipeline/run_citywide.py --limit 3 --types 幼儿园,小学,中学,基层医疗卫生机构
+  python scripts/pipeline/run_citywide.py --stages diagnose,optimize
+  python scripts/pipeline/run_citywide.py --require-network --stages diagnose,optimize,simulate
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ import time
 import traceback
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from synplan import config
 

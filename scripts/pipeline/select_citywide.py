@@ -1,7 +1,7 @@
 """市级限额择优 runner：读 phase B 各臂 results.jsonl → 市级 20 点终选清单。
 
 用法：
-  python scripts/select_citywide.py outputs/experiments/<run_id> \
+  python scripts/pipeline/select_citywide.py outputs/experiments/<run_id> \
       [--quota 20] [--min-sep-m 500] [--arms A0 A1 A2]
 输出：run_dir/citywide-selection-<arm>.json + citywide-selection-summary.csv
 """
@@ -13,7 +13,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from synplan import config
 from synplan.optimization.citywide_selector import select_citywide

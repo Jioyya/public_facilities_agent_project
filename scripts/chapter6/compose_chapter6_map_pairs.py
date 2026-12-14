@@ -5,7 +5,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.image as mpimg
 from matplotlib.font_manager import FontProperties
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'outputs/chapter6_freeze/figures'; OUT.mkdir(parents=True,exist_ok=True)
 EXP=ROOT/'outputs/experiments/quota-citywide-20261126/figures'
 PRI=ROOT/'outputs/chapter6_quota/primary'; MED=ROOT/'outputs/chapter6_quota/medical'

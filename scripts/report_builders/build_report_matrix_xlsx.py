@@ -1,6 +1,6 @@
 """生成《项目书要求与报告承接矩阵.xlsx》。
 
-用法：python project/scripts/build_report_matrix_xlsx.py
+用法：python project/scripts/report_builders/build_report_matrix_xlsx.py
 输出：project/report/项目书要求与报告承接矩阵.xlsx
 """
 from __future__ import annotations
@@ -11,7 +11,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
-PROJECT = Path(__file__).resolve().parents[1]
+PROJECT = Path(__file__).resolve().parents[2]
 DST = PROJECT / "report" / "项目书要求与报告承接矩阵.xlsx"
 
 NAVY = "1F3864"

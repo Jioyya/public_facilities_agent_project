@@ -1,6 +1,6 @@
 """结题报告 Markdown → Word 转换（python-docx，无 pandoc 依赖）。
 
-用法：python scripts/md_to_docx.py [in.md] [out.docx]
+用法：python scripts/report_builders/md_to_docx.py [in.md] [out.docx]
 缺省转换 report/结题研究报告.md → report/结题研究报告.docx
 支持：标题层级、段落、**粗体**/`代码`行内、无序/有序列表、管道表格、图片、分隔线。
 """
@@ -16,7 +16,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
-PROJECT = Path(__file__).resolve().parents[1]
+PROJECT = Path(__file__).resolve().parents[2]
 
 BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
 CODE_RE = re.compile(r"`([^`]+)`")

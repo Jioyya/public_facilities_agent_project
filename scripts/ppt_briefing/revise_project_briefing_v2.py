@@ -3,7 +3,7 @@ import runpy, json
 from pptx import Presentation
 from pptx.util import Inches, Pt
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 h=runpy.run_path(str(Path(__file__).with_name('build_project_briefing_7slides.py')))
 old=ROOT/'report'/'项目技术与实验_合并扩展汇报'/'政策规则与多智能体空间优化_合并扩展学术汇报.pptx'
 p=Presentation(old)

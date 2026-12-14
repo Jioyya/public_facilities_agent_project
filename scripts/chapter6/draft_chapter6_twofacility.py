@@ -3,7 +3,7 @@ import csv
 from docx import Document
 from docx.shared import Pt, Cm
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[2]
 out = root / 'outputs/chapter6_twofacility'
 source = (root / 'outputs/chapter6_primary_revised/第六章_武汉市小学应用验证.md').read_text(encoding='utf8')
 source = source.replace('本章以武汉市小学为完整验证对象。实验包括街道现状诊断、四种方法的拟建方案对照，以及跨街道服务网络的合并复评。安山街道案例进一步追踪规则、协商及主体反馈如何改变候选点。医疗小节保留在本章结构中，跨类型效果比较随相同口径的证据补入。', '本章以武汉市小学和基层医疗卫生机构为验证对象，采用街道诊断、方法对照、主体反馈和市域统一网络复评，检验前述技术方法在不同服务对象下的应用。典型案例追踪规则、协商与反馈对方案的作用。')

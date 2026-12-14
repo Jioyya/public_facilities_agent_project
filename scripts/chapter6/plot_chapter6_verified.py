@@ -5,7 +5,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 BASE=ROOT/'outputs/chapter6_freeze'; OUT=BASE/'figures'; OUT.mkdir(parents=True,exist_ok=True)
 plt.rcParams.update({'font.sans-serif':['SimSun','Microsoft YaHei'],'axes.unicode_minus':False,'pdf.fonttype':42})
 def save(fig,name):

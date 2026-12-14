@@ -4,7 +4,7 @@ from docx import Document
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "261205【研究报告】修改（加附件）.docx"
 OUTPUT = ROOT / "附件二_公共服务设施智能化评估与空间优化技术方法_261205.docx"
 doc = Document(SOURCE)

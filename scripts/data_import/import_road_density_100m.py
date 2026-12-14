@@ -10,7 +10,7 @@
 - SRID 990001（Albers China），100m×100m 眼，单波段；
 - 替换 street_isf.road_int_density_per_km2（街道内眼均值，眼中心归属）。
 
-用法：python -I scripts/import_road_density_100m.py
+用法：python -I scripts/data_import/import_road_density_100m.py
 """
 from __future__ import annotations
 
@@ -99,7 +99,7 @@ def main() -> None:
     client = PostGISClient()
     reg = client.query_one("SELECT proj4text FROM spatial_ref_sys WHERE srid=%s", [SRID])
     if not (reg and reg["proj4text"]):
-        raise RuntimeError("SRID 990001 未注册——请先运行 scripts/import_dem_30m.py")
+        raise RuntimeError("SRID 990001 未注册——请先运行 scripts/data_import/import_dem_30m.py")
     srs = f"EPSG:{SRID}"
 
     junctions = junction_points(client)

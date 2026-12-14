@@ -4,7 +4,7 @@
 - status: active（在库）| removed（已删除/改名，留档）；
 - 后续新数据集入库时在此补一行（或纳入对应 import 脚本）。
 
-用法：python -I scripts/create_source_record.py
+用法：python -I scripts/data_import/create_source_record.py
 """
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ ROWS = [
      "2026-11-10 由 data_facilities 改名；bed_count/staff_count 为供给容量口径"),
     ("data_facilities_edu", "教育设施台账（高德+百度）", "facility", "shp",
      "data/poi/education/wuhan_education.shp（高德/百度 POI，含 edu_code/edu_manage 办学属性）",
-     "v2", "点位", "EPSG:4326", 22877, "scripts/import_edu_shp.py", "active",
+     "v2", "点位", "EPSG:4326", 22877, "scripts/data_import/import_edu_shp.py", "active",
      "输入 24227 点，界外丢弃 6、poiid 去重 1344、入库 22877；分类：type_lev_2 显式类别>名称推断>unknown 人工清单；"
      "注意该 shp 的 wgs84_lon/wgs84_lag 列互换（lon 列存纬度），以 geometry 坐标为准；旧版 POI_wuhan_education.shp 及 osm 试跑批次已弃用"),
     ("data_poi", "OSM POI 因子表", "poi", "osm",
@@ -56,15 +56,15 @@ ROWS = [
      "非设施台账；选址空间因子（到 transit/market/education/catering 最近距离）与教育 poi_anchor 候选锚点"),
     ("pop_age", "人口分年龄段栅格", "population", "tif",
      "data/pop/chn_t_00..90_2025_CN_100m_R2025A_v1.tif（20 个年龄段）",
-     "R2025A 2025", "3\"≈100m", "EPSG:4326", None, "scripts/import_pop_age.py", "active",
+     "R2025A 2025", "3\"≈100m", "EPSG:4326", None, "scripts/data_import/import_pop_age.py", "active",
      "20 波段（00=0岁,01=1-4,05=5-9,…,85=85-89,90=90+），波段目录 data.pop_age_bands；不预设年龄分组，诊断时按设施类型选段（幼儿园→01、小学→05 等）；武汉界内（像素中心归属），界外 nodata；全龄合计 12,605,252 与性别总量精确一致"),
     ("pop_all", "人口总栅格", "population", "tif",
      "data/pop/chn_T_F + chn_T_M 逐像素求和",
-     "R2025A 2025", "3\"≈100m", "EPSG:4326", None, "scripts/import_pop_age.py", "active",
+     "R2025A 2025", "3\"≈100m", "EPSG:4326", None, "scripts/data_import/import_pop_age.py", "active",
      "单波段总人口 12,605,252（与 pop_age 全龄合计精确一致）；与 pop_age 同网格"),
     ("pop_age_bands", "pop_age 波段目录", "catalog", "derived",
-     "scripts/import_pop_age.py 生成", "v3", "20 行", None, 20,
-     "scripts/import_pop_age.py", "active",
+     "scripts/data_import/import_pop_age.py 生成", "v3", "20 行", None, 20,
+     "scripts/data_import/import_pop_age.py", "active",
      "band_no/band_code/age_lo/age_hi（[lo,hi) 半开区间）/note"),
     ("data_landuse_raster_tiled", "地表覆盖栅格 9 类", "environment", "tif",
      "外部地表覆盖产品（ESA WorldCover 风格 9 类）重采样 100m（冻结包管线 2026-09-23）",
@@ -75,11 +75,11 @@ ROWS = [
      "1农田 2森林 3灌木 4草原 5水体 6冰雪 7裸地 8不透水面 9湿地"),
     ("dem_slope_tiled", "坡度栅格 30m", "environment", "tif",
      "data/dem/dem_wuhan_30m.tif（全国 30m 高程裁剪，湖北省_全国高程数据30.tif）",
-     "v2_30m", "30m", "SRID 990001 (Albers China)", None, "scripts/import_dem_30m.py", "active",
+     "v2_30m", "30m", "SRID 990001 (Albers China)", None, "scripts/data_import/import_dem_30m.py", "active",
      "band1=坡度(°,Horn) band2/3=480m 区块 p95/max band4=有效像素数；替换旧 Copernicus GLO-30 480m 版；street_isf 坡度列同步刷新"),
     ("road_intersection_density_tiled", "路网交叉口密度栅格 100m", "environment", "derived",
      "cache/osm/hubei-latest.osm.pbf 拓扑（unary_union 节点化，交叉口=≥3 路段交汇）",
-     "v2_100m", "100m", "SRID 990001 (Albers China)", None, "scripts/import_road_density_100m.py", "active",
+     "v2_100m", "100m", "SRID 990001 (Albers China)", None, "scripts/data_import/import_road_density_100m.py", "active",
      "单位个/km²；替换旧 500m 版；street_isf 道路密度列同步刷新"),
     ("street_isf", "街道形态指标（派生）", "derived", "derived",
      "由 landuse（ISF）+ dem_slope + road_intersection_density 按街道聚合",
@@ -104,8 +104,8 @@ ROWS = [
      "同 data_facilities_health", "v1", "点位", "EPSG:4326", 17050, None, "removed",
      "2026-11-10 改名为 data_facilities_health，历史留档"),
     ("source_record", "数据来源登记表（本表）", "catalog", "registry",
-     "scripts/create_source_record.py 全量重登记（TRUNCATE 幂等）", "v1",
-     "17 行", None, 17, "scripts/create_source_record.py", "active",
+     "scripts/data_import/create_source_record.py 全量重登记（TRUNCATE 幂等）", "v1",
+     "17 行", None, 17, "scripts/data_import/create_source_record.py", "active",
      "data schema 全部数据集的来源/版本/分辨率/状态权威清单；新数据集入库时补一行"),
 ]
 

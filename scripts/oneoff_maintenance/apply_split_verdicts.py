@@ -15,7 +15,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 EXPECTED = [
     "蔡甸区高庙中学", "蔡甸区五公中学", "汉阳一中", "黄陵中学",

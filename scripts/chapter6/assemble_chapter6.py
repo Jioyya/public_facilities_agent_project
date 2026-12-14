@@ -13,7 +13,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / '验收章节合编/项目技术报告_完整文稿_修订版.docx'
 DATA = ROOT / 'outputs/chapter6_twofacility'
 TARGET = BASE.with_name('项目技术报告_完整文稿_第六章图文合编.docx')

@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Circle, Polygon, Rectangle
 from matplotlib.font_manager import FontProperties
 
-OUT=Path(__file__).resolve().parents[1]/'report'/'技术路线图组_20261120'
+OUT=Path(__file__).resolve().parents[2]/'report'/'技术路线图组_20261120'
 OUT.mkdir(exist_ok=True)
 F=FontProperties(fname=r'C:\Windows\Fonts\msyh.ttc')
 FB=FontProperties(fname=r'C:\Windows\Fonts\msyhbd.ttc')

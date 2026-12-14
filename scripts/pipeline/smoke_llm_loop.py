@@ -10,7 +10,7 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 COMBOS = [("蔡店街道", "中学"), ("龙泉街道", "基层医疗卫生机构")]
 PANEL = "experiments/radius_panel_20261118.csv"

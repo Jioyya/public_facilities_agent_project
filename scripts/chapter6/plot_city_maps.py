@@ -1,6 +1,6 @@
 """Publication-style Wuhan layout maps from merged-review-<arm>.json（按设施类型分图）。
 
-Run from project/: python scripts/plot_city_maps.py --run-id quota-citywide-20261126
+Run from project/: python scripts/chapter6/plot_city_maps.py --run-id quota-citywide-20261126
 Exports PNG and PDF to outputs/experiments/<run-id>/figures/.
 """
 from __future__ import annotations
@@ -18,7 +18,7 @@ from matplotlib.font_manager import FontProperties
 from matplotlib.patches import Patch
 from pyproj import Transformer
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from synplan.reporting.cartography import (MAP_CRS, INK, BOUNDARY, INNER, LAND,
     add_north_arrow, add_scale_bar, cn_font, map_extent, plot_outer_exteriors,
     set_map_fonts)

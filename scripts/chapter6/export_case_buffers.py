@@ -3,10 +3,10 @@ import json
 import sys
 from pathlib import Path
 import geopandas as gpd
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from synplan.db.postgis_client import PostGISClient
 from synplan.reporting.cartography import MAP_CRS
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'outputs/第六章_限额实验修订工作稿/典型街道四联图'
 with PostGISClient() as client:
     for folder in sorted(x for x in OUT.iterdir() if x.is_dir()):

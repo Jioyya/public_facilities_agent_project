@@ -1,7 +1,7 @@
 """构建《项目报告撰写框架与大纲》Word 版。
 
 用法：
-    python project/scripts/build_report_outline_docx.py
+    python project/scripts/report_builders/build_report_outline_docx.py
 
 读取 project/report/项目报告撰写框架与大纲.md，输出同名 .docx。
 支持：封面、文档信息、自动目录域、标题层级、正文首行缩进、项目符号、
@@ -23,7 +23,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
-PROJECT = Path(__file__).resolve().parents[1]
+PROJECT = Path(__file__).resolve().parents[2]
 SRC = PROJECT / "report" / "项目报告撰写框架与大纲.md"
 DST = PROJECT / "report" / "项目报告撰写框架与大纲.docx"
 

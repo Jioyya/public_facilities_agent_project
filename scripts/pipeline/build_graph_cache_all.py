@@ -4,15 +4,15 @@
 data_boundaries 全表。幂等：已有 GraphML 的街道秒级跳过。
 
 用法：
-  python scripts/build_graph_cache_all.py            # 全量（首跑约 3-6 h）
-  python scripts/build_graph_cache_all.py --limit 2  # 冒烟
+  python scripts/pipeline/build_graph_cache_all.py            # 全量（首跑约 3-6 h）
+  python scripts/pipeline/build_graph_cache_all.py --limit 2  # 冒烟
 """
 import argparse
 import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 
 def main() -> int:

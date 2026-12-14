@@ -8,7 +8,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 BASE = "experiments/run_20261115_baseline/optimization/street_optimization_v2.csv"
 G1 = "experiments/run_20261115_agents/optimization/street_optimization_v2.csv"

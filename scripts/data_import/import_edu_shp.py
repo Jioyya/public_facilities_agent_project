@@ -9,7 +9,7 @@
 - 替换旧 OSM 试跑批次（source='osm'，133 行，结题报告已标注口径不足）；
 - 审计入 data.edu_import_audit，unknown 清单导出 outputs/edu_import/。
 
-用法：python -I scripts/import_edu_shp.py
+用法：python -I scripts/data_import/import_edu_shp.py
 """
 from __future__ import annotations
 

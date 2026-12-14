@@ -15,7 +15,7 @@
   旧版教育行错读 elderly_coverage 的 quirk 随通道统一自然消失）；
 - basis ∈ {network, straightline_fallback} 留痕进 CSV，回退行不计入 PASS。
 
-用法：python scripts/validate_network.py [--methods greedy,nsga2,rules_nsga2]
+用法：python scripts/pipeline/validate_network.py [--methods greedy,nsga2,rules_nsga2]
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import numpy as np
 

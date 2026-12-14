@@ -4,7 +4,7 @@ import json
 import shutil
 from pathlib import Path
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 DEST=ROOT/'outputs/第六章_限额实验修订工作稿'
 def main():
     groups={'核验底表':ROOT/'outputs/chapter6_freeze', '既有小学底表':ROOT/'outputs/chapter6_quota/primary', '既有医疗底表':ROOT/'outputs/chapter6_quota/medical'}

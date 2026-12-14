@@ -18,7 +18,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
-PROJECT = Path(__file__).resolve().parents[1]
+PROJECT = Path(__file__).resolve().parents[2]
 SRC = PROJECT / "过程文件" / "261126研究进度汇报.md"
 DST = PROJECT / "过程文件" / "261126研究进度汇报.docx"
 

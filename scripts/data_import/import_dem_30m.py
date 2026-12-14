@@ -12,7 +12,7 @@
 - 替换 street_isf 的 slope_mean_deg/slope_p95_deg/slope_max_deg（band1 街道分区统计）；
 - factor_catalog.dem_slope 更新为 v2。
 
-用法：python -I scripts/import_dem_30m.py
+用法：python -I scripts/data_import/import_dem_30m.py
 """
 from __future__ import annotations
 

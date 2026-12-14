@@ -1,12 +1,12 @@
 """W3 路网预缓存：典型街道边界外扩 1250m → 本地 PBF 提取步行路网 → GraphML。
 
-用法：python scripts/build_graph_cache.py [街道1,街道2,...]
+用法：python scripts/pipeline/build_graph_cache.py [街道1,街道2,...]
 缺省 = 医疗 8 + 教育 3 典型街道。幂等：已有 GraphML 跳过。
 """
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from synplan.db.postgis_client import PostGISClient  # noqa: E402
 from synplan.network.accessibility import NetworkAccessibilityEngine  # noqa: E402

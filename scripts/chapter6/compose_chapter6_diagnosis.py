@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image
 Image.init()
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'outputs/chapter6_freeze/figures'; OUT.mkdir(parents=True,exist_ok=True)
 for group in ('primary','medical'):
     src=ROOT/'outputs/chapter6_quota'/group

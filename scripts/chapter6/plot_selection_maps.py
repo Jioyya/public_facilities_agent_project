@@ -1,6 +1,6 @@
 """市级整理空间分布图：入选点（面积=边际人口）与落选点（按原因着色）。
 
-用法：python scripts/plot_selection_maps.py --run-id quota-citywide-20261126 --arms A2,A3
+用法：python scripts/chapter6/plot_selection_maps.py --run-id quota-citywide-20261126 --arms A2,A3
 输出：outputs/experiments/<run_id>/figures/selection_map_<arm>_<type>.png/.pdf
 配色沿用第六章低饱和学术色系（入选=陶土 #be582f 渐变；落选=灰蓝/灰）。
 """
@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import matplotlib
 matplotlib.use("Agg")

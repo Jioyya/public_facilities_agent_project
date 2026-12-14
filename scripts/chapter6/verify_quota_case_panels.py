@@ -2,7 +2,7 @@
 import csv
 import json
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 RUN=ROOT/'outputs/experiments/quota-citywide-20261126'
 OUT=ROOT/'outputs/第六章_限额实验修订工作稿/典型街道四联图'
 def lines(p):

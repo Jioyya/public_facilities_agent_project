@@ -13,7 +13,7 @@
 - 易复发坑（已内置）：GDAL/raster2pgsql 读不了中文路径 → ASCII 临时目录；
   raster2pgsql 控制台输出 GBK → gbk+replace 解码。
 
-用法：python -I scripts/import_pop_age.py
+用法：python -I scripts/data_import/import_pop_age.py
 """
 from __future__ import annotations
 

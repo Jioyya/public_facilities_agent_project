@@ -1,6 +1,6 @@
 """第六章补充统计图：任务状态条形/饼图、四臂对照条形、K_s 分布、点位流转桑基、落选原因饼图。
 
-用法：python scripts/plot_summary_charts.py --run-id quota-citywide-20261126
+用法：python scripts/chapter6/plot_summary_charts.py --run-id quota-citywide-20261126
 输出：outputs/experiments/<run_id>/figures/summary_*.png/.pdf
 配色与字体沿用第六章低饱和学术规范（中文宋体、西文 Times New Roman）。
 """
@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 from collections import Counter
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import matplotlib
 matplotlib.use("Agg")
@@ -130,7 +130,7 @@ def chart_arms(run_dir: Path, fig_dir: Path):
 
 
 def chart_ks(run_dir: Path, fig_dir: Path):
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from synplan.db.postgis_client import PostGISClient
 
     c = PostGISClient()

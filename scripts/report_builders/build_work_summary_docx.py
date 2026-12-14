@@ -18,7 +18,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
-PROJECT = Path(__file__).resolve().parents[1]
+PROJECT = Path(__file__).resolve().parents[2]
 SRC = PROJECT / "工作报告" / "工作总结报告.md"
 DST = PROJECT / "工作报告" / "【工作总结】多源空间数据与AI协同驱动国土空间品质提升与优化关键技术.docx"
 

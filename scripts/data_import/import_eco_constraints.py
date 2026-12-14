@@ -15,7 +15,7 @@ import geopandas as gpd
 import pandas as pd
 from shapely import force_2d, make_valid
 
-PROJECT = Path(__file__).resolve().parents[1]
+PROJECT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT))
 
 from synplan.db.postgis_client import PostGISClient  # noqa: E402
@@ -188,7 +188,7 @@ def main() -> None:
                 category='environment_cultural', source_type='shp', source_ref=%s,
                 version='local_eco_2026-11', resolution='mixed geometry',
                 crs=%s,
-                feature_count=%s, import_script='scripts/import_eco_constraints.py',
+                feature_count=%s, import_script='scripts/data_import/import_eco_constraints.py',
                 status='active', notes=%s
             WHERE table_name='eco_sensitive_features' AND status='active'
         """, record_params)
@@ -199,7 +199,7 @@ def main() -> None:
                  resolution,crs,feature_count,import_script,status,notes)
             VALUES ('eco_sensitive_features','生态与文化保护空间筛查图层',
                     'environment_cultural','shp',%s,'local_eco_2026-11',
-                    'mixed geometry',%s,%s,'scripts/import_eco_constraints.py',
+                    'mixed geometry',%s,%s,'scripts/data_import/import_eco_constraints.py',
                     'active',%s)
             """, record_params)
         print(f"Imported {inserted} ecological/cultural features into data.eco_sensitive_features")

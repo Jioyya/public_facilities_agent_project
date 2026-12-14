@@ -1,5 +1,5 @@
 """案例轨迹图：读 PassA/results.jsonl → R0/R1/R2 点位与终选叠加图。
-用法：python scripts/plot_case_trajectories.py --run-id <id> --street 蔡店街道 --facility_type 中学 [--basemap tianditu]
+用法：python scripts/chapter6/plot_case_trajectories.py --run-id <id> --street 蔡店街道 --facility_type 中学 [--basemap tianditu]
 输出：outputs/experiments/<run-id>/figures/case_<街道>_<类型>_trajectory.png
 """
 import argparse, json, sys
@@ -9,7 +9,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from pyproj import Transformer
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from synplan.reporting.cartography import (MAP_CRS, INK, BOUNDARY, LAND,
     add_north_arrow, add_scale_bar, cn_font, label_named_points, map_extent,
     set_map_fonts)

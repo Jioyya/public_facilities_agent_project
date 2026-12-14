@@ -1,5 +1,5 @@
 """四臂消融图表：读 results.jsonl → C/G/V/T/Uᴿ 配对差分布、分类型对照图。
-用法：python scripts/plot_ablation_charts.py --run-id wuhan-formal-v1 [--arms A0,A1,A2,A3]
+用法：python scripts/pipeline/plot_ablation_charts.py --run-id wuhan-formal-v1 [--arms A0,A1,A2,A3]
 输出：outputs/experiments/<run-id>/figures/*.png（报告样式：300dpi 中文、无障碍配色）
 """
 import argparse, csv, json, sys
@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 plt.rcParams.update({"font.sans-serif": ["Microsoft YaHei", "SimHei", "sans-serif"], "axes.unicode_minus": False})
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 METRICS = [("coverage", "C 覆盖率"), ("gini", "G 可达基尼"), ("vulnerable", "V 重点覆盖"),
            ("travel", "T 出行(min)"), ("unmet_radius", "Uᴿ 半径外占比")]
 INK, MUTED, GRID = "#1a1a1a", "#6b6b6b", "#e5e3dd"
