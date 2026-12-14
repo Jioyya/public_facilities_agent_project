@@ -1,0 +1,25 @@
+INFO:     Started server process [33184]
+INFO:     Waiting for application startup.
+2026-11-23 18:25:59,755 INFO webapp app schema 就绪（web_users / web_optimization_results / rules_ingest_drafts）
+2026-11-23 18:25:59,761 INFO webapp.jobs job worker started (db=E:\公共服务设施布局优化项目\project\webapp\backend\tasks.db)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8600 (Press CTRL+C to quit)
+2026-11-23 21:13:22,523 INFO webapp.jobs job 122c487decb0 enqueued: optimize {'street': '蔡甸街道', 'facility_type': '小学', 'methods': ['rules_nsga2']} (by admin)
+2026-11-23 21:13:26,444 INFO webapp.jobs job 122c487decb0 done
+2026-11-23 22:27:57,057 INFO webapp.jobs job 03b6b080ab3b enqueued: optimize {'street': '大集街道', 'facility_type': '小学', 'methods': ['rules_nsga2']} (by admin)
+2026-11-23 22:28:07,479 INFO webapp.jobs job 03b6b080ab3b done
+2026-11-23 22:37:02,891 INFO webapp.jobs job 9d7d17ba78b9 enqueued: optimize {'street': '常青花园新区街道', 'facility_type': '小学', 'methods': ['rules_nsga2']} (by admin)
+2026-11-23 22:37:06,870 INFO webapp.jobs job 9d7d17ba78b9 done
+2026-11-23 22:37:27,483 INFO webapp.jobs job cbf5cd07c74f enqueued: optimize {'street': '常青花园新区街道', 'facility_type': '小学', 'methods': ['rules_nsga2']} (by admin)
+2026-11-23 22:37:29,350 INFO webapp.jobs job cbf5cd07c74f done
+2026-11-23 22:37:39,506 INFO webapp.jobs job 9a9e534ef990 enqueued: optimize {'street': '常青花园新区街道', 'facility_type': '小学', 'methods': ['nsga2']} (by admin)
+2026-11-23 22:37:41,774 INFO webapp.jobs job 9a9e534ef990 done
+2026-11-23 22:40:23,362 INFO webapp.jobs job 6d6a58107e30 enqueued: optimize {'street': '安山街道', 'facility_type': '小学', 'methods': ['rules_nsga2']} (by repro_u1)
+2026-11-23 22:40:41,233 INFO webapp.jobs job 6d6a58107e30 done
+2026-11-23 22:43:16,650 INFO webapp.jobs job 2e599a1fa537 enqueued: optimize {'street': '安山街道', 'facility_type': '小学', 'methods': ['rules_nsga2', 'nsga2']} (by e2e_u2)
+2026-11-23 22:43:45,786 INFO webapp.jobs job 2e599a1fa537 done
+2026-11-23 22:47:03,741 INFO webapp.jobs job 4be6e03b43c4 enqueued: optimize {'street': '安山街道', 'facility_type': '小学', 'methods': ['rules_nsga2', 'nsga2']} (by e2e_u2)
+2026-11-23 22:47:33,383 INFO webapp.jobs job 4be6e03b43c4 done
+2026-11-23 23:45:10,827 INFO webapp.jobs job f124c0771eae enqueued: optimize {'street': '蔡甸街道', 'facility_type': '小学', 'methods': ['rules_nsga2']} (by admin)
+2026-11-23 23:45:15,420 INFO webapp.jobs job f124c0771eae done
+INFO:     Shutting down

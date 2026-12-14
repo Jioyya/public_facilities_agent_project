@@ -385,6 +385,26 @@ def render_markdown(doc, lines):
                 i += 1
             add_table(doc, parse_table_block(block))
             continue
+        # 图片
+        m = re.match(r"^!\[[^\]]*\]\(([^)]+)\)$", stripped)
+        if m:
+            img = (SRC.parent / m.group(1)).resolve()
+            if img.exists():
+                doc.add_picture(str(img), width=Cm(15.5))
+                doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+            else:
+                add_body(doc, "[缺图：" + m.group(1) + "]")
+            i += 1
+            continue
+        # 图题（居中加粗小字）
+        if re.match(r"^图\d+", stripped):
+            par = doc.add_paragraph()
+            par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            par.paragraph_format.space_before = Pt(2)
+            par.paragraph_format.space_after = Pt(8)
+            add_inline(par, stripped, size=10.5, base_bold=True)
+            i += 1
+            continue
         m = re.match(r"^(#{1,4})\s+(.*)$", stripped)
         if m:
             level = len(m.group(1))
