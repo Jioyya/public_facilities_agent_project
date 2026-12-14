@@ -1,0 +1,6 @@
+INFO:     Started server process [8280]
+INFO:     Waiting for application startup.
+2026-12-10 22:01:34,856 INFO webapp app schema 就绪（web_users / web_optimization_results / rules_ingest_drafts）
+2026-12-10 22:01:35,186 INFO webapp.jobs job worker started (db=E:\公共服务设施布局优化项目\project\webapp\backend\tasks.db)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8600 (Press CTRL+C to quit)
