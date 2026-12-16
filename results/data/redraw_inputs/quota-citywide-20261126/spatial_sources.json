@@ -1,0 +1,10 @@
+{
+  "source": "当前配置数据库只读导出，不宣称是历史数据库冻结",
+  "database_tables": [
+    "data.data_boundaries",
+    "人口与供给通过synplan.dataio.loaders读取"
+  ],
+  "supply_query_buffer_m": 1250,
+  "projection": "EPSG:32650",
+  "note": "正式点位与轮次始终来自experiments；空间上下文单独冻结，刷新需要显式--refresh-spatial-inputs"
+}

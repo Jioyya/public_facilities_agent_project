@@ -1,0 +1,10 @@
+{
+  "task": "09_LLM配置与提案审计表",
+  "run_id": "quota-citywide-20261126",
+  "source": "audit_chapter6_models.py",
+  "published": [
+    "tab\\quota-citywide-20261126\\chapter6_freeze\\model_task_evidence.csv"
+  ],
+  "at": "2026-12-15T17:41:32+0800",
+  "workspace": "E:\\公共服务设施布局优化项目\\project\\results\\data\\_work\\quota-citywide-20261126"
+}

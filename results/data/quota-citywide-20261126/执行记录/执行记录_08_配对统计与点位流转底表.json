@@ -1,0 +1,11 @@
+{
+  "task": "08_配对统计与点位流转底表",
+  "run_id": "quota-citywide-20261126",
+  "source": "audit_chapter6_pairs.py",
+  "published": [
+    "tab\\quota-citywide-20261126\\chapter6_freeze\\paired_recheck.csv",
+    "tab\\quota-citywide-20261126\\chapter6_freeze\\point_transitions.csv"
+  ],
+  "at": "2026-12-15T17:41:31+0800",
+  "workspace": "E:\\公共服务设施布局优化项目\\project\\results\\data\\_work\\quota-citywide-20261126"
+}

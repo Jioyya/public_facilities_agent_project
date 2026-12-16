@@ -1,0 +1,188 @@
+[
+  {
+    "street": "关东街道",
+    "facility": "小学",
+    "terminal": "R0",
+    "no_build": false,
+    "counts": {
+      "A2": 3,
+      "R0": 3,
+      "R1": 3,
+      "R2": 3
+    },
+    "city_selected": 3,
+    "changes": {
+      "A2_to_R0": {
+        "added": 0,
+        "removed": 0
+      },
+      "R0_to_R1": {
+        "added": 0,
+        "removed": 0
+      },
+      "R1_to_R2": {
+        "added": 0,
+        "removed": 0
+      }
+    },
+    "basemap": "天地图离线缓存（z=13）",
+    "policy_radius_m": 500.0,
+    "policy_radius_source": "本任务正式审计radius_rule",
+    "query_radius_m": 1250.0
+  },
+  {
+    "street": "沌口街道",
+    "facility": "小学",
+    "terminal": "R0",
+    "no_build": false,
+    "counts": {
+      "A2": 3,
+      "R0": 3,
+      "R1": 3,
+      "R2": 3
+    },
+    "city_selected": 3,
+    "changes": {
+      "A2_to_R0": {
+        "added": 1,
+        "removed": 1
+      },
+      "R0_to_R1": {
+        "added": 0,
+        "removed": 0
+      },
+      "R1_to_R2": {
+        "added": 0,
+        "removed": 0
+      }
+    },
+    "basemap": "天地图离线缓存（z=13）",
+    "policy_radius_m": 500.0,
+    "policy_radius_source": "本任务正式审计radius_rule",
+    "query_radius_m": 1250.0
+  },
+  {
+    "street": "粮道街街道",
+    "facility": "基层医疗卫生机构",
+    "terminal": "R2",
+    "no_build": false,
+    "counts": {
+      "A2": 3,
+      "R0": 3,
+      "R1": 3,
+      "R2": 3
+    },
+    "city_selected": 2,
+    "changes": {
+      "A2_to_R0": {
+        "added": 0,
+        "removed": 0
+      },
+      "R0_to_R1": {
+        "added": 0,
+        "removed": 0
+      },
+      "R1_to_R2": {
+        "added": 1,
+        "removed": 1
+      }
+    },
+    "basemap": "街道边界底图（离线瓦片不足）",
+    "policy_radius_m": 1000.0,
+    "policy_radius_source": "本任务正式审计radius_rule",
+    "query_radius_m": 1250.0
+  },
+  {
+    "street": "安山街道",
+    "facility": "小学",
+    "terminal": null,
+    "no_build": true,
+    "counts": {
+      "A2": 0,
+      "R0": 0,
+      "R1": 0,
+      "R2": 0
+    },
+    "city_selected": 0,
+    "changes": {
+      "A2_to_R0": {
+        "added": 0,
+        "removed": 0
+      },
+      "R0_to_R1": {
+        "added": 0,
+        "removed": 0
+      },
+      "R1_to_R2": {
+        "added": 0,
+        "removed": 0
+      }
+    },
+    "basemap": "天地图离线缓存（z=12）",
+    "policy_radius_m": 500.0,
+    "policy_radius_source": "同批次同设施唯一规则半径，仅为本期不建任务制图参照，未执行半径校验",
+    "query_radius_m": 1250.0
+  },
+  {
+    "street": "安山街道",
+    "facility": "基层医疗卫生机构",
+    "terminal": "R0",
+    "no_build": false,
+    "counts": {
+      "A2": 1,
+      "R0": 1,
+      "R1": 1,
+      "R2": 1
+    },
+    "city_selected": 1,
+    "changes": {
+      "A2_to_R0": {
+        "added": 0,
+        "removed": 0
+      },
+      "R0_to_R1": {
+        "added": 0,
+        "removed": 0
+      },
+      "R1_to_R2": {
+        "added": 0,
+        "removed": 0
+      }
+    },
+    "basemap": "天地图离线缓存（z=12）",
+    "policy_radius_m": 1000.0,
+    "policy_radius_source": "本任务正式审计radius_rule",
+    "query_radius_m": 1250.0
+  },
+  {
+    "street": "武东街道",
+    "facility": "小学",
+    "terminal": "R0",
+    "no_build": false,
+    "counts": {
+      "A2": 1,
+      "R0": 1,
+      "R1": 1,
+      "R2": 1
+    },
+    "city_selected": 1,
+    "changes": {
+      "A2_to_R0": {
+        "added": 0,
+        "removed": 0
+      },
+      "R0_to_R1": {
+        "added": 0,
+        "removed": 0
+      },
+      "R1_to_R2": {
+        "added": 0,
+        "removed": 0
+      }
+    },
+    "basemap": "天地图离线缓存（z=14）",
+    "policy_radius_m": 500.0,
+    "policy_radius_source": "本任务正式审计radius_rule",
+    "query_radius_m": 1250.0
+  }
+]

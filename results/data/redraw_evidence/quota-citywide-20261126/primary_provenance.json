@@ -1,0 +1,39 @@
+{
+  "run_id": "quota-citywide-20261126",
+  "kind": "primary",
+  "inputs": {
+    "experiments\\outputs\\quota-citywide-20261126\\PassA\\audit.jsonl": "c42cc94279515d1800ddb9f04f9a8cf3d953ddb54a0a5276dc32434886ccb714",
+    "experiments\\outputs\\quota-citywide-20261126\\PassA\\manifest.json": "9e62b0a89b2d784e044906a295fd1867e723c552f40ca5be94c180d66031a6c3",
+    "experiments\\outputs\\quota-citywide-20261126\\PassA\\results.jsonl": "93ea70543f6f0800a1c9ed97ff03bcab190bf68a841b52bedfae8f1904dbf2ea",
+    "experiments\\outputs\\quota-citywide-20261126\\PassA\\status.jsonl": "bf471e21462129e4356a7553e50d323bbe0ce4c86f8efe2c78716a8b8b5d65c3",
+    "experiments\\outputs\\quota-citywide-20261126\\PassB\\manifest.json": "cd05ad8003b8fd44f19754914adb55d5d36acd76373f7620066a7b9e872d4a71",
+    "experiments\\outputs\\quota-citywide-20261126\\PassB\\results.jsonl": "99b391bcc1e61fc623ecee66499957d89bf8aeae3c01a649edfbc7a680acbf3e",
+    "experiments\\outputs\\quota-citywide-20261126\\PassB\\status.jsonl": "09c8febfe693c0202e05fb33b66468a8249ac6df5464975e593d15cd1f838b3b"
+  },
+  "outputs": {
+    "fig/quota-citywide-20261126/chapter6_quota/primary/map_city_four_dimension_diagnosis_final.png": "6f6aded1d75b349f36531c6232595ab01fb33531a91b62cce5687913309734b3",
+    "fig/quota-citywide-20261126/chapter6_quota/primary/子图/map_diagnosis_底线管控.png": "06b263dc78dc33620339a497475a0792d7b5db057c5e14cd87547782ed98d194",
+    "fig/quota-citywide-20261126/chapter6_quota/primary/子图/map_city_scale.png": "a65860ee41d2773a20ae1593ae8d5422c80c87a2ce863d87e7530e74884f05c0",
+    "fig/quota-citywide-20261126/chapter6_quota/primary/子图/map_city_access.png": "a10f08f04e56983c34f7ad2c4d09bc5cd60af7da5f93c11acb1b47ddcdde1610",
+    "fig/quota-citywide-20261126/chapter6_quota/primary/子图/map_city_quality.png": "4ae4f3f179f445fd58d03390908c9dca6b90d4b745fcefbf98c903e863de3577"
+  },
+  "uses_report_or_zip_images": false,
+  "reoptimizes": false,
+  "supporting_inputs": {
+    "results/data/redraw_inputs/quota-citywide-20261126/anshan_medical_population.json": "4f07d98931b05e7eec7024ac39f65f77517f0f7cf60358622278a8fcb94bf24a",
+    "results/data/redraw_inputs/quota-citywide-20261126/anshan_medical_supply.json": "cf3a9af3d6726d5545c6256f056e93a0a33da90cc8873534016925bba48e2000",
+    "results/data/redraw_inputs/quota-citywide-20261126/anshan_primary_population.json": "377128a5ecc22b0447a8365c99da038f8a12ee5669a524391238d204792f0e0c",
+    "results/data/redraw_inputs/quota-citywide-20261126/anshan_primary_supply.json": "115c6e26a317aab9cafade86b4f54702d69c54e49bb390c43e364f426aac62b3",
+    "results/data/redraw_inputs/quota-citywide-20261126/boundaries.geojson": "51ba23205c86795903a37f8f460e668b015f6d1170e877d72abe677dfe405328",
+    "results/data/redraw_inputs/quota-citywide-20261126/guandong_primary_population.json": "910e09fa86535964bee1f6d5a84e37152f144d117b8de4ce80cb2fdefe04414b",
+    "results/data/redraw_inputs/quota-citywide-20261126/guandong_primary_supply.json": "04b0b1c9c607de8c0c59e213d1510012ceefc843084f92f89f26d02d3329abd8",
+    "results/data/redraw_inputs/quota-citywide-20261126/liangdaojie_medical_population.json": "7ab1710da2ef909c495b56ba061fef682b697fdf482feca613c6897336442c0f",
+    "results/data/redraw_inputs/quota-citywide-20261126/liangdaojie_medical_supply.json": "03d480fd5178349a3f65f22ecc7af31280845cf5a954feb6deea6214c29bae83",
+    "results/data/redraw_inputs/quota-citywide-20261126/spatial_sources.json": "824d9a141feccb2dfae1889703370851dad38a58fad9c9ebfae78521b96eaf39",
+    "results/data/redraw_inputs/quota-citywide-20261126/wudong_primary_population.json": "c0b2f00ef9c6ba02ecb0d0892e05d9e06a3b02534d918e975baad221e423bc5e",
+    "results/data/redraw_inputs/quota-citywide-20261126/wudong_primary_supply.json": "f89be3d72e8623e4ed3a60f30a4f9c765bf3d71f65b782bc95c9975f2133801d",
+    "results/data/redraw_inputs/quota-citywide-20261126/zhuankou_primary_population.json": "f91d2475aa65eb44369f0b27ca8a4e1b5df28d19e300cd7fc17a4d9c1b745a56",
+    "results/data/redraw_inputs/quota-citywide-20261126/zhuankou_primary_supply.json": "42a2f6fedcfbb160369b460f2331dd56a2d3f508a6c1c3d578de82d9ed5c2224",
+    "results/data/quota-citywide-20261126/chapter6_quota/primary/diagnosis_recomputed.json": "5f67e84559e56aa9320b2b1642c5f87392162d94556e2d2637e2f1442a8b6a24"
+  }
+}
