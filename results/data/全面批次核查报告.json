@@ -212,14 +212,14 @@
   ],
   "csv_checks": [
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_6-1.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_batch_design.csv",
       "rows": 2,
       "run_ids": [
         "quota-citywide-20261126"
       ]
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_6-10.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_round_point_transitions.csv",
       "rows": 276,
       "run_ids": []
     },
@@ -229,17 +229,17 @@
       "run_ids": []
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_6-13.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_planning_actions.csv",
       "rows": 4,
       "run_ids": []
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_6-14.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_rule_execution.csv",
       "rows": 5,
       "run_ids": []
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_6-15.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_agent_roles.csv",
       "rows": 9,
       "run_ids": []
     },
@@ -249,49 +249,49 @@
       "run_ids": []
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_6-2a.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_experiment_groups.csv",
       "rows": 4,
       "run_ids": []
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_6-2b.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_terminal_round_counts.csv",
       "rows": 3,
       "run_ids": []
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_6-3.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_metric_definitions.csv",
       "rows": 12,
       "run_ids": []
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_6-4.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_rule_bindings.csv",
       "rows": 1106,
       "run_ids": []
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_6-5.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_dimension_diagnosis_evidence.csv",
       "rows": 688,
       "run_ids": []
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_6-6.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_street_task_status.csv",
       "rows": 172,
       "run_ids": []
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_6-7.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_district_diagnosis_summary.csv",
       "rows": 13,
       "run_ids": []
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_6-8.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_citywide_review.csv",
       "rows": 5,
       "run_ids": [
         "quota-citywide-20261126"
       ]
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_6-9.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/medical/table_paired_metric_summary.csv",
       "rows": 60,
       "run_ids": []
     },
@@ -335,7 +335,7 @@
       ]
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/primary/table_6-10.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/primary/table_round_point_transitions.csv",
       "rows": 64,
       "run_ids": []
     },
@@ -370,7 +370,7 @@
       "run_ids": []
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/primary/table_6-2b.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/primary/table_terminal_round_counts.csv",
       "rows": 3,
       "run_ids": []
     },
@@ -380,34 +380,34 @@
       "run_ids": []
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/primary/table_6-4.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/primary/table_rule_bindings.csv",
       "rows": 237,
       "run_ids": []
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/primary/table_6-5.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/primary/table_dimension_diagnosis_evidence.csv",
       "rows": 688,
       "run_ids": []
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/primary/table_6-6.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/primary/table_street_task_status.csv",
       "rows": 172,
       "run_ids": []
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/primary/table_6-7.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/primary/table_district_diagnosis_summary.csv",
       "rows": 13,
       "run_ids": []
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/primary/table_6-8.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/primary/table_citywide_review.csv",
       "rows": 5,
       "run_ids": [
         "quota-citywide-20261126"
       ]
     },
     {
-      "file": "tab/quota-citywide-20261126/chapter6_quota/primary/table_6-9.csv",
+      "file": "tab/quota-citywide-20261126/chapter6_quota/primary/table_paired_metric_summary.csv",
       "rows": 60,
       "run_ids": []
     },
@@ -581,31 +581,31 @@
   ],
   "image_overview_checks": [
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/fig_6-1.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/map_city_supply_and_demand.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/fig_6-2.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/map_city_task_status.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/fig_6-3.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/map_city_four_dimension_diagnosis.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/fig_6-4.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/map_city_A3_layout_and_coverage_change.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/fig_6-4b.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/map_city_layout_A0_A3_comparison.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/fig_6-5.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/chart_street_paired_metric_changes.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/fig_6-6.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/chart_feedback_round_changes.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
@@ -613,11 +613,11 @@
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/fig_6-8.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/diagram_rule_execution.png",
       "result": "机制与流程示意，不属于批次专属定量效果图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/fig_6-9.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/diagram_agent_feedback.png",
       "result": "机制与流程示意，不属于批次专属定量效果图"
     },
     {
@@ -637,63 +637,63 @@
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/map_city_A0.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/子图/map_city_A0.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/map_city_A1.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/子图/map_city_A1.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/map_city_A2.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/子图/map_city_A2.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/map_city_A3.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/子图/map_city_A3.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/map_city_A3_layout.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/子图/map_city_A3.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/map_city_access.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/子图/map_city_access.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/map_city_bottomline.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/子图/map_city_bottomline.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/map_city_coverage_change.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/子图/map_city_coverage_change.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/map_city_demand.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/子图/map_city_demand.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/map_city_existing.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/子图/map_city_existing.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/map_city_quality.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/子图/map_city_quality.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/map_city_scale.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/子图/map_city_scale.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/map_city_status.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/medical/子图/map_city_status.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/fig_6-1.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/map_city_supply_and_demand.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/fig_6-2.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/map_city_task_status.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
@@ -701,19 +701,19 @@
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/fig_6-4.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/map_city_A3_layout_and_coverage_change.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/fig_6-4b.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/map_city_layout_A0_A3_comparison.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/fig_6-5.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/chart_street_paired_metric_changes.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/fig_6-6.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/chart_feedback_round_changes.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
@@ -745,27 +745,27 @@
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/map_city_A0.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/子图/map_city_A0.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/map_city_A1.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/子图/map_city_A1.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/map_city_A2.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/子图/map_city_A2.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/map_city_A3.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/子图/map_city_A3.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/map_city_A3_layout.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/子图/map_city_A3.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/map_city_access.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/子图/map_city_access.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
@@ -773,15 +773,15 @@
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/map_city_coverage_change.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/子图/map_city_coverage_change.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/map_city_demand.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/子图/map_city_demand.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/map_city_existing.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/子图/map_city_existing.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
@@ -789,55 +789,55 @@
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/map_city_scale.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/子图/map_city_scale.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/map_city_status.png",
+      "file": "fig/quota-citywide-20261126/chapter6_quota/primary/子图/map_city_status.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_freeze/figures/F01_experiment.png",
+      "file": "fig/quota-citywide-20261126/chapter6_freeze/diagram_experiment_design.png",
       "result": "机制与流程示意，不属于批次专属定量效果图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_freeze/figures/F02_rules.png",
+      "file": "fig/quota-citywide-20261126/chapter6_freeze/diagram_rule_application.png",
       "result": "机制与流程示意，不属于批次专属定量效果图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_freeze/figures/F05_status.png",
+      "file": "fig/quota-citywide-20261126/chapter6_freeze/chart_task_status_counts.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_freeze/figures/F06_ks.png",
+      "file": "fig/quota-citywide-20261126/chapter6_freeze/chart_primary_quota_distribution.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_freeze/figures/F07_medical.png",
+      "file": "fig/quota-citywide-20261126/chapter6_freeze/map_medical_four_dimension_diagnosis.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_freeze/figures/F07_primary.png",
+      "file": "fig/quota-citywide-20261126/chapter6_freeze/F07_primary.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_freeze/figures/F09_rejection.png",
+      "file": "fig/quota-citywide-20261126/chapter6_freeze/chart_medical_citywide_rejection_reasons.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_freeze/figures/F12_rounds.png",
+      "file": "fig/quota-citywide-20261126/chapter6_freeze/chart_medical_point_transitions.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_freeze/figures/paired_city_layout.png",
+      "file": "fig/quota-citywide-20261126/chapter6_freeze/paired_city_layout.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_freeze/figures/paired_city_selection.png",
+      "file": "fig/quota-citywide-20261126/chapter6_freeze/paired_city_selection.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
-      "file": "fig/quota-citywide-20261126/chapter6_freeze/figures/paired_status.png",
+      "file": "fig/quota-citywide-20261126/chapter6_freeze/paired_status.png",
       "result": "正式目录来源哈希一致；已联系对应原始记录/底表并进行总览检查；未逐像素反算地图"
     },
     {
