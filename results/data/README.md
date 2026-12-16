@@ -11,9 +11,9 @@ README仅保留到三级：results为第一级，fig/tab/data/draw为第二级�
 | draw输出复现清单.csv | 逐项文件、命令、输入、方式与SHA256 |
 | quota-citywide-20261126 | 正式selection、review、诊断快照；是计算数据，不是注释。`执行记录/`存08—18任务唯一执行日志（原_work迁入） |
 | redraw_inputs | 25/26独立空间输入，非报告图片 |
-| redraw_evidence | 逐点/逐街道核验数据和指纹 |
+
 | 报告对应关系 | 终稿编号到分类图及子图的对应 |
 
 小学172街道中159个使用正式PassA审计诊断，13个缺审计的街道使用报告期diagnosis_recomputed.json补全；159个重叠街道的底线、规模、支撑及均衡缺口逐项一致。品质维绘制equity_gap=max(0,G-G标准)，不使用旧quality_gap=0.9的定义性基线。
 
-历史来源和清理JSON（6个核查/清理记录）已于2026-12-16删除，最新版留档于git历史；当时全文用途判定见同级的`JSON文件用途与清理建议.csv`。_work临时目录已删除（工作区副本可重建），唯一执行日志迁入`quota-citywide-20261126/执行记录/`。
+历史来源和清理JSON（6个核查/清理记录）已于2026-12-16删除，最新版留档于git历史；当时全文用途判定见同级的`JSON文件用途与清理建议.csv`。_work临时目录已删除（工作区副本可重建），唯一执行日志迁入`quota-citywide-20261126/执行记录/`；redraw_evidence核验数据已删（要点保留在本README第4段）。

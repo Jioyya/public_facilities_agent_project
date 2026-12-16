@@ -1,6 +1,6 @@
 # results：正式批次图表与执行说明
 
-更新：2026-12-15。正式批次：`quota-citywide-20261126`。
+更新：2026-12-16。正式批次：`quota-citywide-20261126`。
 
 README仅保留到三级：results为第一级，fig/tab/data/draw为第二级，其下目录为第三级。更深层文件的说明统一汇总到上级README和逐文件复现清单。
 
@@ -8,8 +8,8 @@ README仅保留到三级：results为第一级，fig/tab/data/draw为第二级�
 
 | 目录 | 用途 |
 | --- | --- |
-| [fig](<fig/README.md>) | 125项PNG，含完整图、独立子图、报告原图 |
-| [tab](<tab/README.md>) | 55项CSV，含机器统计、核验表、报告原表 |
+| [fig](<fig/README.md>) | 98项PNG：报告引用图、报告原图（2026-12-16删除27张未被报告引用的图） |
+| [tab](<tab/README.md>) | 19项CSV：表6-XX报告表（2026-12-16删除核验表与机器统计底表） |
 | [data](<data/README.md>) | 执行配置、正式配套快照、空间输入、绘图证据、逐文件清单 |
 | [draw](<draw/README.md>) | 01—23原数据计算/绘图；25/26新独立绘图；24统一生成归档图表 |
 
@@ -51,7 +51,7 @@ python results/draw/24_定稿图表恢复与子图提取.py
 - [所有输出的来源、命令和指纹](<data/draw输出复现清单.csv>)
 - [24实际读取的混合生成配方](<data/图表恢复与子图提取清单.csv>)
 - [独立空间输入及刷新方式](<data/redraw_inputs/README.md>)
-- [逐点核验与诊断绘图数据](<data/redraw_evidence/README.md>)
+
 - [报告图号与新分类图的对应](<data/报告对应关系/README.md>)
 - [规范内容名及合并映射](<data/图表内容命名与合并清单.csv>)
 

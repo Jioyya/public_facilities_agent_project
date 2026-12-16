@@ -36,3 +36,6 @@ webapp/frontend/node_modules/
 webapp/frontend/dist/
 
 outputs/典型街道四联图_限额实验.zip
+
+# 备份压缩包体积过大，不入git（draw/24恢复依赖本地保留）
+backups/**/*.zip
