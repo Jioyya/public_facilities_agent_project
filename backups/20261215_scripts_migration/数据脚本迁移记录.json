@@ -1,0 +1,93 @@
+[
+  {
+    "原路径": "scripts/data_import/create_source_record.py",
+    "新路径": "data/preprocess/create_source_record.py",
+    "迁移前SHA256": "54206ff1f227b2d76aa7fb202c7ff00d13202160860e1d225dd643d1ec9b1738",
+    "迁移后SHA256": "66fac8a987d5c0708d8f9cc3111b725c1eddf35ef90fe536a04e30fbaa12161f",
+    "调整": "根目录定位、说明/登记路径和日志位置；保留分类与导入业务算法，未执行数据库写入"
+  },
+  {
+    "原路径": "scripts/data_import/import_dem_30m.py",
+    "新路径": "data/preprocess/import_dem_30m.py",
+    "迁移前SHA256": "777eb96e28f618cdff03d9673c37ac0bdd2cf6d111276c1432a0438e826dfdca",
+    "迁移后SHA256": "2d53ef01adb08fa472c7bb1c3b8b81ce8c525203c123c562c7273dd81e463b0f",
+    "调整": "根目录定位、说明/登记路径和日志位置；保留分类与导入业务算法，未执行数据库写入"
+  },
+  {
+    "原路径": "scripts/data_import/import_eco_constraints.py",
+    "新路径": "data/preprocess/import_eco_constraints.py",
+    "迁移前SHA256": "ac3748824d0ae29f242228cae8696329677cac393369d4be1c7612dafdf23e6a",
+    "迁移后SHA256": "c215845d3ff4621feb3ecf18b3fa5f10214dfbdb2bda014c6c2ea2127a32088a",
+    "调整": "根目录定位、说明/登记路径和日志位置；保留分类与导入业务算法，未执行数据库写入"
+  },
+  {
+    "原路径": "scripts/data_import/import_edu_shp.py",
+    "新路径": "data/preprocess/import_edu_shp.py",
+    "迁移前SHA256": "2c6fc2cd8b086b1b95489c3cac1b9213d3e95bfa994cfd679e19a53cd68977fa",
+    "迁移后SHA256": "8da3eb3dd8278660b0978f67413bc2afa734be75ab81d9aa9ed35e3561f15fec",
+    "调整": "根目录定位、说明/登记路径和日志位置；保留分类与导入业务算法，未执行数据库写入"
+  },
+  {
+    "原路径": "scripts/data_import/import_pop_age.py",
+    "新路径": "data/preprocess/import_pop_age.py",
+    "迁移前SHA256": "5c02446da8ba88e74873ce3d95825857e54538e5ef87d68dfdb95a2b424fb2e5",
+    "迁移后SHA256": "f0e83da675ba67c7ee55c138511d521bd9eda11f0fc52d17676a8244e54956dc",
+    "调整": "根目录定位、说明/登记路径和日志位置；保留分类与导入业务算法，未执行数据库写入"
+  },
+  {
+    "原路径": "scripts/data_import/import_road_density_100m.py",
+    "新路径": "data/preprocess/import_road_density_100m.py",
+    "迁移前SHA256": "a47dc0c4b8358ad9b02005e32b978f52d7767b803409a998d98ee5eaa2a9fd7b",
+    "迁移后SHA256": "9fc4e2fd767e8a3323c8c19d5205aebd6d68c166775024cf929c3d61452bafce",
+    "调整": "根目录定位、说明/登记路径和日志位置；保留分类与导入业务算法，未执行数据库写入"
+  },
+  {
+    "原路径": "scripts/oneoff_maintenance/classify_junior_senior.py",
+    "新路径": "data/preprocess/classify_junior_senior.py",
+    "迁移前SHA256": "b8598ead196bac4cb43c304d13a71068328ea517d6f61b967753e311b0763a68",
+    "迁移后SHA256": "a8417ae644d1488a36f00506dbe1661eb17b24de2e60a4010944c81e437dfed3",
+    "调整": "根目录定位、说明/登记路径和日志位置；保留分类与导入业务算法，未执行数据库写入"
+  },
+  {
+    "原路径": "scripts/oneoff_maintenance/apply_split_verdicts.py",
+    "新路径": "data/preprocess/apply_split_verdicts.py",
+    "迁移前SHA256": "99070cc03ace175fd39501f995dd649ee5e543982c85b6ebe48b4dd77f16e7f4",
+    "迁移后SHA256": "7284f74182d480ef284404ff0fe6d5908db5b2327f826cdd56ec0c420664354b",
+    "调整": "根目录定位、说明/登记路径和日志位置；保留分类与导入业务算法，未执行数据库写入"
+  },
+  {
+    "原路径": "scripts/oneoff_maintenance/deactivate_edu_noise.py",
+    "新路径": "data/preprocess/deactivate_edu_noise.py",
+    "迁移前SHA256": "33c232b8aabf8fdfd240a6c7c2df8b47eac9191a0ce7092185f257608045eacf",
+    "迁移后SHA256": "b8de44d6e75ece7ffd5f2f671857e2ada71a9a5e023fffe469e4f27757d4912e",
+    "调整": "根目录定位、说明/登记路径和日志位置；保留分类与导入业务算法，未执行数据库写入"
+  },
+  {
+    "原路径": "scripts/oneoff_maintenance/deactivate_edu_pending7.py",
+    "新路径": "data/preprocess/deactivate_edu_pending7.py",
+    "迁移前SHA256": "e6e0cc6fe51376bd8d84b1bb64efd4d7983622991c83a2935b35b2cf76bdf72d",
+    "迁移后SHA256": "3a417dfb7614ae751811ed35d722caf29f80341625a82760ab4bf6e90e79a2dc",
+    "调整": "根目录定位、说明/登记路径和日志位置；保留分类与导入业务算法，未执行数据库写入"
+  },
+  {
+    "原路径": "scripts/runners/build_graph_cache.py",
+    "新路径": "data/preprocess/build_graph_cache.py",
+    "迁移前SHA256": "8666bdfde6fe2c4e0a3935d98ea348ec28cdeaf29cd1153ae6a172848c1d7eb4",
+    "迁移后SHA256": "a02b769b64f371bd00f2cf93feef3e645a6987ca6f5b3b4f344b9d10c1d05995",
+    "调整": "根目录定位、说明/登记路径和日志位置；保留分类与导入业务算法，未执行数据库写入"
+  },
+  {
+    "原路径": "scripts/runners/build_graph_cache_all.py",
+    "新路径": "data/preprocess/build_graph_cache_all.py",
+    "迁移前SHA256": "53b8d48668e865205e21d0df9b095e68d705a04e7a21beab953944e59d28291a",
+    "迁移后SHA256": "3e6e238271782bafd7aa986721e1bf21a84d828792da3fddb1a415d9acd98034",
+    "调整": "根目录定位、说明/登记路径和日志位置；保留分类与导入业务算法，未执行数据库写入"
+  },
+  {
+    "原路径": "scripts/runners/validate_network.py",
+    "新路径": "data/preprocess/validate_network.py",
+    "迁移前SHA256": "ce769227ef8db3645e0d9d2243af543b21f3e1bd292a6f4444b50cd36ded6039",
+    "迁移后SHA256": "5c5a58a503aa298776acf30b1b1d1394e9d407e94d00f2981750aa9cb13aebdb",
+    "调整": "根目录定位、说明/登记路径和日志位置；保留分类与导入业务算法，未执行数据库写入"
+  }
+]

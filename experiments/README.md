@@ -233,3 +233,23 @@ python experiments/ego/wuhan-formal-a-pilot_PassA_A3_R0-R1-R2.py --run-id pilot-
 _batch_runner.py负责读取各脚本内嵌的批次配置、设置参数和输出目录；_batch_engine.py来自原scripts/runners/run_ablation_panel.py。计算逻辑未改动，仅适配项目根目录深度，并去掉输出路径中多余的experiments层，使结果直接进入本目录的outputs。两份公共文件需与正式脚本一同保留。
 
 本目录保存的是当前代码与已存manifest重建的执行入口，不冒充历史原始命令或当时的精确代码版本。旧批次未记录的参数须补齐；相同种子不保证在不同数据库、规则或LLM服务下得到完全相同结果。原scripts、outputs和final_outputs均未改动。
+
+## 2026-12-15旧目录隔离验证与退役
+
+原project/outputs与project/final_outputs均已删除，压缩备份保存在project/backups/20261215_outputs_retirement/outputs.zip与final_outputs.zip。两个压缩包通过CRC及逐文件SHA256检查，删除前再次核对隔离原目录与备份完全一致。
+
+两个旧目录被移开且读取被拦截时，先完成13项实际验证（统计、图件、全市布局、粮道街医疗地图及关东小学A0—A2）。经用户明确授权，再将关东小学所需上下文发送到已配置的open.bigmodel.cn，A3实际执行完成，R0/R1/R2及唯一终选记录通过检查。共14项有效代表性验证通过；先前网络受限失败记录保留并标记为被已授权重试替代。模型核验日志仅记录主机、HTTP状态和响应情况，不保存密钥或请求正文。
+
+这不是172街道×两类设施的全量重跑，也不表示当前外部模型必然复现历史数字。用于验证的单任务输出单独保存在experiments/outputs/independence-20261215，不能混入正式批次。
+
+新入口已修复导入配置前的输出路径初始化，避免重新创建旧outputs。请使用experiments下的批次入口及results/draw编号入口；原scripts中固定读旧路径的旧命令不在本次新入口验证范围，需要追溯时从压缩包恢复到独立目录。
+
+来源记录中的旧outputs/final_outputs路径仅是生成时来源，已在results/data/图表来源清单.json中补充对应压缩包成员与SHA256。新图表执行从experiments/outputs与results归档副本读取，不回读被删除的目录。验证日志与删除证据见backups/20261215_outputs_retirement/隔离验证结果.json及删除前核验.json。
+
+## 2026-12-15原scripts目录已退役
+
+已删除20个核验过的重复原脚本；10个补充实验/规则审计工具迁入experiments/ego；19个旧稿、旧图、旧归档及原共享依赖脚本保存到backups/20261215_scripts_retirement/unused_originals。原scripts目录已清空并移除。
+
+13个数据导入与基础处理脚本已在data/preprocess。正式实验仍用experiments根目录入口，正式制图制表仍用results/draw编号入口和内部_source副本，不使用备份目录中的旧脚本。原始源文件路径仅保留作追溯，已在来源清单中登记对应压缩包。
+
+10个迁入工具--help、25个正式入口预览及2个实际统计/绘图任务通过，未重跑实验、调用模型或写入数据库。完整去向与校验记录见backups/20261215_scripts_retirement/处置计划与记录.json。

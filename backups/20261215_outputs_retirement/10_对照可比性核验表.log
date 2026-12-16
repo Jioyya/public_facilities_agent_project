@@ -1,0 +1,19 @@
+{
+  "任务": "10_对照可比性核验表",
+  "源脚本": "audit_chapter6_comparability.py",
+  "原始批次来源": [
+    "quota-citywide-20261126/PassB: A0,A1,A2",
+    "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+  ],
+  "原始记录目录": "E:\\公共服务设施布局优化项目\\project\\experiments\\outputs\\quota-citywide-20261126",
+  "附加输入": [
+    "PassB A2、PassA R0及审计"
+  ],
+  "输出内容": "comparability.csv：候选池数量、上限、计算口径；不能由数量相同证明候选身份一致",
+  "数据库要求": false,
+  "工作区": "E:\\公共服务设施布局优化项目\\project\\results\\data\\_work\\quota-citywide-20261126",
+  "发布位置": "fig或tab/quota-citywide-20261126/重绘与重算/10_对照可比性核验表/",
+  "说明": "原正式批次可使用已归档配套数据；新编号不复用旧诊断、旧复评或旧统计。"
+}
+pairs 170 candidate count matches 170 cap matches 170
+完成，发布图表文件数： 1

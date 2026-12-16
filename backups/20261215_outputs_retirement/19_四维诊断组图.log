@@ -1,0 +1,17 @@
+{
+  "任务": "19_四维诊断组图",
+  "源脚本": "compose_chapter6_diagnosis.py",
+  "原始批次来源": [
+    "quota-citywide-20261126派生图件或案例配置；详见inputs字段"
+  ],
+  "原始记录目录": "E:\\公共服务设施布局优化项目\\project\\experiments\\outputs\\quota-citywide-20261126",
+  "附加输入": [
+    "两设施map_city_bottomline/scale/access/quality.png"
+  ],
+  "输出内容": "F07_primary、F07_medical.png：已有四幅地图的拼接，不重新计算诊断",
+  "数据库要求": false,
+  "工作区": "E:\\公共服务设施布局优化项目\\project\\results\\data\\_work\\quota-citywide-20261126",
+  "发布位置": "fig或tab/quota-citywide-20261126/重绘与重算/19_四维诊断组图/",
+  "说明": "原正式批次可使用已归档配套数据；新编号不复用旧诊断、旧复评或旧统计。"
+}
+完成，发布图表文件数： 2

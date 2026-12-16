@@ -1,0 +1,22 @@
+{
+  "任务": "22_输入文件指纹与清单",
+  "源脚本": "freeze_chapter6_inputs.py",
+  "原始批次来源": [
+    "quota-citywide-20261126/PassB: A0,A1,A2",
+    "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+  ],
+  "原始记录目录": "E:\\公共服务设施布局优化项目\\project\\experiments\\outputs\\quota-citywide-20261126",
+  "附加输入": [
+    "两阶段原始运行文件及其参数；只登记文件，不冻结数据库"
+  ],
+  "输出内容": "input_inventory.json：参数、完成状态、任务数与文件指纹；不冻结数据库，保留data工作区，不属于论文图表",
+  "数据库要求": false,
+  "工作区": "E:\\公共服务设施布局优化项目\\project\\results\\data\\_work\\quota-citywide-20261126",
+  "发布位置": "fig或tab/quota-citywide-20261126/重绘与重算/22_输入文件指纹与清单/",
+  "说明": "原正式批次可使用已归档配套数据；新编号不复用旧诊断、旧复评或旧统计。"
+}
+小学A planned 172 status 172 completed 172 final 159 rounds {'R0': 158, 'R2': 1} arms {'A3_R0': {'ok': 159}, 'A3_R1': {'ok': 32}, 'A3_R2': {'ok': 32}}
+医疗A planned 172 status 172 completed 172 final 149 rounds {'R0': 99, 'R2': 49, 'R1': 1} arms {'A3_R0': {'ok': 149}, 'A3_R1': {'ok': 138}, 'A3_R2': {'ok': 138}}
+小学B planned 172 status 172 completed 172 final 0 rounds {} arms {'A0': {'pool_out_no_new': 127, 'ok': 32, 'empty': 13}, 'A1': {'pool_out_no_new': 127, 'ok': 32, 'empty': 13}, 'A2': {'pool_out_no_new': 127, 'ok': 32, 'empty': 13}}
+医疗B planned 172 status 172 completed 172 final 0 rounds {} arms {'A0': {'ok': 138, 'empty': 23, 'pool_out_no_new': 11}, 'A1': {'ok': 138, 'empty': 23, 'pool_out_no_new': 11}, 'A2': {'ok': 138, 'empty': 23, 'pool_out_no_new': 11}}
+完成，发布图表文件数： 0

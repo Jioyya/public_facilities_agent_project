@@ -1,0 +1,254 @@
+[
+  {
+    "source": "scripts/README.md",
+    "sha256": "88ab4747c79407cd717653370b5e9789c5c740b9e3b05b93cdd2c288516298e7"
+  },
+  {
+    "source": "scripts/chapter6/archive_acceptance.py",
+    "sha256": "f8b7fd8e5585f3c2b8b61aaacc563e33b38b26a790f6d06fae852e1e395bb461"
+  },
+  {
+    "source": "scripts/chapter6/assemble_chapter6.py",
+    "sha256": "288cbcfcbb8da9ffa9abf1c73df1f6d05b089959fa0e9f59c0172fb51aaa9045"
+  },
+  {
+    "source": "scripts/chapter6/audit_chapter6_comparability.py",
+    "sha256": "192f9dfd447ef5e9fe72ee74a2c1ca23fbbdcf67a58953762a8eccfd0bed7d69"
+  },
+  {
+    "source": "scripts/chapter6/audit_chapter6_models.py",
+    "sha256": "e6f7b209f48b08d26469c30fb4a66b6cad007d1ce5b584eb505ea47fb774c5ae"
+  },
+  {
+    "source": "scripts/chapter6/audit_chapter6_pairs.py",
+    "sha256": "a22c87dad27da3afcec3a25739f0cd4ef695a5859b809f3290e1c040820490a3"
+  },
+  {
+    "source": "scripts/chapter6/audit_chapter6_selection.py",
+    "sha256": "cbb55e129976590d6f24475043809e5a3787cdb467fd1a37511ac9c2c0b25526"
+  },
+  {
+    "source": "scripts/chapter6/audit_chapter6_streets.py",
+    "sha256": "27329daa4ce6537dd2b855cfdf568a7ac79d33b68ad831ce1d340b7cbb2a51c8"
+  },
+  {
+    "source": "scripts/chapter6/backup_chapter6_final_outputs.ps1",
+    "sha256": "055899f1ae1a71ab42678b298d747949d56594e55a7681f4f1410fa3022a4f6f"
+  },
+  {
+    "source": "scripts/chapter6/build_annex2_docx.py",
+    "sha256": "776479c6fdd3736afbab6277ef4b565ca258510f32e3d0a39bec7b530b093ba7"
+  },
+  {
+    "source": "scripts/chapter6/build_annex2_rounds_docx.py",
+    "sha256": "4dc4a0d63f306d6aa346609a7f2c31f8aa560c733bfb5452582bda21f1fe1d7f"
+  },
+  {
+    "source": "scripts/chapter6/build_chapter6_docx.py",
+    "sha256": "4e762605baa76623f573b7031e3714f5cce41f0bda243f03fc70d02b77c2fdbe"
+  },
+  {
+    "source": "scripts/chapter6/build_chapter6_quota_docx.py",
+    "sha256": "2bb85de6458017c157f1407c979c2dffab476d5006794d9b47b7d4b15e8cb372"
+  },
+  {
+    "source": "scripts/chapter6/compose_chapter6_diagnosis.py",
+    "sha256": "8c84116ad6e26f9e8a6e15789db610289dc7658001616f960d414fb5e3178a55"
+  },
+  {
+    "source": "scripts/chapter6/compose_chapter6_map_pairs.py",
+    "sha256": "9863688acc0ab694ceb4f013ad7e965845e1e793b69c3428026dcb6b646e251e"
+  },
+  {
+    "source": "scripts/chapter6/draft_chapter6_twofacility.py",
+    "sha256": "257cc4d291d0b660eee21fdc5f9fdf49667d4b4a8c1ffde6dd35a7df66447bb5"
+  },
+  {
+    "source": "scripts/chapter6/draw_ch6_case_maps.py",
+    "sha256": "7fe0767932f042882a238e8932c40b9c5f4cafba07019112ba3f012de581b7a7"
+  },
+  {
+    "source": "scripts/chapter6/draw_ch6_design_figures.py",
+    "sha256": "4a99240cd7aaee3b48e51141d327661737a1e9007beac25796c42d6a828425b0"
+  },
+  {
+    "source": "scripts/chapter6/draw_ch6_fig3_agents.py",
+    "sha256": "b75f1d99b93a31784af80b9127c447e8640984d6bb1193a9133a1d06919e59b0"
+  },
+  {
+    "source": "scripts/chapter6/draw_chapter6_mechanisms.py",
+    "sha256": "f68c09d0073ede31950c5fabde985a97dbb89ace2f559845f5cac48672b3f9e4"
+  },
+  {
+    "source": "scripts/chapter6/draw_quota_case_panels.py",
+    "sha256": "a03fcfb7f68b8b4b6f15b5dc6cf806d6e9b1e175f2795f257fb50a7e1b6c59ea"
+  },
+  {
+    "source": "scripts/chapter6/export_case_buffers.py",
+    "sha256": "7f4b5e261aac335b31ef83c15722f20954fafb6033808ba6412e1ede8d22a7fb"
+  },
+  {
+    "source": "scripts/chapter6/export_chapter6.py",
+    "sha256": "97e997988dcfde3b0d132a40e5111cf7f88ad1a1324622364b91994621840958"
+  },
+  {
+    "source": "scripts/chapter6/freeze_chapter6_inputs.py",
+    "sha256": "3074e135d433d54dbb67386eb6dd8f957a5bef85d327bace3d348494c2451186"
+  },
+  {
+    "source": "scripts/chapter6/package_chapter6_revision.py",
+    "sha256": "971bfa0710df688e5a765b7bd0b50c015cf4eef51d8ab3a5db2040f6cde6a59b"
+  },
+  {
+    "source": "scripts/chapter6/plot_case_trajectories.py",
+    "sha256": "cc3ab843e8961602d1e955570b4b9ead02fcbd498a40468ce3b557aa2e136b18"
+  },
+  {
+    "source": "scripts/chapter6/plot_chapter6_verified.py",
+    "sha256": "7cf3ad5b10f35d22ffac4e11d79531cba209bbff6eaa21ba05b7762bdb585b59"
+  },
+  {
+    "source": "scripts/chapter6/plot_city_maps.py",
+    "sha256": "09c08da2273b534e518ee509e3b4ab6b1a5036ab7becb252ae9528071a07729a"
+  },
+  {
+    "source": "scripts/chapter6/plot_selection_maps.py",
+    "sha256": "81e464ac2c1918a83a2287a836e56e2e5de62bfbc3d006f644a1bbbe6cc1b365"
+  },
+  {
+    "source": "scripts/chapter6/plot_summary_charts.py",
+    "sha256": "8fef8e83e6ba7024f5ee340596324cb5aa554cdd9c231f507575d375759ab315"
+  },
+  {
+    "source": "scripts/chapter6/redraw_chapter6_paired.py",
+    "sha256": "4058d2829f9664b526a20f0266f64ec2291f51b3360d246ea1863f493615e4b8"
+  },
+  {
+    "source": "scripts/chapter6/render_chapter6_pdf.py",
+    "sha256": "5bb775f9c56b178a3a1f59930b344134784075a514bb676097ff4408c34441a4"
+  },
+  {
+    "source": "scripts/chapter6/review_merged_panel.py",
+    "sha256": "64402c9cbc89318e2ca481822fc251d35b648f178c0af8711f487493aae7884b"
+  },
+  {
+    "source": "scripts/chapter6/verify_quota_case_panels.py",
+    "sha256": "2b2076e744cfff2791b3907acb9a717119587563d36f17e4c57ca214e8588ffd"
+  },
+  {
+    "source": "scripts/data_import/create_source_record.py",
+    "sha256": "54206ff1f227b2d76aa7fb202c7ff00d13202160860e1d225dd643d1ec9b1738"
+  },
+  {
+    "source": "scripts/data_import/import_dem_30m.py",
+    "sha256": "777eb96e28f618cdff03d9673c37ac0bdd2cf6d111276c1432a0438e826dfdca"
+  },
+  {
+    "source": "scripts/data_import/import_eco_constraints.py",
+    "sha256": "ac3748824d0ae29f242228cae8696329677cac393369d4be1c7612dafdf23e6a"
+  },
+  {
+    "source": "scripts/data_import/import_edu_shp.py",
+    "sha256": "2c6fc2cd8b086b1b95489c3cac1b9213d3e95bfa994cfd679e19a53cd68977fa"
+  },
+  {
+    "source": "scripts/data_import/import_pop_age.py",
+    "sha256": "5c02446da8ba88e74873ce3d95825857e54538e5ef87d68dfdb95a2b424fb2e5"
+  },
+  {
+    "source": "scripts/data_import/import_road_density_100m.py",
+    "sha256": "a47dc0c4b8358ad9b02005e32b978f52d7767b803409a998d98ee5eaa2a9fd7b"
+  },
+  {
+    "source": "scripts/oneoff_maintenance/apply_split_verdicts.py",
+    "sha256": "99070cc03ace175fd39501f995dd649ee5e543982c85b6ebe48b4dd77f16e7f4"
+  },
+  {
+    "source": "scripts/oneoff_maintenance/classify_junior_senior.py",
+    "sha256": "b8598ead196bac4cb43c304d13a71068328ea517d6f61b967753e311b0763a68"
+  },
+  {
+    "source": "scripts/oneoff_maintenance/deactivate_edu_noise.py",
+    "sha256": "33c232b8aabf8fdfd240a6c7c2df8b47eac9191a0ce7092185f257608045eacf"
+  },
+  {
+    "source": "scripts/oneoff_maintenance/deactivate_edu_pending7.py",
+    "sha256": "e6e0cc6fe51376bd8d84b1bb64efd4d7983622991c83a2935b35b2cf76bdf72d"
+  },
+  {
+    "source": "scripts/oneoff_maintenance/extract_pareto.py",
+    "sha256": "d23efc6c4d32028be839f94f1c957159b1716314fe0c3b556d9d41032575be27"
+  },
+  {
+    "source": "scripts/oneoff_maintenance/regen_diag_figures.py",
+    "sha256": "10ad3cda051d591fa79470fcaf718f44627e103759a83442840376d5bc039a0a"
+  },
+  {
+    "source": "scripts/runners/audit_radius_rules.py",
+    "sha256": "650bfa0fd6d25d838c6d8a06061358dca78761a86864a5b29b94689d6433be8c"
+  },
+  {
+    "source": "scripts/runners/build_final_ablation_design.py",
+    "sha256": "d1615dbed02b659f44f4110dc6d49af263efd78926e0eb8efd3c9d6662ba4f6d"
+  },
+  {
+    "source": "scripts/runners/build_graph_cache.py",
+    "sha256": "8666bdfde6fe2c4e0a3935d98ea348ec28cdeaf29cd1153ae6a172848c1d7eb4"
+  },
+  {
+    "source": "scripts/runners/build_graph_cache_all.py",
+    "sha256": "53b8d48668e865205e21d0df9b095e68d705a04e7a21beab953944e59d28291a"
+  },
+  {
+    "source": "scripts/runners/compare_citywide_radius.py",
+    "sha256": "31b612016b95aca177cf4a56748b5f51d1e90a5ae4d361551d3857077f61fa55"
+  },
+  {
+    "source": "scripts/runners/compare_radius_panel.py",
+    "sha256": "c419090af798acff3c6b69263335a365201e6a4d191e681652e184a8d3cb9d0d"
+  },
+  {
+    "source": "scripts/runners/plot_ablation_charts.py",
+    "sha256": "c1bd7e0497856d65ca8e45a8966f1225be6f88af28c5b9df87f72c8a560c1216"
+  },
+  {
+    "source": "scripts/runners/probe_radius_resolve.py",
+    "sha256": "d09bb33349b832967264c5125b15b3171aacc829e754f8242700174c81152f8f"
+  },
+  {
+    "source": "scripts/runners/run_ablation_panel.py",
+    "sha256": "b798bdccd90d2c54bc891e37873392b12a8e3c25c8b4e806caaec49557b4abfd"
+  },
+  {
+    "source": "scripts/runners/run_citywide.py",
+    "sha256": "376cbc18845d74e2001de8d7283350103a447c70546b8a7665c7376797a66340"
+  },
+  {
+    "source": "scripts/runners/run_loop_panel.py",
+    "sha256": "17ba1f2189641dc10727c4d0c2e9ffb6393ac52305e29d589066e99a8a140b76"
+  },
+  {
+    "source": "scripts/runners/run_param_sweep.py",
+    "sha256": "b2b8a91fa808604331e2fef79902c4bf92b696e969bb8f37ea1bba8d10a7a7ad"
+  },
+  {
+    "source": "scripts/runners/run_radius_panel.py",
+    "sha256": "f930552ae0b26e482760ae2b235e0feb306c1fa69192703a29ca82bf66341c11"
+  },
+  {
+    "source": "scripts/runners/select_citywide.py",
+    "sha256": "b24016fb0ba1e4caeda9ef5fb624b43ab75a34a52f0950e97068f53af9e98e1f"
+  },
+  {
+    "source": "scripts/runners/smoke_llm_loop.py",
+    "sha256": "4d5acc464e9b32173d8151142f817aae03d4b58d4af0c72882194af5c389d009"
+  },
+  {
+    "source": "scripts/runners/smoke_radius_channel.py",
+    "sha256": "cc626638f9cfb5f1a70aa2afb5e84e5c627a27b8afff6f3f32d6ecd06201cad0"
+  },
+  {
+    "source": "scripts/runners/validate_network.py",
+    "sha256": "ce769227ef8db3645e0d9d2243af543b21f3e1bd292a6f4444b50cd36ded6039"
+  }
+]

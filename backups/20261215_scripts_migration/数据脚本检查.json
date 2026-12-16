@@ -1,0 +1,59 @@
+{
+  "compile_checks": [
+    {
+      "脚本": "apply_split_verdicts.py",
+      "语法及项目根目录检查": "通过"
+    },
+    {
+      "脚本": "build_graph_cache.py",
+      "语法及项目根目录检查": "通过"
+    },
+    {
+      "脚本": "build_graph_cache_all.py",
+      "语法及项目根目录检查": "通过"
+    },
+    {
+      "脚本": "classify_junior_senior.py",
+      "语法及项目根目录检查": "通过"
+    },
+    {
+      "脚本": "create_source_record.py",
+      "语法及项目根目录检查": "通过"
+    },
+    {
+      "脚本": "deactivate_edu_noise.py",
+      "语法及项目根目录检查": "通过"
+    },
+    {
+      "脚本": "deactivate_edu_pending7.py",
+      "语法及项目根目录检查": "通过"
+    },
+    {
+      "脚本": "import_dem_30m.py",
+      "语法及项目根目录检查": "通过"
+    },
+    {
+      "脚本": "import_eco_constraints.py",
+      "语法及项目根目录检查": "通过"
+    },
+    {
+      "脚本": "import_edu_shp.py",
+      "语法及项目根目录检查": "通过"
+    },
+    {
+      "脚本": "import_pop_age.py",
+      "语法及项目根目录检查": "通过"
+    },
+    {
+      "脚本": "import_road_density_100m.py",
+      "语法及项目根目录检查": "通过"
+    },
+    {
+      "脚本": "validate_network.py",
+      "语法及项目根目录检查": "通过"
+    }
+  ],
+  "help_checks": 6,
+  "database_writes_performed": false,
+  "legacy_outputs_recreated": false
+}

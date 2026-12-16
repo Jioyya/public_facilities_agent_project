@@ -1,0 +1,1 @@
+{"run_id": "independence-20261215", "street_name": "关东街道", "facility_type": "小学", "completed": false, "stage_status": {"diagnosis": "ok", "optimization": "not_applicable", "loop": "pending", "error": "URLError: <urlopen error [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。>"}, "elapsed_s": 5.76}

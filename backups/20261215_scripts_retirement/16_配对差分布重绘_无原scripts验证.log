@@ -1,0 +1,46 @@
+Font 'default' does not have a glyph for '\u89c4' [U+89c4], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u5219' [U+5219], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u670d' [U+670d], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u52a1' [U+52a1], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u534a' [U+534a], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u5f84' [U+5f84], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u5916' [U+5916], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u5360' [U+5360], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u6bd4' [U+6bd4], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\uff08' [U+ff08], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u767e' [U+767e], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u5206' [U+5206], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u70b9' [U+70b9], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\uff09' [U+ff09], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u89c4' [U+89c4], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u5219' [U+5219], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u670d' [U+670d], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u52a1' [U+52a1], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u534a' [U+534a], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u5f84' [U+5f84], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u5916' [U+5916], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u5360' [U+5360], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u6bd4' [U+6bd4], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\uff08' [U+ff08], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u767e' [U+767e], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u5206' [U+5206], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\u70b9' [U+70b9], substituting with a dummy symbol.
+Font 'default' does not have a glyph for '\uff09' [U+ff09], substituting with a dummy symbol.
+{
+  "任务": "16_配对差分布重绘",
+  "源脚本": "redraw_chapter6_paired.py",
+  "原始批次来源": [
+    "quota-citywide-20261126/PassB: A0,A1,A2",
+    "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+  ],
+  "原始记录目录": "E:\\公共服务设施布局优化项目\\project\\experiments\\outputs\\quota-citywide-20261126",
+  "附加输入": [
+    "两设施table_6-9.csv（配对指标汇总），不是原始results直接成图"
+  ],
+  "输出内容": "两设施fig_6-5.png：覆盖、基尼、重点群体、出行、半径外占比、点数的中位差及四分位区间",
+  "数据库要求": false,
+  "工作区": "E:\\公共服务设施布局优化项目\\project\\results\\data\\_work\\quota-citywide-20261126",
+  "发布位置": "fig或tab/quota-citywide-20261126/重绘与重算/16_配对差分布重绘/",
+  "说明": "原正式批次可使用已归档配套数据；新编号不复用旧诊断、旧复评或旧统计。"
+}
+完成，发布图表文件数： 2

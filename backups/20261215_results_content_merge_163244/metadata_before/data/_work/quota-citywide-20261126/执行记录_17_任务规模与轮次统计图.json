@@ -1,0 +1,13 @@
+{
+  "task": "17_任务规模与轮次统计图",
+  "run_id": "quota-citywide-20261126",
+  "source": "plot_chapter6_verified.py",
+  "published": [
+    "fig\\quota-citywide-20261126\\重绘与重算\\17_任务规模与轮次统计图\\F05_status.png",
+    "fig\\quota-citywide-20261126\\重绘与重算\\17_任务规模与轮次统计图\\F06_ks.png",
+    "fig\\quota-citywide-20261126\\重绘与重算\\17_任务规模与轮次统计图\\F09_rejection.png",
+    "fig\\quota-citywide-20261126\\重绘与重算\\17_任务规模与轮次统计图\\F12_rounds.png"
+  ],
+  "at": "2026-12-15T11:50:45+0800",
+  "workspace": "E:\\公共服务设施布局优化项目\\project\\results\\data\\_work\\quota-citywide-20261126"
+}

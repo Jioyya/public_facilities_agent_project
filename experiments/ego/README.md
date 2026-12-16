@@ -67,3 +67,106 @@ python experiments/ego/wuhan-formal-a-pilot_PassA_A3_R0-R1-R2.py --run-id pilot-
 已将现存批次runner直接产生的manifest.json、status.jsonl、results.jsonl、results.csv和audit.jsonl复制到experiments/outputs/ego/原批次名/对应Pass/，仅复制实际存在文件。没有复制图片、统计表、复评文件或文档，也没有恢复先前已删除的测试批次。
 
 脚本依赖上一级_batch_runner.py和_batch_engine.py，以及原project/synplan和运行环境。此目录用于追溯与重新执行旧批次，不保证当前代码、数据库和外部模型能够逐项重现历史数字。
+
+## 2026-12-15迁入的补充实验与维护工具（10个）
+
+这些是可复用的通用工具，不是新建历史批次，也不属于正式quota-citywide-20261126的执行入口。原先缺失的面板/基线改为显式必填参数；不编造历史输入。除帮助检查外，本次未运行计算、写库或模型调用。
+
+| 脚本 | 用途 | 需要的数据及执行行为 |
+| --- | --- | --- |
+| audit_radius_rules.py | 服务半径规则与绑定审计 | 数据库knowledge规则与绑定表；只读查询 |
+| probe_radius_resolve.py | 服务半径规则解析探查 | 数据库规则表；按源脚本设施列表解析 |
+| compare_citywide_radius.py | 三套市域结果CSV对照 | 必须显式提供--baseline、--agents、--radius；CSV包含street_name、facility_type、method、n_new及after_*指标 |
+| compare_radius_panel.py | 面板参数/半径通道的三组CSV对照 | 必须显式提供--baseline、--agents、--radius；不自动复用缺失的20261115历史文件 |
+| run_citywide.py | 通用诊断/优化/仿真跑批 | 数据库与空间/路网数据；真实执行可能持久化诊断、优化或闭环结果，不等同只读正式配对批次 |
+| run_loop_panel.py | 指定任务面板闭环 | --combos CSV至少含street_name、facility_type；真实运行会persist_loop写入数据库 |
+| run_param_sweep.py | 协商参数响应面扫描 | --combos面板CSV、--ref基线优化CSV均必填；可用--limit限制范围 |
+| run_radius_panel.py | 半径通道面板试验 | --combos CSV必填；按源程序启用半径/诊断智能体配置，不是正式A3白名单批次 |
+| smoke_llm_loop.py | 原机制LLM在环冒烟工具 | --panel基线面板CSV必填；源代码保留蔡店中学与龙泉医疗两个测试组合，不是关东小学授权验证；真实执行会访问配置的外部模型 |
+| smoke_radius_channel.py | 单任务半径通道开关测试 | --street和--facility必填；数据库与路网，不默认擅自使用旧中学组合 |
+
+### 补充工具的命令与输出
+
+从project根目录运行，使用已配置依赖的Python。每个工具均支持--help；没有共同的--dry-run或--run-id参数，须以各脚本帮助为准。下列命令除--help外可能实际计算、写库或调用外部服务，不是建议批量立即执行的操作。
+
+#### audit_radius_rules.py
+
+```powershell
+python experiments/ego/audit_radius_rules.py
+```
+
+日志和结果根目录：`experiments/outputs/ego/supplementary/audit_radius_rules/`。
+
+#### probe_radius_resolve.py
+
+```powershell
+python experiments/ego/probe_radius_resolve.py
+```
+
+日志和结果根目录：`experiments/outputs/ego/supplementary/probe_radius_resolve/`。
+
+#### compare_citywide_radius.py
+
+```powershell
+python experiments/ego/compare_citywide_radius.py --baseline 原始基线.csv --agents 协商结果.csv --radius 半径结果.csv
+```
+
+日志和结果根目录：`experiments/outputs/ego/supplementary/compare_citywide_radius/`。
+
+#### compare_radius_panel.py
+
+```powershell
+python experiments/ego/compare_radius_panel.py --baseline 原始基线.csv --agents 参数结果.csv --radius 半径结果.csv
+```
+
+日志和结果根目录：`experiments/outputs/ego/supplementary/compare_radius_panel/`。
+
+#### run_citywide.py
+
+```powershell
+python experiments/ego/run_citywide.py --help
+```
+
+日志和结果根目录：`experiments/outputs/ego/supplementary/run_citywide/`。批次状态位于其citywide子目录；数据库表写入仍按原执行阶段发生。
+
+#### run_loop_panel.py
+
+```powershell
+python experiments/ego/run_loop_panel.py --combos 面板.csv --limit 1
+```
+
+日志和结果根目录：`experiments/outputs/ego/supplementary/run_loop_panel/`。闭环导出位于其loop子目录，并可能写入数据库。
+
+#### run_param_sweep.py
+
+```powershell
+python experiments/ego/run_param_sweep.py --combos 面板.csv --ref 基线.csv --limit 1
+```
+
+日志和结果根目录：`experiments/outputs/ego/supplementary/run_param_sweep/`。扫描点CSV与summary.txt直接写入该根目录。
+
+#### run_radius_panel.py
+
+```powershell
+python experiments/ego/run_radius_panel.py --combos 面板.csv --limit 1
+```
+
+日志和结果根目录：`experiments/outputs/ego/supplementary/run_radius_panel/`。面板输出为该目录的radius_panel.csv。
+
+#### smoke_llm_loop.py
+
+```powershell
+python experiments/ego/smoke_llm_loop.py --panel 半径基线面板.csv
+```
+
+日志和结果根目录：`experiments/outputs/ego/supplementary/smoke_llm_loop/`。
+
+#### smoke_radius_channel.py
+
+```powershell
+python experiments/ego/smoke_radius_channel.py --street 关东街道 --facility 小学
+```
+
+日志和结果根目录：`experiments/outputs/ego/supplementary/smoke_radius_channel/`。
+
+路径、日志和输入参数经过适配，计算公式及工具用途未改成正式批次口径。原始版本和前后SHA256保存在backups/20261215_scripts_migration及scripts_retirement。源程序对CLI设施名称和旧数据库表的兼容性仍需按实际数据确认，帮助检查通过不表示已重跑这些补充试验。

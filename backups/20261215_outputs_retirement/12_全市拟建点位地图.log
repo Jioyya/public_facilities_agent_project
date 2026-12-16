@@ -1,0 +1,26 @@
+{
+  "任务": "12_全市拟建点位地图",
+  "源脚本": "plot_city_maps.py",
+  "原始批次来源": [
+    "quota-citywide-20261126/PassB: A0,A1,A2",
+    "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+  ],
+  "原始记录目录": "E:\\公共服务设施布局优化项目\\project\\experiments\\outputs\\quota-citywide-20261126",
+  "附加输入": [
+    "merged-review-A0至A3.json的new_points；数据库街道和现状设施"
+  ],
+  "输出内容": "city_layout_A0至A3_设施.png：市级方案点位与现状设施分布",
+  "数据库要求": true,
+  "工作区": "E:\\公共服务设施布局优化项目\\project\\results\\data\\_work\\quota-citywide-20261126",
+  "发布位置": "fig或tab/quota-citywide-20261126/重绘与重算/12_全市拟建点位地图/",
+  "说明": "原正式批次可使用已归档配套数据；新编号不复用旧诊断、旧复评或旧统计。"
+}
+saved outputs\experiments\quota-citywide-20261126\figures\city_layout_A0_小学.png
+saved outputs\experiments\quota-citywide-20261126\figures\city_layout_A0_基层医疗卫生机构.png
+saved outputs\experiments\quota-citywide-20261126\figures\city_layout_A1_小学.png
+saved outputs\experiments\quota-citywide-20261126\figures\city_layout_A1_基层医疗卫生机构.png
+saved outputs\experiments\quota-citywide-20261126\figures\city_layout_A2_小学.png
+saved outputs\experiments\quota-citywide-20261126\figures\city_layout_A2_基层医疗卫生机构.png
+saved outputs\experiments\quota-citywide-20261126\figures\city_layout_A3_小学.png
+saved outputs\experiments\quota-citywide-20261126\figures\city_layout_A3_基层医疗卫生机构.png
+完成，发布图表文件数： 8

@@ -1,2 +1,0 @@
-﻿facility_id,name,lon,lat,location,supply_query_buffer_m,street_walk_threshold_m,policy_service_radius_m
-fac_012594,武汉市新洲区双柳街双铺村卫生室,114.6137822,30.60854757,街道外查询缓冲区,1250.0,1250.0,1000.0

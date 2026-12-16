@@ -1,0 +1,11 @@
+{
+  "task": "18_实验与规则路径示意图",
+  "run_id": "quota-citywide-20261126",
+  "source": "draw_chapter6_mechanisms.py",
+  "published": [
+    "fig\\quota-citywide-20261126\\chapter6_freeze\\figures\\F01_experiment.png",
+    "fig\\quota-citywide-20261126\\chapter6_freeze\\figures\\F02_rules.png"
+  ],
+  "at": "2026-12-15T11:50:47+0800",
+  "workspace": "E:\\公共服务设施布局优化项目\\project\\results\\data\\_work\\quota-citywide-20261126"
+}

@@ -1,0 +1,19 @@
+{
+  "can_delete": true,
+  "checks": [
+    {
+      "folder": "outputs",
+      "files": 838,
+      "archive_sha256": "3d5f77b3b37fbe2a060fd8868444122a0d69ebffabede9b9ac0cddc8c5e5c202",
+      "isolated_matches_archive": true
+    },
+    {
+      "folder": "final_outputs",
+      "files": 508,
+      "archive_sha256": "789dc826a0238ed61d248802ae62b2d41196dc1040d9f28926e98955ae3f7045",
+      "isolated_matches_archive": true
+    }
+  ],
+  "validation_report": "隔离验证结果.json",
+  "scope": "只删除两个已隔离原目录，保留压缩包、新实验输出与图表"
+}

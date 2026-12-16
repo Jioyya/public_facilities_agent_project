@@ -1,0 +1,18 @@
+{
+  "任务": "17_任务规模与轮次统计图",
+  "源脚本": "plot_chapter6_verified.py",
+  "原始批次来源": [
+    "quota-citywide-20261126/PassB: A0,A1,A2",
+    "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+  ],
+  "原始记录目录": "E:\\公共服务设施布局优化项目\\project\\experiments\\outputs\\quota-citywide-20261126",
+  "附加输入": [
+    "street_reconciliation.csv、point_transitions.csv；原脚本F09固定绘制7项间距冲突与8项零边际"
+  ],
+  "输出内容": "F05_status、F06_ks、F12_rounds、F09_rejection.png；F09是固定正式批次数值，仅允许原正式编号",
+  "数据库要求": false,
+  "工作区": "E:\\公共服务设施布局优化项目\\project\\results\\data\\_work\\quota-citywide-20261126",
+  "发布位置": "fig或tab/quota-citywide-20261126/重绘与重算/17_任务规模与轮次统计图/",
+  "说明": "原正式批次可使用已归档配套数据；新编号不复用旧诊断、旧复评或旧统计。"
+}
+完成，发布图表文件数： 4

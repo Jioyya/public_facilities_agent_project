@@ -1,0 +1,12 @@
+{
+  "task": "20_全市地图对照组图",
+  "run_id": "quota-citywide-20261126",
+  "source": "compose_chapter6_map_pairs.py",
+  "published": [
+    "fig\\quota-citywide-20261126\\重绘与重算\\20_全市地图对照组图\\chapter6_freeze\\figures\\paired_city_layout.png",
+    "fig\\quota-citywide-20261126\\重绘与重算\\20_全市地图对照组图\\chapter6_freeze\\figures\\paired_city_selection.png",
+    "fig\\quota-citywide-20261126\\重绘与重算\\20_全市地图对照组图\\chapter6_freeze\\figures\\paired_status.png"
+  ],
+  "at": "2026-12-15T11:50:54+0800",
+  "workspace": "E:\\公共服务设施布局优化项目\\project\\results\\data\\_work\\quota-citywide-20261126"
+}

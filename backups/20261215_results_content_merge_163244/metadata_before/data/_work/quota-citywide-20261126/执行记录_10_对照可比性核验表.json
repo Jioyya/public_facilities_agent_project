@@ -1,0 +1,10 @@
+{
+  "task": "10_对照可比性核验表",
+  "run_id": "quota-citywide-20261126",
+  "source": "audit_chapter6_comparability.py",
+  "published": [
+    "tab\\quota-citywide-20261126\\重绘与重算\\10_对照可比性核验表\\comparability.csv"
+  ],
+  "at": "2026-12-15T11:50:35+0800",
+  "workspace": "E:\\公共服务设施布局优化项目\\project\\results\\data\\_work\\quota-citywide-20261126"
+}

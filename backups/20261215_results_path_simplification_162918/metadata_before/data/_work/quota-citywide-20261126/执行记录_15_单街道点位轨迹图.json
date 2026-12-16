@@ -1,0 +1,10 @@
+{
+  "task": "15_单街道点位轨迹图",
+  "run_id": "quota-citywide-20261126",
+  "source": "plot_case_trajectories.py",
+  "published": [
+    "fig\\quota-citywide-20261126\\重绘与重算\\15_单街道点位轨迹图\\experiments\\quota-citywide-20261126\\figures\\case_粮道街街道_基层医疗卫生机构_trajectory.png"
+  ],
+  "at": "2026-12-15T11:51:11+0800",
+  "workspace": "E:\\公共服务设施布局优化项目\\project\\results\\data\\_work\\quota-citywide-20261126"
+}

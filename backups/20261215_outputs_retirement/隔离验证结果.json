@@ -1,0 +1,160 @@
+{
+  "tests": [
+    {
+      "name": "08_配对统计与点位流转底表",
+      "exit_code": 0,
+      "error": null,
+      "seconds": 10.2,
+      "log": "E:\\公共服务设施布局优化项目\\project\\backups\\20261215_outputs_retirement\\08_配对统计与点位流转底表.log",
+      "legacy_paths_recreated": [],
+      "passed": true
+    },
+    {
+      "name": "09_LLM配置与提案审计表",
+      "exit_code": 0,
+      "error": null,
+      "seconds": 0.94,
+      "log": "E:\\公共服务设施布局优化项目\\project\\backups\\20261215_outputs_retirement\\09_LLM配置与提案审计表.log",
+      "legacy_paths_recreated": [],
+      "passed": true
+    },
+    {
+      "name": "10_对照可比性核验表",
+      "exit_code": 0,
+      "error": null,
+      "seconds": 0.45,
+      "log": "E:\\公共服务设施布局优化项目\\project\\backups\\20261215_outputs_retirement\\10_对照可比性核验表.log",
+      "legacy_paths_recreated": [],
+      "passed": true
+    },
+    {
+      "name": "11_市级和轮次汇总图",
+      "exit_code": 0,
+      "error": null,
+      "seconds": 4.36,
+      "log": "E:\\公共服务设施布局优化项目\\project\\backups\\20261215_outputs_retirement\\11_市级和轮次汇总图.log",
+      "legacy_paths_recreated": [],
+      "passed": true
+    },
+    {
+      "name": "16_配对差分布重绘",
+      "exit_code": 0,
+      "error": null,
+      "seconds": 3.92,
+      "log": "E:\\公共服务设施布局优化项目\\project\\backups\\20261215_outputs_retirement\\16_配对差分布重绘.log",
+      "legacy_paths_recreated": [],
+      "passed": true
+    },
+    {
+      "name": "17_任务规模与轮次统计图",
+      "exit_code": 0,
+      "error": null,
+      "seconds": 2.59,
+      "log": "E:\\公共服务设施布局优化项目\\project\\backups\\20261215_outputs_retirement\\17_任务规模与轮次统计图.log",
+      "legacy_paths_recreated": [],
+      "passed": true
+    },
+    {
+      "name": "18_实验与规则路径示意图",
+      "exit_code": 0,
+      "error": null,
+      "seconds": 1.41,
+      "log": "E:\\公共服务设施布局优化项目\\project\\backups\\20261215_outputs_retirement\\18_实验与规则路径示意图.log",
+      "legacy_paths_recreated": [],
+      "passed": true
+    },
+    {
+      "name": "19_四维诊断组图",
+      "exit_code": 0,
+      "error": null,
+      "seconds": 1.01,
+      "log": "E:\\公共服务设施布局优化项目\\project\\backups\\20261215_outputs_retirement\\19_四维诊断组图.log",
+      "legacy_paths_recreated": [],
+      "passed": true
+    },
+    {
+      "name": "20_全市地图对照组图",
+      "exit_code": 0,
+      "error": null,
+      "seconds": 6.45,
+      "log": "E:\\公共服务设施布局优化项目\\project\\backups\\20261215_outputs_retirement\\20_全市地图对照组图.log",
+      "legacy_paths_recreated": [],
+      "passed": true
+    },
+    {
+      "name": "22_输入文件指纹与清单",
+      "exit_code": 0,
+      "error": null,
+      "seconds": 0.94,
+      "log": "E:\\公共服务设施布局优化项目\\project\\backups\\20261215_outputs_retirement\\22_输入文件指纹与清单.log",
+      "legacy_paths_recreated": [],
+      "passed": true
+    },
+    {
+      "name": "12_全市拟建点位地图",
+      "exit_code": 0,
+      "error": null,
+      "seconds": 13.33,
+      "log": "E:\\公共服务设施布局优化项目\\project\\backups\\20261215_outputs_retirement\\12_全市拟建点位地图.log",
+      "legacy_paths_recreated": [],
+      "passed": true
+    },
+    {
+      "name": "15_粮道街医疗实际地图",
+      "exit_code": 0,
+      "error": null,
+      "seconds": 2.3,
+      "log": "E:\\公共服务设施布局优化项目\\project\\backups\\20261215_outputs_retirement\\15_粮道街医疗实际地图.log",
+      "legacy_paths_recreated": [],
+      "passed": true
+    },
+    {
+      "name": "实验_PassB_关东小学_正式搜索参数",
+      "exit_code": 0,
+      "error": null,
+      "seconds": 31.23,
+      "log": "E:\\公共服务设施布局优化项目\\project\\backups\\20261215_outputs_retirement\\实验_PassB_关东小学_正式搜索参数.log",
+      "legacy_paths_recreated": [],
+      "passed": true
+    },
+    {
+      "name": "实验_PassA_关东小学_LLM协商反馈",
+      "exit_code": 2,
+      "error": null,
+      "seconds": 7.11,
+      "log": "E:\\公共服务设施布局优化项目\\project\\backups\\20261215_outputs_retirement\\实验_PassA_关东小学_LLM协商反馈.log",
+      "legacy_paths_recreated": [],
+      "passed": false,
+      "superseded_by_authorized_retry": true
+    },
+    {
+      "name": "实验_PassA_关东小学_LLM协商反馈_已授权重试",
+      "exit_code": 0,
+      "error": null,
+      "seconds": 203.44,
+      "log": "E:\\公共服务设施布局优化项目\\project\\backups\\20261215_outputs_retirement\\实验_PassA_关东小学_LLM协商反馈_已授权重试.log",
+      "legacy_paths_recreated": [],
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "scope": "代表性真实执行，非全市全量重跑；原始目录被移开且Python读取被拦截",
+  "successful_test_count": 14,
+  "llm_host": "open.bigmodel.cn",
+  "successful_http_responses": 18,
+  "llm_request_log_contains_payload_or_credentials": false,
+  "actual_a3_rounds": [
+    "R0",
+    "R1",
+    "R2"
+  ],
+  "llm_validation_scope": "用户已明确授权，关东街道小学1项，非全市全量重跑",
+  "original_folders_deleted": true,
+  "legacy_folders_unavailable_during_retry": true,
+  "original_folders_restored": false,
+  "deleted_at": "2026-12-15T12:05:06.826224+08:00",
+  "backups_retained": [
+    "outputs.zip",
+    "final_outputs.zip"
+  ]
+}

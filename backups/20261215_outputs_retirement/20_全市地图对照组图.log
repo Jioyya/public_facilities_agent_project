@@ -1,0 +1,17 @@
+{
+  "任务": "20_全市地图对照组图",
+  "源脚本": "compose_chapter6_map_pairs.py",
+  "原始批次来源": [
+    "quota-citywide-20261126派生图件或案例配置；详见inputs字段"
+  ],
+  "原始记录目录": "E:\\公共服务设施布局优化项目\\project\\experiments\\outputs\\quota-citywide-20261126",
+  "附加输入": [
+    "两设施map_city_status；city_layout_A3；selection_map_A3"
+  ],
+  "输出内容": "paired_status、paired_city_layout、paired_city_selection.png：小学/医疗左右对照",
+  "数据库要求": false,
+  "工作区": "E:\\公共服务设施布局优化项目\\project\\results\\data\\_work\\quota-citywide-20261126",
+  "发布位置": "fig或tab/quota-citywide-20261126/重绘与重算/20_全市地图对照组图/",
+  "说明": "原正式批次可使用已归档配套数据；新编号不复用旧诊断、旧复评或旧统计。"
+}
+完成，发布图表文件数： 3

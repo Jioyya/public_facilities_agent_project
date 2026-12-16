@@ -1,0 +1,16 @@
+{
+  "task": "11_市级和轮次汇总图",
+  "run_id": "quota-citywide-20261126",
+  "source": "plot_summary_charts.py",
+  "published": [
+    "fig\\quota-citywide-20261126\\重绘与重算\\11_市级和轮次汇总图\\experiments\\quota-citywide-20261126\\figures\\summary_arms.png",
+    "fig\\quota-citywide-20261126\\重绘与重算\\11_市级和轮次汇总图\\experiments\\quota-citywide-20261126\\figures\\summary_ks.png",
+    "fig\\quota-citywide-20261126\\重绘与重算\\11_市级和轮次汇总图\\experiments\\quota-citywide-20261126\\figures\\summary_reject_A3_基层医疗卫生机构.png",
+    "fig\\quota-citywide-20261126\\重绘与重算\\11_市级和轮次汇总图\\experiments\\quota-citywide-20261126\\figures\\summary_reject_A3_小学.png",
+    "fig\\quota-citywide-20261126\\重绘与重算\\11_市级和轮次汇总图\\experiments\\quota-citywide-20261126\\figures\\summary_sankey_基层医疗卫生机构.png",
+    "fig\\quota-citywide-20261126\\重绘与重算\\11_市级和轮次汇总图\\experiments\\quota-citywide-20261126\\figures\\summary_sankey_小学.png",
+    "fig\\quota-citywide-20261126\\重绘与重算\\11_市级和轮次汇总图\\experiments\\quota-citywide-20261126\\figures\\summary_status.png"
+  ],
+  "at": "2026-12-15T11:50:39+0800",
+  "workspace": "E:\\公共服务设施布局优化项目\\project\\results\\data\\_work\\quota-citywide-20261126"
+}

@@ -1,5 +1,0 @@
-﻿pass_code,code,name,result
-Pass B,A0,A0 贪婪覆盖对照,该组结果
-Pass B,A1,A1 无规则多目标优化,该组结果
-Pass B,A2,A2 静态规则多目标优化,该组结果
-Pass A,A3,A3 完整协商与反馈方案,唯一终选

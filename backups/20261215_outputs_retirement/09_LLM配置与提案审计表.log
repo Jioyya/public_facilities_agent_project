@@ -1,0 +1,18 @@
+{
+  "任务": "09_LLM配置与提案审计表",
+  "源脚本": "audit_chapter6_models.py",
+  "原始批次来源": [
+    "quota-citywide-20261126/PassA: A3与适用轮次"
+  ],
+  "原始记录目录": "E:\\公共服务设施布局优化项目\\project\\experiments\\outputs\\quota-citywide-20261126",
+  "附加输入": [
+    "PassA的manifest、status、audit，六项LLM白名单"
+  ],
+  "输出内容": "model_task_evidence.csv：五街道六任务的配置、过程记录及采纳标识，不等于成功请求日志",
+  "数据库要求": false,
+  "工作区": "E:\\公共服务设施布局优化项目\\project\\results\\data\\_work\\quota-citywide-20261126",
+  "发布位置": "fig或tab/quota-citywide-20261126/重绘与重算/09_LLM配置与提案审计表/",
+  "说明": "原正式批次可使用已归档配套数据；新编号不复用旧诊断、旧复评或旧统计。"
+}
+configured 6 completed 6 accepted markers 3
+完成，发布图表文件数： 1

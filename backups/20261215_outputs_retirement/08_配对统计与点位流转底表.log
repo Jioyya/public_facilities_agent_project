@@ -1,0 +1,19 @@
+{
+  "任务": "08_配对统计与点位流转底表",
+  "源脚本": "audit_chapter6_pairs.py",
+  "原始批次来源": [
+    "quota-citywide-20261126/PassB: A0,A1,A2",
+    "quota-citywide-20261126/PassA: A3/R0,R1,R2"
+  ],
+  "原始记录目录": "E:\\公共服务设施布局优化项目\\project\\experiments\\outputs\\quota-citywide-20261126",
+  "附加输入": [
+    "两阶段results.jsonl；A2、A3_R0、A3终选和R1/R2点集"
+  ],
+  "输出内容": "paired_recheck.csv、point_transitions.csv：配对检验及各街道保留/新增/移除点数",
+  "数据库要求": false,
+  "工作区": "E:\\公共服务设施布局优化项目\\project\\results\\data\\_work\\quota-citywide-20261126",
+  "发布位置": "fig或tab/quota-citywide-20261126/重绘与重算/08_配对统计与点位流转底表/",
+  "说明": "原正式批次可使用已归档配套数据；新编号不复用旧诊断、旧复评或旧统计。"
+}
+paired summaries 18 street transitions 850
+完成，发布图表文件数： 2

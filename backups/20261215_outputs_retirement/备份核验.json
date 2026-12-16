@@ -1,0 +1,18 @@
+[
+  {
+    "folder": "outputs",
+    "files": 838,
+    "zip": "E:\\公共服务设施布局优化项目\\project\\backups\\20261215_outputs_retirement\\outputs.zip",
+    "zip_bytes": 785067516,
+    "zip_sha256": "3d5f77b3b37fbe2a060fd8868444122a0d69ebffabede9b9ac0cddc8c5e5c202",
+    "every_file_verified": true
+  },
+  {
+    "folder": "final_outputs",
+    "files": 508,
+    "zip": "E:\\公共服务设施布局优化项目\\project\\backups\\20261215_outputs_retirement\\final_outputs.zip",
+    "zip_bytes": 364497250,
+    "zip_sha256": "789dc826a0238ed61d248802ae62b2d41196dc1040d9f28926e98955ae3f7045",
+    "every_file_verified": true
+  }
+]

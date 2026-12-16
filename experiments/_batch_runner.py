@@ -3,6 +3,7 @@ from pathlib import Path
 from datetime import datetime
 import argparse
 import json
+import os
 import re
 import runpy
 import sys
@@ -53,6 +54,7 @@ def launch(batch):
     if missing:parser.error('；'.join(missing))
     if target.exists():parser.error('该阶段输出已存在，请使用新的--run-id；不会覆盖既有结果。')
     sys.path.insert(0,str(ROOT))
+    os.environ['SYNPLAN_OUTPUT_DIR']=str(outbase)
     from synplan import config
     config.OUTPUT_DIR=outbase
     for key,value in settings.items():setattr(config,key,value)

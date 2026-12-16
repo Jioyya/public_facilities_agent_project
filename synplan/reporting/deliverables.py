@@ -620,7 +620,7 @@ def build_05(root: Path) -> None:
         "- 历史对照：`outputs/diagnosis/recheck_historical_medical.csv`"
         "（0910 基线 delta 按「100m 像素中心 + 分学段适龄 + 路网主口径 vs 历史矩阵"
         " child 口径」归因）",
-        "- 矩阵层回归：`python scripts/validate_network.py`"
+        "- 矩阵层回归：`python data/preprocess/validate_network.py`"
         "（同源同缓存对拍，FAIL=0 验收）",
         "- 全链路复现：selfcheck → rule-audit → standards → edu-import → diagnose",
         " → optimize → simulate → deliver",

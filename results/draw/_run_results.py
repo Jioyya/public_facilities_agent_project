@@ -53,6 +53,63 @@ def prepare(workspace,run_id):
     for path in ['outputs/chapter6_freeze','outputs/chapter6_quota/primary','outputs/chapter6_quota/medical']:
         (workspace/path).mkdir(parents=True,exist_ok=True)
 
+def publication_relative_path(rel,run_id):
+    """Publish into existing content categories, independently of task names."""
+    parts=rel.parts
+    if parts[:2]==('experiments',run_id):
+        parts=parts[2:]
+        if parts and parts[0]=='figures':parts=parts[1:]
+        return Path('batch_figures',*parts)
+    return Path(*parts)
+
+
+def content_publication_path(group,run_id,rel):
+    """Apply the live content naming/merge map without changing staging names."""
+    import csv
+    routed=publication_relative_path(rel,run_id)
+    mapping=BASE/'data/图表内容命名与合并清单.csv'
+    if mapping.is_file():
+        key=(Path(group)/REFERENCE/routed).as_posix()
+        with mapping.open(encoding='utf-8-sig',newline='') as stream:
+            for row in csv.DictReader(stream):
+                if row['原发布路径']==key:
+                    parts=Path(row['规范发布路径']).parts
+                    return Path(group)/run_id/Path(*parts[2:])
+    if routed.parts[:2]==('chapter6_freeze','figures'):
+        routed=Path('chapter6_freeze',*routed.parts[2:])
+    # Newly exported case/diagnosis files must not regress to numbered names.
+    names={'fig_6-1':'map_city_supply_and_demand','fig_6-2':'map_city_task_status',
+           'fig_6-3':'map_city_four_dimension_diagnosis_process',
+           'fig_6-4':'map_city_A3_layout_and_coverage_change',
+           'fig_6-4b':'map_city_layout_A0_A3_comparison',
+           'fig_6-5':'chart_street_paired_metric_changes',
+           'fig_6-6':'chart_feedback_round_changes','fig_6-7':'map_case_layout_comparison',
+           'fig_6-8':'diagram_rule_execution','fig_6-9':'diagram_agent_feedback',
+           'table_6-1':'table_batch_design','table_6-2a':'table_experiment_groups',
+           'table_6-2b':'table_terminal_round_counts','table_6-3':'table_metric_definitions',
+           'table_6-4':'table_rule_bindings','table_6-5':'table_dimension_diagnosis_evidence',
+           'table_6-6':'table_street_task_status','table_6-7':'table_district_diagnosis_summary',
+           'table_6-8':'table_citywide_review','table_6-9':'table_paired_metric_summary',
+           'table_6-10':'table_round_point_transitions','table_6-11':'table_case_round_metrics',
+           'table_6-12':'table_case_new_point_evidence','table_6-13':'table_planning_actions',
+           'table_6-14':'table_rule_execution','table_6-15':'table_agent_roles',
+           'table_6-16':'table_case_negotiation_trace'}
+    if routed.stem in names:routed=routed.with_name(names[routed.stem]+routed.suffix)
+    if routed.name.startswith('map_city_') and routed.parent.name in ['medical','primary']:
+        routed=routed.parent/'子图'/routed.name
+    return Path(group)/run_id/routed
+
+
+def publication_destination(path,source):
+    """Reuse identical files and preserve differing archived versions."""
+    import hashlib
+    digest=hashlib.sha256(source.read_bytes()).hexdigest()
+    if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest()==digest:return path
+    alternate=path.with_name(path.stem+'_重新生成'+path.suffix)
+    if not alternate.exists() or hashlib.sha256(alternate.read_bytes()).hexdigest()==digest:return alternate
+    return path.with_name(path.stem+'_重新生成_'+digest+path.suffix)
+
+
 def publish(workspace,run_id,task,before):
     output=[]
     for p in sorted((workspace/'outputs').rglob('*')):
@@ -61,7 +118,8 @@ def publish(workspace,run_id,task,before):
         if p.name in ['results.jsonl','status.jsonl','manifest.json','audit.jsonl','results.csv']:continue
         group='fig' if p.suffix.lower() in ['.png','.svg','.tif','.tiff','.jpg'] else 'tab' if p.suffix.lower() in ['.csv','.tsv','.xlsx'] else None
         if group:
-            q=BASE/group/run_id/'重绘与重算'/task/rel;q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,q)
+            q=publication_destination(BASE/content_publication_path(group,run_id,rel),p)
+            q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,q)
             output.append(str(q.relative_to(BASE)))
     return output
 
@@ -83,7 +141,7 @@ def main(task_name=None):
     plan={'任务':task_name,'源脚本':task['source'],'原始批次来源':task['batch_inputs'],
           '原始记录目录':str(PROJECT/'experiments/outputs'/args.run_id),
           '附加输入':task['inputs'],'输出内容':task['outputs'],'数据库要求':task.get('database',False),
-          '工作区':str(workspace),'发布位置':f'fig或tab/{args.run_id}/重绘与重算/{task_name}/',
+          '工作区':str(workspace),'发布位置':f'fig或tab/{args.run_id}/按内容归入batch_figures、chapter6_freeze、chapter6_quota等目录',
           '说明':'原正式批次可使用已归档配套数据；新编号不复用旧诊断、旧复评或旧统计。'}
     print(json.dumps(plan,ensure_ascii=False,indent=2))
     if args.dry_run:return
@@ -111,6 +169,7 @@ def main(task_name=None):
     elif task['kind']=='trajectory':commands=[[task['source'],'--run-id',args.run_id,'--street',case,'--facility_type',args.facility,'--basemap',args.basemap]]
     else:commands=[[task['source']]]
     sys.dont_write_bytecode=True
+    os.environ['SYNPLAN_OUTPUT_DIR']=str(workspace/'outputs')
     sys.path.insert(0,str(PROJECT));sys.path.insert(0,str(BASE/'draw/_source'))
     oldcwd=Path.cwd();os.chdir(workspace)
     try:

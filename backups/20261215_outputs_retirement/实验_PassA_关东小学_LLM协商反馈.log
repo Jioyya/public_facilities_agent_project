@@ -1,0 +1,47 @@
+{
+  "原批次": "quota-citywide-20261126",
+  "新输出编号": "independence-20261215",
+  "阶段": "PassA",
+  "输出目录": "E:\\公共服务设施布局优化项目\\project\\experiments\\outputs\\independence-20261215\\PassA",
+  "LLM实验设计": {
+    "模式": "llm_streets",
+    "白名单任务数": 1,
+    "白名单街道数": 1,
+    "白名单": [
+      "关东街道|小学"
+    ],
+    "说明": "任务数按街道×设施计；配置不代表成功请求次数"
+  },
+  "参数": {
+    "RANDOM_SEED": 42,
+    "ACCESSIBILITY_MODE": "network",
+    "NSGA2_POP_SIZE": 40,
+    "NSGA2_GENERATIONS": 60,
+    "NEGOTIATION_ROUNDS": 3,
+    "N_NEW_CAP_MODE": "policy",
+    "LLM_PROVIDER": "GLM",
+    "LLM_MODEL": "glm-5.3-flash",
+    "AGENT_MAX_TURNS": 8,
+    "AGENT_MAX_TOOL_CALLS": 12,
+    "CITYWIDE_QUOTA": 20
+  },
+  "runner参数": [
+    "--phase",
+    "A",
+    "--run-id",
+    "independence-20261215",
+    "--types",
+    "小学",
+    "--streets",
+    "关东街道",
+    "--llm-streets",
+    "关东街道|小学"
+  ],
+  "待补信息": [],
+  "原始配置来源": "outputs\\experiments\\quota-citywide-20261126\\PassA\\manifest.json"
+}
+Pass A / independence-20261215: 1 街道 × 1 类型 = 1 组合
+LLM=required；cap_mode=policy；network=network；seed=42
+Progress 1/1 (6s)
+Results: E:\公共服务设施布局优化项目\project\experiments\outputs\independence-20261215\PassA
+Failed combinations: 1

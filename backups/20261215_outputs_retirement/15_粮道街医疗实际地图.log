@@ -1,0 +1,18 @@
+{
+  "任务": "15_单街道点位轨迹图",
+  "源脚本": "plot_case_trajectories.py",
+  "原始批次来源": [
+    "quota-citywide-20261126/PassA: A3与适用轮次"
+  ],
+  "原始记录目录": "E:\\公共服务设施布局优化项目\\project\\experiments\\outputs\\quota-citywide-20261126",
+  "附加输入": [
+    "PassA/results.jsonl按--case和--facility筛选；数据库边界/供给；可选天地图"
+  ],
+  "输出内容": "case_街道_设施_trajectory*.png：R0/R1/R2和终选点位变化；可用于粮道街医疗",
+  "数据库要求": true,
+  "工作区": "E:\\公共服务设施布局优化项目\\project\\results\\data\\_work\\quota-citywide-20261126",
+  "发布位置": "fig或tab/quota-citywide-20261126/重绘与重算/15_单街道点位轨迹图/",
+  "说明": "原正式批次可使用已归档配套数据；新编号不复用旧诊断、旧复评或旧统计。"
+}
+saved outputs\experiments\quota-citywide-20261126\figures\case_粮道街街道_基层医疗卫生机构_trajectory.png
+完成，发布图表文件数： 1

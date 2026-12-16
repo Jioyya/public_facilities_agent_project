@@ -196,5 +196,12 @@
       }
     ],
     "更新内容": "正式README、历史README、正式脚本文档说明和预览显示；未重跑实验或改写结果"
+  },
+  "原scripts退役": {
+    "directory_removed": true,
+    "original_source_archive": "backups/20261215_scripts_migration/scripts_before_migration.zip",
+    "runtime_engine": "experiments/_batch_engine.py",
+    "supplementary_scripts": "experiments/ego",
+    "details": "backups/20261215_scripts_retirement/处置计划与记录.json"
   }
 }
